@@ -196,24 +196,13 @@ export const copy = {
       operating_margin: '이 선보다 아래면 영업적자야.',
       revenue_growth: '이 선보다 아래면 매출이 전년보다 줄었어.',
     },
-    // 눈금 스크린 리더 문장 (PRD 10장 38번, DESIGN-V2 2-2-1)
-    gauge: {
-      // `{지표 이름}, {Y1}년 {값}, {Y2}년 {값}, {Y3}년 {값}, 눈금 {최소}~{최대}`
-      // + (있으면) `, 업종 가운데 값 {값}`, `, 눈금 밖 값이 있어`
-      ariaLabel: (input: {
-        name: string;
-        values: string;
-        min: number;
-        max: number;
-        suffix: string;
-        medianText: string | null;
-        hasOutOfRange: boolean;
-      }) => {
-        const minText = input.min < 0 ? `−${Math.abs(input.min)}` : `${input.min}`;
-        const maxText = input.min < 0 && input.max > 0 ? `+${input.max}` : `${input.max}`;
-        let text = `${input.name}, ${input.values}, 눈금 ${minText}~${maxText}${input.suffix}`;
+    // 미니 막대 스크린 리더 문장 (2026-11-28 사용자 결정, PRD 10장 38번)
+    miniBars: {
+      // `{지표 이름}, {Y1}년 {값}, {Y2}년 {값}, {Y3}년 {값}` + (있으면) `, 업종 가운데 값 {값}`
+      // PER·PBR은 values에 `이 회사 {값}`을 넣어 쓴다
+      ariaLabel: (input: { name: string; values: string; medianText: string | null }) => {
+        let text = `${input.name}, ${input.values}`;
         if (input.medianText !== null) text += `, 업종 가운데 값 ${input.medianText}`;
-        if (input.hasOutOfRange) text += ', 눈금 밖 값이 있어';
         return text;
       },
     },

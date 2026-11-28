@@ -1,13 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { StockIndustry, StockSummary, YearRow } from '@/lib/data/stock';
 import type { IndustryMedian } from '@/lib/industry';
-import {
-  REPORT_METRIC_KEYS,
-  formatValueLine,
-  latestValue,
-  metricValues,
-  shouldShowReportCard,
-} from '@/lib/report-card';
+import { REPORT_METRIC_KEYS, latestValue, metricValues, shouldShowReportCard } from '@/lib/report-card';
 
 // 테스트용 연도 행. 필요한 값만 덮어쓴다
 function row(fiscalYear: number, overrides: Partial<YearRow> = {}): YearRow {
@@ -63,38 +57,6 @@ describe('latestValue', () => {
 
   it('최근 값이 0이면 0이다 (데이터 없음과 구분)', () => {
     expect(latestValue([5, 0])).toBe(0);
-  });
-});
-
-describe('formatValueLine', () => {
-  it('연도와 값을 소수 1자리 % 와 화살표로 잇는다', () => {
-    expect(
-      formatValueLine([
-        { year: 2023, value: 112 },
-        { year: 2024, value: 95 },
-        { year: 2025, value: 87 },
-      ]),
-    ).toBe('2023 112.0% → 2024 95.0% → 2025 87.0%');
-  });
-
-  it('null 칸은 "계산할 수 없어"로 적는다', () => {
-    expect(
-      formatValueLine([
-        { year: 2023, value: null },
-        { year: 2024, value: 95 },
-        { year: 2025, value: 87 },
-      ]),
-    ).toBe('2023 계산할 수 없어 → 2024 95.0% → 2025 87.0%');
-  });
-
-  it('음수와 0도 그대로 적는다 (0은 데이터 없음이 아님)', () => {
-    expect(
-      formatValueLine([
-        { year: 2023, value: -2.5 },
-        { year: 2024, value: 0 },
-        { year: 2025, value: 3 },
-      ]),
-    ).toBe('2023 -2.5% → 2024 0.0% → 2025 3.0%');
   });
 });
 

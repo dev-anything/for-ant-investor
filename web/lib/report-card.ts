@@ -1,10 +1,8 @@
 // 리포트카드 지표 값 준비·표시 (PRD 4장 F-05, FS 8-2 MetricRow). 화면 없이 계산만 한다.
 // 값은 뷰(v_company_years)가 계산한 것을 그대로 읽는다. 여기서 다시 계산하지 않는다 (FS 1장).
 import { getDisplayYears } from '@/lib/chart-data';
-import { copy } from '@/lib/copy';
 import type { StockIndustry, StockSummary, YearRow } from '@/lib/data/stock';
 import type { GaugeKey } from '@/lib/gauge';
-import { formatPercent } from '@/lib/format';
 import { topInsights } from '@/lib/insights';
 
 // PRD 4장 F-05 지표 3개 (화면 순서). 매출 → 영업이익 → 빚 순서다
@@ -26,13 +24,6 @@ export function metricValues(years: YearRow[], key: GaugeKey): (number | null)[]
 export function latestValue(values: (number | null)[]): number | null {
   if (values.length === 0) return null;
   return values[values.length - 1];
-}
-
-/** 3개년 값 줄 `2023 a → 2024 b → 2025 c`를 만든다. null 칸은 "계산할 수 없어" (FS 8-2). 단위 %. */
-export function formatValueLine(points: { year: number; value: number | null }[]): string {
-  return points
-    .map(({ year, value }) => `${year} ${formatPercent(value) ?? copy.reportCard.noCalc}`)
-    .join(' → ');
 }
 
 /**
