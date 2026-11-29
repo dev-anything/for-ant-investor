@@ -23,6 +23,7 @@ export function SignupForm({ email, onEmailChange, getRedirectTo, onLoggedIn }: 
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [concealCount, setConcealCount] = useState(0);
 
   async function signUp(): Promise<void> {
     const value = email.trim();
@@ -32,7 +33,11 @@ export function SignupForm({ email, onEmailChange, getRedirectTo, onLoggedIn }: 
     setError(null);
     setBusy(true);
     const result = await signUpWithPassword(value, password, getRedirectTo());
-    if (result === 'signed_in') return onLoggedIn();
+    if (result === 'signed_in') {
+      // 화면을 새로 읽기 전까지 폼이 남으므로 비밀번호를 다시 숨긴다
+      setConcealCount((count) => count + 1);
+      return onLoggedIn();
+    }
     setBusy(false);
     if (result === 'sent') return setSent(true);
     setError(result === 'weak' ? copy.auth.weakPassword : copy.auth.sendFailed);
@@ -70,6 +75,7 @@ export function SignupForm({ email, onEmailChange, getRedirectTo, onLoggedIn }: 
         autoComplete="new-password"
         value={password}
         onValueChange={setPassword}
+        concealCount={concealCount}
       />
       <AuthField
         label={copy.auth.confirmLabel}
@@ -77,6 +83,7 @@ export function SignupForm({ email, onEmailChange, getRedirectTo, onLoggedIn }: 
         autoComplete="new-password"
         value={confirm}
         onValueChange={setConfirm}
+        concealCount={concealCount}
       />
       <AuthError message={error} />
       <p className="text-meta text-ink-sub">{copy.auth.privacy}</p>

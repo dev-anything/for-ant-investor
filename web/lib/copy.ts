@@ -409,6 +409,8 @@ export const copy = {
     newPasswordLabel: '새 비밀번호',
     confirmLabel: '비밀번호 확인',
     passwordHint: (min: number) => `${min}자 이상`,
+    // 비밀번호 칸의 보기 버튼 이름. 화면에 글자로는 나오지 않고 화면 읽기 도구가 읽는다
+    passwordToggle: { show: '비밀번호 보기', hide: '비밀번호 숨기기' },
     submit: { login: '로그인', signup: '가입하기', reset: '설정 메일 받기' },
     pending: '처리 중입니다.',
     // 화면 전환 버튼

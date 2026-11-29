@@ -3,16 +3,31 @@
 // 로그인 창과 새 비밀번호 화면이 같이 쓰는 입력칸·버튼 (FS 9-11, DESIGN.md 5-6, 6-1, 6-2).
 import { useId, type InputHTMLAttributes } from 'react';
 
+import { PasswordInput } from '@/components/PasswordInput';
+
+const INPUT_CLASS =
+  'h-12 w-full rounded-full border border-line bg-surface px-5 text-base text-ink placeholder:text-muted';
+
 type AuthFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'className'> & {
   label: string;
   value: string;
   onValueChange: (value: string) => void;
   hint?: string;
+  // 비밀번호 칸만: 바뀌면 다시 숨긴다 (`PasswordInput`)
+  concealCount?: number;
 };
 
-export function AuthField({ label, value, onValueChange, hint, ...inputProps }: AuthFieldProps) {
+export function AuthField({ label, value, onValueChange, hint, concealCount, type, ...inputProps }: AuthFieldProps) {
   const inputId = useId();
   const hintId = useId();
+  const fieldProps: InputHTMLAttributes<HTMLInputElement> = {
+    ...inputProps,
+    id: inputId,
+    value,
+    onChange: (event) => onValueChange(event.target.value),
+    'aria-describedby': hint !== undefined ? hintId : undefined,
+    className: INPUT_CLASS,
+  };
 
   return (
     <div className="space-y-1">
@@ -24,14 +39,11 @@ export function AuthField({ label, value, onValueChange, hint, ...inputProps }: 
           </span>
         )}
       </label>
-      <input
-        {...inputProps}
-        id={inputId}
-        value={value}
-        onChange={(event) => onValueChange(event.target.value)}
-        aria-describedby={hint !== undefined ? hintId : undefined}
-        className="h-12 w-full rounded-full border border-line bg-surface px-5 text-base text-ink placeholder:text-muted"
-      />
+      {type === 'password' ? (
+        <PasswordInput {...fieldProps} concealCount={concealCount} />
+      ) : (
+        <input {...fieldProps} type={type} />
+      )}
     </div>
   );
 }

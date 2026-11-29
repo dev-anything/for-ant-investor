@@ -18,6 +18,7 @@ export function LoginForm({ email, onEmailChange, onLoggedIn }: LoginFormProps) 
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [concealCount, setConcealCount] = useState(0);
 
   async function login(): Promise<void> {
     const value = email.trim();
@@ -28,7 +29,11 @@ export function LoginForm({ email, onEmailChange, onLoggedIn }: LoginFormProps) 
     setError(null);
     setBusy(true);
     const result = await loginWithPassword(value, password);
-    if (result === 'ok') return onLoggedIn();
+    if (result === 'ok') {
+      // 화면을 새로 읽기 전까지 폼이 남으므로 비밀번호를 다시 숨긴다
+      setConcealCount((count) => count + 1);
+      return onLoggedIn();
+    }
     setBusy(false);
     setError(copy.auth.loginFailure[result]);
   }
@@ -54,6 +59,7 @@ export function LoginForm({ email, onEmailChange, onLoggedIn }: LoginFormProps) 
         autoComplete="current-password"
         value={password}
         onValueChange={setPassword}
+        concealCount={concealCount}
       />
       <AuthError message={error} />
       <AuthSubmit label={busy ? copy.auth.pending : copy.auth.submit.login} disabled={busy} />
