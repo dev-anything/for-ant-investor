@@ -186,8 +186,11 @@ function ValueLabel({
   const bar = index === undefined ? undefined : bars[index];
   if (!bar || bar.valueText === null) return null;
   const baseX = Number(x ?? 0) + Number(width ?? 0) / 2;
-  const top = Number(y ?? 0);
-  const bottom = top + Number(height ?? 0);
+  // 음수 막대는 Recharts가 y를 막대 끝, height를 음수로 넘기므로 위·아래 끝을 다시 구한다
+  const start = Number(y ?? 0);
+  const end = start + Number(height ?? 0);
+  const top = Math.min(start, end);
+  const bottom = Math.max(start, end);
   const labelY = bar.isNegative ? bottom + LABEL_GAP_PX + 10 : top - LABEL_GAP_PX;
   return (
     <text x={baseX} y={labelY} textAnchor="middle" fontSize={13} style={{ fill: VALUE_LABEL_FILL }}>
