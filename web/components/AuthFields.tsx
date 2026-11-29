@@ -5,8 +5,9 @@ import { useId, type InputHTMLAttributes } from 'react';
 
 import { PasswordInput } from '@/components/PasswordInput';
 
+// 가운데 정렬인 로그인 창 안에서도 입력 글자와 placeholder는 왼쪽 (커서·눈 아이콘 자리가 흔들리지 않게)
 const INPUT_CLASS =
-  'h-12 w-full rounded-full border border-line bg-surface px-5 text-base text-ink placeholder:text-muted';
+  'h-12 w-full rounded-full border border-line bg-surface px-5 text-left text-base text-ink placeholder:text-muted';
 
 type AuthFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'className'> & {
   label: string;

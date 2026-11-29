@@ -40,8 +40,8 @@ export function MailSentPanel({ message, note, onResend }: MailSentPanelProps) {
   return (
     <div className="space-y-4 text-sm">
       {/* DESIGN 6-12: 안내는 subtle 박스 + ⓘ. 경고색은 쓰지 않는다 */}
-      <div className="flex gap-2 rounded-md border border-line bg-subtle p-4">
-        <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-muted" />
+      <div className="flex flex-col items-center gap-2 rounded-md border border-line bg-subtle p-4">
+        <Info aria-hidden="true" className="h-4 w-4 shrink-0 text-muted" />
         <div className="space-y-1">
           <p role="status" className="text-ink">{message}</p>
           <p className="text-ink-sub">{note}</p>

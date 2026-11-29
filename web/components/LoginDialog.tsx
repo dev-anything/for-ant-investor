@@ -80,14 +80,15 @@ export function LoginDialog({ onClose, reason, watch }: LoginDialogProps) {
       aria-labelledby={titleId}
       onClose={onClose}
       // 좁은 화면은 전체 화면, 640px 이상은 내용 높이(h-fit) 창. h-auto는 dialog의 위아래 0 때문에 화면 끝까지 늘어난다
-      className="on-light m-0 h-[100dvh] max-h-none w-screen max-w-none bg-surface p-6 text-left text-ink backdrop:bg-overlay sm:m-auto sm:h-fit sm:max-h-[calc(100dvh-2rem)] sm:w-[calc(100%-2rem)] sm:max-w-[400px] sm:rounded-lg sm:p-8"
+      // 창 안 글·버튼은 모두 가운데, 여러 줄 문장은 줄 길이를 고르게 (입력칸 글자만 `AuthField`에서 왼쪽)
+      className="on-light m-0 h-[100dvh] max-h-none w-screen max-w-none bg-surface p-6 text-center text-balance text-ink backdrop:bg-overlay sm:m-auto sm:h-fit sm:max-h-[calc(100dvh-2rem)] sm:w-[calc(100%-2rem)] sm:max-w-[400px] sm:rounded-lg sm:p-8"
     >
       <h2 id={titleId} className="text-section font-extrabold text-ink">
         {copy.auth.title[mode]}
       </h2>
 
       {/* 전환 버튼은 제목 아래 (mode·setMode 동작은 그대로) */}
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="mt-4 flex flex-wrap justify-center gap-2">
         {MODE_LINKS[mode].map((link) => (
           <button key={link.mode} type="button" onClick={() => setMode(link.mode)} className={TAB_CLASS}>
             {link.label}
@@ -115,7 +116,7 @@ export function LoginDialog({ onClose, reason, watch }: LoginDialogProps) {
         )}
       </div>
 
-      <div className="mt-4 flex justify-end">
+      <div className="mt-4 flex justify-center">
         <button type="button" onClick={onClose} className={CLOSE_CLASS}>
           {copy.auth.close}
         </button>
