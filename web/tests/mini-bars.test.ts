@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { barAriaLabel, barBox, barLineText, barScale, barValuePct, barZeroPct } from '@/lib/mini-bars';
+import {
+  barAriaLabel,
+  barBox,
+  barLineText,
+  barScale,
+  barValuePct,
+  barZeroPct,
+  valueLabelBottomPx,
+} from '@/lib/mini-bars';
 
 describe('barScale', () => {
   it('양수만 있으면 아래쪽 끝은 0이다', () => {
@@ -131,5 +139,25 @@ describe('barAriaLabel', () => {
     expect(
       barAriaLabel('PBR', [{ label: '이 회사', value: 2.64 }], 'pbr', null),
     ).toBe('PBR, 이 회사 2.6배');
+  });
+});
+
+describe('valueLabelBottomPx', () => {
+  const spacing = { gapPx: 4, lineGapPx: 3, labelHeightPx: 20 };
+
+  it('점선이 없으면 막대 바로 위다', () => {
+    expect(valueLabelBottomPx(40, null, spacing)).toBe(44);
+  });
+
+  it('점선이 글자 자리를 지나면 점선 위로 올린다', () => {
+    expect(valueLabelBottomPx(40, 56, spacing)).toBe(59);
+  });
+
+  it('점선이 글자보다 충분히 위면 그대로 둔다', () => {
+    expect(valueLabelBottomPx(40, 100, spacing)).toBe(44);
+  });
+
+  it('막대가 점선을 넘으면 그대로 둔다', () => {
+    expect(valueLabelBottomPx(100, 56, spacing)).toBe(104);
   });
 });

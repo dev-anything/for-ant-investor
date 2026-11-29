@@ -40,7 +40,7 @@ export function MailSentPanel({ message, note, onResend }: MailSentPanelProps) {
   return (
     <div className="space-y-4 text-sm">
       {/* DESIGN 6-12: 안내는 subtle 박스 + ⓘ. 경고색은 쓰지 않는다 */}
-      <div className="flex gap-2 rounded-md bg-subtle p-4">
+      <div className="flex gap-2 rounded-md border border-line bg-subtle p-4">
         <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-muted" />
         <div className="space-y-1">
           <p role="status" className="text-ink">{message}</p>
@@ -52,7 +52,7 @@ export function MailSentPanel({ message, note, onResend }: MailSentPanelProps) {
         type="button"
         onClick={() => void resend()}
         disabled={busy || remaining > 0}
-        className="h-11 w-full rounded-md border border-line bg-surface px-5 font-semibold text-ink transition-colors hover:bg-line disabled:cursor-not-allowed disabled:bg-subtle disabled:text-muted"
+        className="h-11 w-full rounded-full bg-subtle px-5 font-bold text-ink transition-colors hover:bg-line disabled:cursor-not-allowed disabled:text-muted disabled:hover:bg-subtle"
       >
         {remaining > 0 ? copy.auth.resendWait(remaining) : copy.auth.resend}
       </button>

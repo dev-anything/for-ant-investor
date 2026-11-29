@@ -1,6 +1,6 @@
 'use client';
 
-// FS 7장 AuthMenu, 9-10, DESIGN.md 2-2: 상단 로그인 메뉴. 화면이 뜬 뒤 `GET /api/me`로 묻는다
+// FS 7장 AuthMenu, 9-10, DESIGN-V3 6-1: 상단 로그인 메뉴. 화면이 뜬 뒤 `GET /api/me`로 묻는다
 // (공개 화면은 쿠키를 읽지 않으므로 서버에서 로그인 상태를 알 수 없다, FS 1장).
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
@@ -12,7 +12,7 @@ import { getBrowserClient } from '@/lib/supabase/browser';
 
 // 응답 전에는 자리만 두고, 로그인 전·후 글자 폭 차이로 머리가 흔들리지 않게 640px 이상에서 폭을 고정한다
 // (640px 미만에서는 최소 폭이 헤더를 넘기지 않게 없앤다)
-const MENU_CLASS = 'flex h-9 items-center justify-end gap-4 text-sm sm:min-w-40';
+const MENU_CLASS = 'flex h-10 items-center justify-end gap-4 text-sm sm:min-w-40';
 
 const LOGGED_OUT: MeState = { loggedIn: false };
 
@@ -91,7 +91,7 @@ export function AuthMenu() {
   if (me === null) {
     return (
       <div className={MENU_CLASS} aria-busy="true">
-        <span aria-hidden="true" className="inline-block h-4 w-20 rounded bg-skeleton" />
+        <span aria-hidden="true" className="inline-block h-4 w-20 rounded bg-cover-2" />
       </div>
     );
   }
@@ -100,24 +100,24 @@ export function AuthMenu() {
     <div className={MENU_CLASS}>
       {me.loggedIn ? (
         <>
-          <Link href="/mypage" className="text-ink-sub transition-colors hover:text-ink">
+          <Link href="/mypage" className="whitespace-nowrap text-on-cover-sub transition-colors hover:text-on-cover">
             {copy.auth.mypage}
-            {me.unreadCount > 0 && <span className="ml-1 tabular-nums font-bold text-ink">{me.unreadCount}</span>}
+            {me.unreadCount > 0 && <span className="ml-1 tabular-nums font-bold text-on-cover">{me.unreadCount}</span>}
           </Link>
           <button
             type="button"
             onClick={() => void logout()}
-            className="text-ink-sub transition-colors hover:text-ink"
+            className="whitespace-nowrap text-on-cover-sub transition-colors hover:text-on-cover"
           >
             {copy.auth.logout}
           </button>
-          {logoutFailed && <span className="text-meta text-ink">{copy.auth.logoutFailed}</span>}
+          {logoutFailed && <span className="text-meta text-on-cover">{copy.auth.logoutFailed}</span>}
         </>
       ) : (
         <button
           type="button"
           onClick={() => setDialog({})}
-          className="h-9 rounded-md bg-subtle px-4 font-semibold text-ink transition-colors hover:bg-line"
+          className="h-10 whitespace-nowrap rounded-full px-4 text-[15px] font-bold text-on-cover ring-[1.5px] ring-inset ring-cover-ring transition-colors hover:bg-cover-2"
         >
           {copy.auth.login}
         </button>

@@ -170,22 +170,23 @@ export function ScreenerClient({ initialState, initialResult, initialFailed, ref
         />
 
         {/* 표가 13열로 늘어나도 페이지가 아니라 이 칸 안에서만 가로 스크롤되게 한다 (FS 8-3) */}
-        <div ref={tableTopRef} className="mt-6 min-w-0 lg:mt-0">
+        {/* scroll-mt: 쪽을 넘길 때 결과 머리가 위에 고정된 헤더 밑에 가려지지 않게 한다 */}
+        <div ref={tableTopRef} className="mt-4 min-w-0 scroll-mt-20 sm:mt-6 sm:scroll-mt-24 lg:mt-0">
           {/* 조회 중 안내는 화면에 보이지 않고 스크린 리더에만 알린다 (PRD 3-1 접근성, FS 8-3) */}
           {hasFilters && (
             <p role="status" className="sr-only">
               {loading ? copy.screener.loading : ''}
             </p>
           )}
-          {!hasFilters && <EmptyState message={copy.screener.noFilter} />}
+          {!hasFilters && <EmptyState message={copy.screener.noFilter} className="" />}
           {hasFilters && failed && <ErrorState message={copy.dbError} />}
-          {hasFilters && !failed && result === null && loading && <Skeleton className="h-40 w-full" />}
+          {hasFilters && !failed && result === null && loading && <Skeleton className="h-64 w-full rounded-lg" />}
 
           {hasFilters && !failed && result !== null && (
             <>
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                  <p className="font-semibold text-ink">{copy.screener.count(result.total)}</p>
+                  <p className="text-section font-extrabold text-ink">{copy.screener.count(result.total)}</p>
                   {hasFinancialBlocked(state.filters) && (
                     <p className="mt-1 flex flex-wrap items-center gap-1 text-sm text-ink-sub">
                       {copy.screener.financialBlocked}

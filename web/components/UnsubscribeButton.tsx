@@ -43,7 +43,7 @@ export function UnsubscribeButton({ token }: UnsubscribeButtonProps) {
         type="button"
         onClick={() => void unsubscribe()}
         disabled={phase === 'busy'}
-        className="mt-4 inline-flex h-11 items-center justify-center rounded-md bg-brand px-5 text-[15px] font-semibold text-white transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:bg-subtle disabled:text-muted"
+        className="mt-5 inline-flex h-12 w-full items-center justify-center rounded-full bg-brand px-5 text-base font-bold text-white transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:bg-subtle disabled:text-muted"
       >
         {copy.unsubscribe.submit}
       </button>

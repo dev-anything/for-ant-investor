@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation';
+import { PageCover } from '@/components/PageCover';
 import { ResetPasswordForm } from '@/components/ResetPasswordForm';
 import { copy } from '@/lib/copy';
 import { createSessionClient } from '@/lib/supabase/session';
@@ -20,11 +21,13 @@ export default async function ResetPasswordPage() {
   if (data.user === null) redirect('/?login=required');
 
   return (
-    <div className="mx-auto w-[calc(100%-2rem)] max-w-[400px] py-12">
-      <h1 className="text-2xl font-bold text-ink">{copy.auth.resetPage.title}</h1>
-      <div className="mt-6 rounded-lg border border-line bg-surface p-8">
-        <ResetPasswordForm />
+    <>
+      <PageCover title={copy.auth.resetPage.title} narrow />
+      <div className="mx-auto max-w-[448px] px-4 pt-4 sm:px-6 sm:pt-6">
+        <div className="sheet">
+          <ResetPasswordForm />
+        </div>
       </div>
-    </div>
+    </>
   );
 }

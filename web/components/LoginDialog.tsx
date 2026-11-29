@@ -27,11 +27,12 @@ const MODE_LINKS: Record<Mode, { mode: Mode; label: string }[]> = {
   reset: [{ mode: 'login', label: copy.auth.toLogin }],
 };
 
-// DESIGN 5-6: 화면 전환은 같은 동작을 탭 모양으로 보여준다 (전환 로직은 그대로)
+// DESIGN-V3 6-14: 다른 화면으로 가는 버튼은 옅은 알약 (전환 로직은 그대로)
 const TAB_CLASS =
-  'rounded-t-md border-b-2 border-transparent px-3 py-2 text-sm text-ink-sub transition-colors hover:border-brand hover:text-brand';
+  'min-h-9 rounded-full bg-subtle px-3.5 py-1 text-sm font-semibold text-ink transition-colors hover:bg-brand-soft hover:text-brand';
 
-const CLOSE_CLASS = 'text-sm text-ink-sub hover:text-ink';
+const CLOSE_CLASS =
+  'min-h-9 rounded-full px-3.5 text-sm font-semibold text-ink-sub transition-colors hover:bg-subtle hover:text-ink';
 
 interface LoginDialogProps {
   onClose: () => void;
@@ -78,14 +79,15 @@ export function LoginDialog({ onClose, reason, watch }: LoginDialogProps) {
       ref={dialogRef}
       aria-labelledby={titleId}
       onClose={onClose}
-      className="m-0 h-[100dvh] w-screen max-w-none rounded-none border border-line bg-surface p-6 text-left text-ink backdrop:bg-overlay sm:m-auto sm:h-auto sm:w-[calc(100%-2rem)] sm:max-w-[400px] sm:rounded-lg sm:p-8"
+      // 좁은 화면은 전체 화면, 640px 이상은 내용 높이(h-fit) 창. h-auto는 dialog의 위아래 0 때문에 화면 끝까지 늘어난다
+      className="on-light m-0 h-[100dvh] max-h-none w-screen max-w-none bg-surface p-6 text-left text-ink backdrop:bg-overlay sm:m-auto sm:h-fit sm:max-h-[calc(100dvh-2rem)] sm:w-[calc(100%-2rem)] sm:max-w-[400px] sm:rounded-lg sm:p-8"
     >
-      <h2 id={titleId} className="text-lg font-semibold text-ink">
+      <h2 id={titleId} className="text-section font-extrabold text-ink">
         {copy.auth.title[mode]}
       </h2>
 
-      {/* DESIGN 5-6: 전환 버튼을 위쪽 탭으로 옮겨 놓는다 (mode·setMode 동작은 그대로) */}
-      <div className="mt-4 flex gap-2 border-b border-line">
+      {/* 전환 버튼은 제목 아래 (mode·setMode 동작은 그대로) */}
+      <div className="mt-4 flex flex-wrap gap-2">
         {MODE_LINKS[mode].map((link) => (
           <button key={link.mode} type="button" onClick={() => setMode(link.mode)} className={TAB_CLASS}>
             {link.label}
@@ -93,7 +95,7 @@ export function LoginDialog({ onClose, reason, watch }: LoginDialogProps) {
         ))}
       </div>
 
-      <div className="mt-4 space-y-3">
+      <div className="mt-5 space-y-3">
         {reasonText !== null && <p className="text-sm text-ink-sub">{reasonText}</p>}
         {mode === 'login' && <LoginForm email={email} onEmailChange={setEmail} onLoggedIn={finishLogin} />}
         {mode === 'signup' && (

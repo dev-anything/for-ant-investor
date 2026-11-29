@@ -32,7 +32,7 @@ export function PageSizeSelect({
       <select
         value={size}
         onChange={(event) => handleChange(Number(event.target.value) as ScreenerSize)}
-        className="h-12 rounded-md border border-line bg-white px-3 text-sm text-ink focus:border-brand focus-visible:ring-2 focus-visible:ring-brand/30"
+        className="h-10 cursor-pointer rounded-full border border-line bg-surface pl-3.5 pr-2 text-sm font-semibold text-ink"
       >
         {SCREENER_SIZES.map((option) => (
           <option key={option} value={option}>

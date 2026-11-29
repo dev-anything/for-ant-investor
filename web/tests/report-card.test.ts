@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import type { StockIndustry, StockSummary, YearRow } from '@/lib/data/stock';
 import type { IndustryMedian } from '@/lib/industry';
-import { REPORT_METRIC_KEYS, latestValue, metricValues, shouldShowReportCard } from '@/lib/report-card';
+import {
+  REPORT_METRIC_KEYS,
+  isLinkOnlyReportCard,
+  latestValue,
+  metricValues,
+  shouldShowReportCard,
+} from '@/lib/report-card';
 
 // 테스트용 연도 행. 필요한 값만 덮어쓴다
 function row(fiscalYear: number, overrides: Partial<YearRow> = {}): YearRow {
@@ -116,5 +122,27 @@ describe('shouldShowReportCard', () => {
   it('금융회사도 문장이 있으면 그린다', () => {
     const insights = [{ id: 1, year: null, n: null, prev: null, curr: null }];
     expect(shouldShowReportCard(makeSummary({ isFinancial: true, insights }), years, null)).toBe(true);
+  });
+});
+
+describe('isLinkOnlyReportCard', () => {
+  it('업종만 있고 안내·문장이 없는 금융회사는 링크만 남는다', () => {
+    expect(isLinkOnlyReportCard(makeSummary({ isFinancial: true }), makeIndustry())).toBe(true);
+  });
+
+  it('일반 회사는 지표가 있어서 아니다', () => {
+    expect(isLinkOnlyReportCard(makeSummary(), makeIndustry())).toBe(false);
+  });
+
+  it('업종이 없으면 링크도 없어서 아니다', () => {
+    expect(isLinkOnlyReportCard(makeSummary({ isFinancial: true }), null)).toBe(false);
+  });
+
+  it('금융회사라도 자본잠식 안내나 문장이 있으면 아니다', () => {
+    const insights = [{ id: 1, year: null, n: null, prev: null, curr: null }];
+    expect(
+      isLinkOnlyReportCard(makeSummary({ isFinancial: true, capitalImpairment: 'full' }), makeIndustry())
+    ).toBe(false);
+    expect(isLinkOnlyReportCard(makeSummary({ isFinancial: true, insights }), makeIndustry())).toBe(false);
   });
 });

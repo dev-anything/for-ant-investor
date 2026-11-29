@@ -10,7 +10,7 @@ import {
   type TooltipPlacement,
 } from '@/lib/tooltip-position';
 
-// FS 7장, DESIGN.md 6-10: ⓘ 트리거 + 흰 팝오버.
+// FS 7장, DESIGN-V3 6-8: ⓘ 트리거 + 가지색 말풍선(흰 글자, 꼬리).
 // 마우스 올림·포커스·탭으로 열리고, Esc·바깥 클릭으로 닫힌다 (기존 동작 유지).
 // DESIGN-V2 2-4: overflow 상자 안에서도 잘리지 않게 팝오버는 body에 포털로 띄운다.
 // 조상에 container query·transform 등이 있으면 fixed의 기준이 바뀌므로 body가 기준이어야 한다.
@@ -20,14 +20,27 @@ const useClientLayoutEffect = typeof window === 'undefined' ? useEffect : useLay
 
 // 마우스가 트리거와 팝오버 사이를 오갈 때 깜빡이지 않게 닫기를 조금 늦춘다.
 const CLOSE_DELAY_MS = 120;
+// 말풍선 꼬리(10px 마름모)의 절반 폭과, 모서리 둥근 부분을 피하는 양 끝 최소 거리 (px)
+const TAIL_HALF_PX = 5;
+const TAIL_MIN_INSET_PX = 16;
 
-export function Tooltip({ text, label }: { text: string; label: string }) {
+export function Tooltip({
+  text,
+  label,
+  tone = 'light',
+}: {
+  text: string;
+  label: string;
+  /** 가지색 표지 위에 놓는 ⓘ면 'cover' */
+  tone?: 'light' | 'cover';
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const [placement, setPlacement] = useState<TooltipPlacement | null>(null);
   const [isMounted, setIsMounted] = useState(false);
   const wrapperRef = useRef<HTMLSpanElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const tipRef = useRef<HTMLSpanElement>(null);
+  const tailRef = useRef<HTMLSpanElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   // 마우스 누름으로 생긴 focus 직후의 click이 바로 닫지 않게 한 번만 건너뛴다.
   const openedByFocusRef = useRef(false);
@@ -99,6 +112,17 @@ export function Tooltip({ text, label }: { text: string; label: string }) {
     return () => setPlacement(null);
   }, [isOpen, isMounted, measurePlacement]);
 
+  // 꼬리는 정해진 자리 안에서 ⓘ 가운데를 가리킨다. 자리 계산 결과는 건드리지 않고 꼬리만 옮긴다.
+  useClientLayoutEffect(() => {
+    const trigger = buttonRef.current?.getBoundingClientRect();
+    const tail = tailRef.current;
+    if (!trigger || !tail || !placement) return;
+    const center = (trigger.left + trigger.right) / 2 - placement.left;
+    const clamped = Math.min(Math.max(center, TAIL_MIN_INSET_PX), placement.width - TAIL_MIN_INSET_PX);
+    // 테두리 1px 안쪽이 left의 기준이라 1px 뺀다
+    tail.style.left = `${clamped - TAIL_HALF_PX - 1}px`;
+  }, [placement]);
+
   useEffect(() => {
     if (!isOpen) return;
     let frame: number | null = null;
@@ -142,7 +166,7 @@ export function Tooltip({ text, label }: { text: string; label: string }) {
   // 부모의 whitespace-nowrap·굵기·기울임·대문자·자간·숫자 고정폭이 팝오버에 물려와
   // 글이 상자 밖으로 넘치지 않도록 상속을 여기서 초기화한다 (span이라도 block 상자로).
   const tipClass = [
-    'fixed z-50 block max-w-[calc(100vw-2rem)] whitespace-normal break-keep [overflow-wrap:anywhere] rounded-md border border-line bg-white p-4 font-normal not-italic normal-case tracking-normal leading-relaxed text-left text-sm text-ink-sub [font-variant-numeric:normal] shadow-[0_8px_24px_rgb(0_0_0/0.08)]',
+    'fixed z-50 block max-w-[calc(100vw-2rem)] whitespace-normal break-keep [overflow-wrap:anywhere] rounded border border-cover-ring bg-cover px-3.5 py-2.5 font-normal not-italic normal-case tracking-normal leading-relaxed text-left text-sm text-on-cover [font-variant-numeric:normal]',
     placement === null ? 'invisible' : '',
   ].join(' ');
   const tipStyle: CSSProperties = {
@@ -193,7 +217,9 @@ export function Tooltip({ text, label }: { text: string; label: string }) {
             }
             setIsOpen((prev) => !prev);
           }}
-          className="inline-flex h-5 w-5 items-center justify-center rounded-full text-muted hover:text-ink"
+          className={`inline-flex h-5 w-5 items-center justify-center rounded-full ${
+            tone === 'cover' ? 'text-on-cover-sub hover:text-on-cover' : 'text-muted hover:text-ink'
+          }`}
         >
           <Info size={16} strokeWidth={2} aria-hidden="true" />
         </button>
@@ -210,6 +236,14 @@ export function Tooltip({ text, label }: { text: string; label: string }) {
             onMouseLeave={scheduleClose}
           >
             {text}
+            {/* 방향에 따라 위·아래 변에 붙는 꼬리 (장식) */}
+            <span
+              ref={tailRef}
+              aria-hidden="true"
+              className={`pointer-events-none absolute h-2.5 w-2.5 rotate-45 border-cover-ring bg-cover ${
+                placement?.vertical === 'top' ? '-bottom-1.5 border-b border-r' : '-top-1.5 border-l border-t'
+              }`}
+            />
           </span>,
           document.body,
         )}

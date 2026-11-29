@@ -51,19 +51,19 @@ export function AccountSection() {
   }
 
   return (
-    <div className="rounded-lg bg-surface p-4 sm:p-6">
+    <div>
       <div className="flex flex-wrap items-center gap-3 text-sm">
         <button
           type="button"
           onClick={() => void logout()}
-          className="h-11 rounded-md border border-line bg-subtle px-4 font-semibold text-ink transition-colors hover:bg-line"
+          className="h-11 rounded-full bg-subtle px-5 font-bold text-ink transition-colors hover:bg-line"
         >
           {copy.auth.logout}
         </button>
         <button
           type="button"
           onClick={() => setConfirmOpen(true)}
-          className="h-11 rounded-md border border-line bg-subtle px-4 font-semibold text-ink transition-colors hover:bg-line"
+          className="h-11 rounded-full bg-subtle px-5 font-bold text-ink transition-colors hover:bg-line"
         >
           {copy.mypage.deleteButton}
         </button>
@@ -82,7 +82,7 @@ export function AccountSection() {
       <dialog
         ref={dialogRef}
         onClose={() => setConfirmOpen(false)}
-        className="w-[min(90vw,25rem)] rounded-lg border border-line bg-surface p-8 text-ink backdrop:bg-overlay"
+        className="m-auto w-[min(90vw,25rem)] rounded-lg bg-surface p-6 text-ink backdrop:bg-overlay sm:p-8"
       >
         <p className="leading-relaxed">{copy.auth.deleteConfirm}</p>
         <div className="mt-6 flex justify-end gap-2">
@@ -90,7 +90,7 @@ export function AccountSection() {
             type="button"
             onClick={() => setConfirmOpen(false)}
             disabled={deleting}
-            className="h-11 rounded-md border border-line bg-subtle px-4 font-semibold text-ink transition-colors hover:bg-line disabled:opacity-40"
+            className="h-11 rounded-full bg-subtle px-5 font-bold text-ink transition-colors hover:bg-line disabled:opacity-40"
           >
             {copy.mypage.deleteCancel}
           </button>
@@ -99,7 +99,7 @@ export function AccountSection() {
             type="button"
             onClick={() => void deleteAccount()}
             disabled={deleting}
-            className="h-11 rounded-md bg-brand px-4 font-semibold text-white transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-40"
+            className="h-11 rounded-full bg-brand px-5 font-bold text-white transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-40"
           >
             {copy.mypage.deleteSubmit}
           </button>

@@ -3,7 +3,7 @@ import { ArrowDown, ArrowUp } from 'lucide-react';
 
 import { SortHeaderLink } from '@/components/SortHeaderLink';
 
-// FS 7장 DataTable, DESIGN 6-6: PC는 흰 카드 안 표(세로선 없이 행 사이 1px line), 모바일은 같은 열 정의의 카드 목록.
+// FS 7장 DataTable, DESIGN-V3 6-12: PC는 가지색 머리 줄 + 흰 행(세로선 없이 행 사이 1px line), 모바일은 같은 열 정의의 카드 목록.
 // 래퍼만 가로 스크롤을 허용하고 페이지 전체는 밀리지 않게 한다.
 
 export type SortDir = 'asc' | 'desc';
@@ -38,7 +38,7 @@ function ariaSortOf(isSorted: boolean, dir: SortDir): 'ascending' | 'descending'
   return dir === 'asc' ? 'ascending' : 'descending';
 }
 
-// 정렬 방향은 글자(▲▼)가 아니라 lucide 화살표로 보여 준다 (DESIGN 6-6)
+// 정렬 방향은 글자(▲▼)가 아니라 lucide 화살표로 보여 준다
 function SortIcon({ dir }: { dir: SortDir }) {
   const Icon = dir === 'asc' ? ArrowUp : ArrowDown;
   return <Icon aria-hidden="true" className="h-3 w-3 shrink-0" />;
@@ -70,7 +70,7 @@ export function DataTable<T>({
         <button
           type="button"
           onClick={() => onSort(key)}
-          className={`inline-flex items-center gap-1 hover:text-ink ${sorted ? 'font-bold text-ink' : ''}`}
+          className={`inline-flex items-center gap-1 underline-offset-4 hover:underline ${sorted ? 'font-extrabold' : ''}`}
         >
           {column.header}
           {sorted && <SortIcon dir={sort.dir} />}
@@ -89,11 +89,12 @@ export function DataTable<T>({
   return (
     <div className={`max-w-full transition-opacity ${dimmed ? 'opacity-50' : ''}`}>
       {/* PC(lg 이상): 표 */}
-      <div className="hidden overflow-x-auto rounded-lg bg-surface p-4 sm:p-6 lg:block">
+      <div className="hidden overflow-x-auto rounded-md bg-surface lg:block">
         <table className="w-full border-collapse text-sm">
           <caption className="sr-only">{caption}</caption>
-          <thead>
-            <tr className="border-b border-line">
+          {/* on-cover: 가지색 머리 줄 안의 포커스 링은 라일락 */}
+          <thead className="on-cover bg-cover">
+            <tr>
               {columns.map((column) => (
                 <th
                   key={column.id}
@@ -101,9 +102,9 @@ export function DataTable<T>({
                   aria-sort={
                     column.sortKey != null ? ariaSortOf(isSorted(column.sortKey), sort.dir) : undefined
                   }
-                  className={`whitespace-nowrap px-3 py-2 text-meta font-medium text-muted ${
-                    column.align === 'right' ? 'text-right' : 'text-left'
-                  }`}
+                  className={`whitespace-nowrap px-2.5 py-3.5 text-meta font-semibold first:pl-5 last:pr-5 xl:px-3 ${
+                    column.sortKey != null && isSorted(column.sortKey) ? 'text-on-cover' : 'text-on-cover-sub'
+                  } ${column.align === 'right' ? 'text-right' : 'text-left'}`}
                 >
                   {headerNode(column)}
                 </th>
@@ -112,11 +113,11 @@ export function DataTable<T>({
           </thead>
           <tbody>
             {rows.map((row) => (
-              <tr key={rowKey(row)} className="relative border-b border-line align-top text-ink hover:bg-subtle">
+              <tr key={rowKey(row)} className="relative border-t border-line align-top text-ink first:border-t-0 hover:bg-subtle">
                 {columns.map((column) => (
                   <td
                     key={column.id}
-                    className={`whitespace-nowrap px-3 py-3 ${
+                    className={`whitespace-nowrap px-2.5 py-3.5 first:pl-5 last:pr-5 xl:px-3 ${
                       column.align === 'right' ? 'text-right tabular-nums' : 'text-left'
                     }`}
                   >
@@ -136,7 +137,14 @@ export function DataTable<T>({
             {columns.map((column) => {
               if (column.sortKey == null) return null;
               return (
-                <span key={column.id} className="rounded-full border border-line bg-white px-3 py-1">
+                <span
+                  key={column.id}
+                  className={`inline-flex min-h-9 items-center rounded-full border px-3.5 text-sm [&>*]:min-h-8 ${
+                    isSorted(column.sortKey)
+                      ? 'on-cover border-cover bg-cover text-on-cover'
+                      : 'border-line bg-surface text-ink'
+                  }`}
+                >
                   {headerNode(column)}
                 </span>
               );
@@ -144,16 +152,17 @@ export function DataTable<T>({
           </li>
         )}
         {rows.map((row) => (
-          <li key={rowKey(row)} className="rounded-lg bg-surface p-4">
+          // relative: 종목명 링크의 after(카드 전체 누르기)가 카드 밖 화면까지 덮지 않게 한다
+          <li key={rowKey(row)} className="relative rounded-md bg-surface p-4">
             <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-              <span className="font-semibold text-ink">{columns[0]?.cell(row)}</span>
+              <span className="text-base font-extrabold text-ink [&_a]:font-extrabold">{columns[0]?.cell(row)}</span>
               {metaColumns.map((column) => (
                 <span key={column.id} className="text-meta text-muted tabular-nums">
                   {column.cell(row)}
                 </span>
               ))}
             </div>
-            <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2">
+            <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">
               {valueColumns.map((column) => (
                 <div key={column.id} className="text-sm">
                   <span className="block text-meta text-muted">{column.header}</span>

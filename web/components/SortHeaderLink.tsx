@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowDown, ArrowUp } from 'lucide-react';
 
 // FS 7장 SortHeaderLink: 링크 모드 열 제목. 주소는 호출하는 쪽이 nextListSort + listHref로 만들어 준다 (서버가 다시 그림)
-// DESIGN 6-6: 정렬 중인 열은 ink 굵게 + 작은 화살표 (화살표 글자 대신 lucide 아이콘)
+// DESIGN-V3 6-12: 정렬 중인 열은 굵게 + 작은 화살표. 글자색은 놓인 자리(가지색 머리 줄·정렬 칩)를 따른다
 export function SortHeaderLink({
   href,
   label,
@@ -17,7 +17,7 @@ export function SortHeaderLink({
   return (
     <Link
       href={href}
-      className={`inline-flex items-center gap-1 hover:text-ink-sub ${sorted ? 'font-bold text-ink' : 'text-ink-sub'}`}
+      className={`inline-flex items-center gap-1 underline-offset-4 hover:underline ${sorted ? 'font-extrabold' : ''}`}
     >
       {label}
       {sorted &&

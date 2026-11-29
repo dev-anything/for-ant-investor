@@ -164,16 +164,18 @@ export function SearchBox({ compact = false }: SearchBoxProps) {
   };
 
   return (
-    <div className="relative w-full max-w-[640px]">
+    <div className={`relative w-full ${compact ? '' : 'max-w-[720px]'}`}>
       <label htmlFor={inputId} className="sr-only">
         {copy.search.label}
       </label>
-      {/* DESIGN 5-1·6-8: 큰 검색창만 왼쪽 돋보기. 작은 검색창은 헤더 버튼이 이미 있다 */}
-      {!compact && (
-        <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted">
-          <Search size={20} strokeWidth={2} aria-hidden="true" />
-        </span>
-      )}
+      {/* DESIGN-V3 6-1: 왼쪽 돋보기. 작은 검색창은 가지색 위라 옅은 보라 아이콘이다 */}
+      <span
+        className={`pointer-events-none absolute top-1/2 -translate-y-1/2 ${
+          compact ? 'left-4 text-on-cover-sub' : 'left-5 text-brand'
+        }`}
+      >
+        <Search size={compact ? 16 : 22} strokeWidth={2} aria-hidden="true" />
+      </span>
       <input
         id={inputId}
         ref={inputRef}
@@ -191,8 +193,8 @@ export function SearchBox({ compact = false }: SearchBoxProps) {
         onBlur={close}
         className={
           compact
-            ? 'h-10 w-full rounded-md border border-line bg-white px-3 text-sm text-ink placeholder:text-ink-sub focus:border-brand focus-visible:ring-2 focus-visible:ring-brand/30'
-            : 'h-14 w-full rounded-lg border border-line bg-white pl-12 pr-4 text-base text-ink placeholder:text-ink-sub focus:border-brand focus-visible:ring-2 focus-visible:ring-brand/30'
+            ? 'h-[42px] w-full rounded-full bg-cover-2 pl-11 pr-4 text-sm text-on-cover placeholder:text-on-cover-sub'
+            : 'hero-search h-14 w-full rounded-full bg-surface pl-14 pr-6 text-base text-ink placeholder:text-ink-sub sm:h-16 sm:text-lg'
         }
       />
 
@@ -204,7 +206,8 @@ export function SearchBox({ compact = false }: SearchBoxProps) {
         hidden={!showList}
         // 목록을 누를 때 입력창의 포커스가 빠지지 않게 한다 (blur로 목록이 먼저 닫히는 것 방지)
         onMouseDown={(event) => event.preventDefault()}
-        className="absolute z-10 mt-1 w-full overflow-hidden rounded-md border border-line bg-white shadow-[0_8px_24px_rgb(0_0_0/0.08)]"
+        // 홈 표지 안에서도 흰 드롭다운이라 글자색을 밝은 면 기준으로 되돌린다 (DESIGN-V3 6-1)
+        className="on-light absolute z-10 mt-2 w-full overflow-hidden rounded-md border border-line bg-surface text-left"
       >
         {showList &&
           items.map((item, index) => (
@@ -232,7 +235,7 @@ export function SearchBox({ compact = false }: SearchBoxProps) {
       </ul>
 
       {showNoResult && (
-        <p role="status" className="absolute z-10 mt-1 w-full rounded-md border border-line bg-white px-4 py-2 text-sm text-ink-sub shadow-[0_8px_24px_rgb(0_0_0/0.08)]">
+        <p role="status" className="absolute z-10 mt-2 w-full rounded-md border border-line bg-surface px-4 py-3 text-sm text-ink-sub">
           {copy.search.noResult}
         </p>
       )}

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Notice } from '@/components/Notice';
+import { PageCover } from '@/components/PageCover';
 import { UnsubscribeButton } from '@/components/UnsubscribeButton';
 import { copy } from '@/lib/copy';
 import { isUnsubscribeTokenFormat } from '@/lib/notify';
@@ -21,15 +22,17 @@ export default async function UnsubscribePage({ searchParams }: UnsubscribePageP
   const value = typeof token === 'string' ? token : null;
 
   return (
-    <div className="mx-auto w-[calc(100%-2rem)] max-w-[400px] py-12">
-      <h1 className="text-2xl font-bold text-ink">{copy.unsubscribe.pageTitle}</h1>
-      <div className="mt-6 rounded-lg border border-line bg-surface p-8">
-        {isUnsubscribeTokenFormat(value) ? (
-          <UnsubscribeButton token={value} />
-        ) : (
-          <Notice variant="box">{copy.unsubscribe.invalid}</Notice>
-        )}
+    <>
+      <PageCover title={copy.unsubscribe.pageTitle} narrow />
+      <div className="mx-auto max-w-[448px] px-4 pt-4 sm:px-6 sm:pt-6">
+        <div className="sheet">
+          {isUnsubscribeTokenFormat(value) ? (
+            <UnsubscribeButton token={value} />
+          ) : (
+            <Notice variant="box">{copy.unsubscribe.invalid}</Notice>
+          )}
+        </div>
       </div>
-    </div>
+    </>
   );
 }

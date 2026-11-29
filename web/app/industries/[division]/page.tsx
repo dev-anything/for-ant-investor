@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { cache } from 'react';
 import { DataTable, type DataColumn } from '@/components/DataTable';
+import { PageCover } from '@/components/PageCover';
 import { PageSizeSelect } from '@/components/PageSizeSelect';
 import { Pagination } from '@/components/Pagination';
 import { getDivisionName, getIndustryCompanies, type IndustryCompanyRow } from '@/lib/data/industry';
@@ -146,32 +147,37 @@ export default async function IndustryCompaniesPage({ params, searchParams }: Co
   const linkState = { path, state };
 
   return (
-    <div className="mx-auto max-w-content px-4 py-8 sm:px-6">
-      <div className="flex flex-wrap items-end justify-between gap-2">
-        <h1 className="text-2xl font-bold text-ink">{copy.industry.companyTitle(name, page.total)}</h1>
-        <Link
-          href={`/industries/${division}/compare`}
-          className="text-sm text-brand font-medium"
-        >
-          {copy.industry.compareFromList}
-        </Link>
+    <>
+      <PageCover
+        title={copy.industry.companyTitle(name, page.total)}
+        action={
+          <Link
+            href={`/industries/${division}/compare`}
+            className="inline-flex min-h-10 items-center rounded-full px-4 text-sm font-bold text-on-cover ring-[1.5px] ring-inset ring-cover-ring transition-colors hover:bg-cover-2"
+          >
+            {copy.industry.compareFromList}
+          </Link>
+        }
+      >
+        {basDt !== null && <p>{copy.industry.marketCapBasis(basDt)}</p>}
+      </PageCover>
+      <div className="mx-auto max-w-content px-4 pt-4 sm:px-6 sm:pt-6">
+        <div className="flex justify-end">
+          <PageSizeSelect size={state.size} link={linkState} />
+        </div>
+        <div className="mt-3">
+          <DataTable
+            caption={copy.industry.companyCaption}
+            columns={companyColumns(refYear)}
+            rows={page.rows}
+            rowKey={(row) => row.shortCode}
+            sort={{ key: state.sort, dir: state.dir }}
+            mode="link"
+            sortHref={(key) => listHref(path, nextListSort(state, key))}
+          />
+        </div>
+        <Pagination page={state.page} pageCount={pageCountOf(page.total, state.size)} link={linkState} />
       </div>
-      {basDt !== null && <p className="mt-1 text-meta text-ink-sub">{copy.industry.marketCapBasis(basDt)}</p>}
-      <div className="mt-4 flex justify-end">
-        <PageSizeSelect size={state.size} link={linkState} />
-      </div>
-      <div className="mt-2">
-        <DataTable
-          caption={copy.industry.companyCaption}
-          columns={companyColumns(refYear)}
-          rows={page.rows}
-          rowKey={(row) => row.shortCode}
-          sort={{ key: state.sort, dir: state.dir }}
-          mode="link"
-          sortHref={(key) => listHref(path, nextListSort(state, key))}
-        />
-      </div>
-      <Pagination page={state.page} pageCount={pageCountOf(page.total, state.size)} link={linkState} />
-    </div>
+    </>
   );
 }

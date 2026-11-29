@@ -1,6 +1,6 @@
 'use client';
 
-// FS 9-12 WatchButton, PRD F-12, DESIGN.md 5-1: 종목 화면의 "추적하기" / "추적 중" 버튼.
+// FS 9-12 WatchButton, PRD F-12, DESIGN-V3 6-3: 종목 화면의 "추적하기" / "추적 중" 버튼.
 // 공개 화면은 쿠키를 읽지 않으므로 로그인 여부와 추적 상태를 화면이 뜬 뒤 API로 묻는다.
 import { useEffect, useState } from 'react';
 import { LoginDialog } from '@/components/LoginDialog';
@@ -8,9 +8,9 @@ import { copy } from '@/lib/copy';
 
 type WatchState = 'checking' | 'logged_out' | 'off' | 'on' | 'error';
 
-// DESIGN 6-1: 높이 44px, 모서리 12px, 글자 15px/600. 응답 전·후 폭이 흔들리지 않게 최소 폭을 둔다
+// DESIGN-V3 6-3: 표지 위 알약 (48px, 640px 미만 40px). 응답 전·후 폭이 흔들리지 않게 최소 폭을 둔다
 const BUTTON_CLASS =
-  'inline-flex h-11 min-w-24 items-center justify-center rounded-md px-5 text-[15px] font-semibold transition-colors disabled:cursor-not-allowed disabled:bg-subtle disabled:text-muted';
+  'inline-flex h-10 min-w-24 items-center justify-center whitespace-nowrap rounded-full px-5 text-[15px] font-extrabold transition-colors disabled:cursor-not-allowed disabled:bg-cover-2 disabled:text-on-cover-sub disabled:ring-0 sm:h-12 sm:min-w-28 sm:px-7 sm:text-base';
 
 export function WatchButton({ code }: { code: string }) {
   const [state, setState] = useState<WatchState>('checking');
@@ -86,20 +86,22 @@ export function WatchButton({ code }: { code: string }) {
 
   return (
     <div className="flex flex-col items-end gap-1">
-      {/* DESIGN 6-1: '추적하기'는 주요 버튼(brand 채움), '추적 중'은 보조 버튼(subtle 바탕) */}
+      {/* '추적하기'는 라일락 채움, '추적 중'은 테두리 알약 */}
       <button
         type="button"
         onClick={() => void toggle()}
         disabled={disabled}
         aria-pressed={isOn}
         className={`${BUTTON_CLASS} ${
-          isOn ? 'bg-subtle text-ink hover:bg-line' : 'bg-brand text-white hover:bg-brand-hover'
+          isOn
+            ? 'text-on-cover ring-[1.5px] ring-inset ring-cover-ring hover:bg-cover-2'
+            : 'bg-lilac text-cover hover:bg-lilac-hover'
         }`}
       >
         {label}
       </button>
       {message !== null && (
-        <p role="status" className="text-meta text-ink">
+        <p role="status" className="max-w-40 text-right text-meta text-on-cover sm:max-w-xs">
           {message}
         </p>
       )}

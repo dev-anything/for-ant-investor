@@ -73,14 +73,14 @@ export function ChatFilterInput({ onApply }: ChatFilterInputProps) {
   }
 
   return (
-    <section aria-label={copy.chat.inputLabel} className="mb-4 rounded-lg bg-surface p-4 sm:p-6">
+    <section aria-label={copy.chat.inputLabel} className="mb-4 rounded-lg bg-surface p-4 sm:mb-6 sm:px-8 sm:py-6">
       {unavailable ? (
         <p className="text-sm text-ink">{copy.chat.unavailable}</p>
       ) : (
         <>
           {/* 640px 미만에서는 라벨을 위 줄로 내리고 입력칸이 가로 폭을 채우게 한다 (360px 넘침 방지) */}
           <form onSubmit={handleSubmit} className="flex flex-col items-stretch gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-            <label htmlFor="chat-filter-text" className="w-full text-sm font-semibold text-ink sm:w-auto">
+            <label htmlFor="chat-filter-text" className="w-full text-base font-bold text-ink sm:mr-2 sm:w-auto">
               {copy.chat.inputLabel}
             </label>
             <input
@@ -89,26 +89,26 @@ export function ChatFilterInput({ onApply }: ChatFilterInputProps) {
               value={text}
               maxLength={CHAT_MAX_INPUT}
               onChange={(event) => setText(event.target.value)}
-              className="h-12 min-w-0 w-full rounded-md border border-line bg-white px-3 text-sm text-ink focus:border-brand focus-visible:ring-2 focus-visible:ring-brand/30 sm:flex-1 sm:w-auto"
+              className="h-11 w-full min-w-0 rounded-full border border-line bg-surface px-4 text-sm text-ink sm:w-auto sm:flex-1"
             />
             {/* DESIGN.md 6-1: 필터 적용 버튼은 주요 버튼 (보라 채움) */}
             <button
               type="submit"
               disabled={pending || text.trim().length === 0}
-              className="h-11 w-full rounded-md bg-brand px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-hover disabled:bg-subtle disabled:text-muted sm:w-auto"
+              className="h-11 w-full rounded-full bg-brand px-6 text-sm font-bold text-white transition-colors hover:bg-brand-hover disabled:bg-subtle disabled:text-muted sm:w-auto"
             >
               {copy.chat.submit}
             </button>
           </form>
 
-          <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
             <span className="text-ink-sub">{copy.chat.examplesLead}</span>
             {CHAT_EXAMPLES.map((example) => (
               <button
                 key={example.text}
                 type="button"
                 onClick={() => handleExample(example.filters)}
-                className="rounded-full border border-line bg-white px-3 py-1 text-left text-sm text-ink hover:bg-subtle"
+                className="min-h-9 rounded-full bg-subtle px-3.5 py-1 text-left text-sm text-ink transition-colors hover:bg-brand-soft"
               >
                 {example.text}
               </button>
@@ -117,7 +117,7 @@ export function ChatFilterInput({ onApply }: ChatFilterInputProps) {
         </>
       )}
 
-      <div aria-live="polite" className="mt-2 space-y-1 text-sm text-ink">
+      <div aria-live="polite" className={`space-y-1 text-sm text-ink ${messages.length > 0 ? 'mt-3' : ''}`}>
         {messages.map((line) => (
           <p key={line}>{line}</p>
         ))}

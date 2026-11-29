@@ -3,13 +3,13 @@ import { getRecentDisclosures } from '@/lib/data/disclosures';
 import { dartViewerUrl } from '@/lib/disclosure';
 import { formatRceptDt } from '@/lib/format';
 
-// FS 9-5 DisclosureList (PRD 4장 F-17), DESIGN.md 4-1·6-9: 최근 공시 5개를 흰 카드에 담는다
+// FS 9-5 DisclosureList (PRD 4장 F-17), DESIGN-V3 6-11: 최근 공시 5개를 흰 카드에 담는다
 export async function DisclosureList({ corpCode }: { corpCode: string | null }) {
   const result = await getRecentDisclosures(corpCode);
 
   return (
-    <section aria-labelledby="disclosure-title" className="rounded-lg bg-white p-4 sm:p-6">
-      <h2 id="disclosure-title" className="text-lg font-semibold text-ink">
+    <section aria-labelledby="disclosure-title" className="sheet min-w-0">
+      <h2 id="disclosure-title" className="text-section font-extrabold text-ink">
         {copy.disclosure.title}
       </h2>
 
@@ -19,9 +19,9 @@ export async function DisclosureList({ corpCode }: { corpCode: string | null }) 
       )}
 
       {result.status === 'ok' && result.items.length > 0 && (
-        <ul className="mt-4 divide-y divide-line rounded-md border border-line bg-white">
+        <ul className="mt-3 divide-y divide-line">
           {result.items.map((item) => (
-            <li key={item.rceptNo} className="px-4 py-3">
+            <li key={item.rceptNo} className="py-3 last:pb-0">
               {/* 줄 전체가 DART 원문 링크 */}
               <a
                 href={dartViewerUrl(item.rceptNo)}

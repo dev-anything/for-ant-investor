@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { NewsBlock } from '@/components/NewsBlock';
+import { PageCover } from '@/components/PageCover';
 import { Pagination } from '@/components/Pagination';
 import { copy } from '@/lib/copy';
 import { getNewsPage } from '@/lib/data/news';
@@ -15,6 +16,8 @@ import {
 export const revalidate = 1800;
 
 const NEWS_PATH = '/news';
+const PAGE_LINK_CLASS =
+  'inline-flex h-10 items-center rounded-full border border-line bg-surface px-4 font-semibold text-ink transition-colors hover:border-brand hover:text-brand';
 
 type NewsPageProps = {
   searchParams: Promise<{ page?: string | string[] }>;
@@ -36,33 +39,31 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
   const pageState = (target: number) => ({ ...DEFAULT_LIST_STATE, page: target });
 
   return (
-    <div className="mx-auto max-w-content px-4 py-8 sm:px-6">
-      <NewsBlock
-        title={copy.news.homeTitle}
-        headingId="news-page-title"
-        titleTag="h1"
-        result={result}
-      />
-      {total !== null ? (
-        <Pagination
-          page={page}
-          pageCount={pageCount}
-          link={{ path: NEWS_PATH, state: pageState(page) }}
-        />
-      ) : (
-        <nav aria-label={copy.news.pageLabel} className="mt-4 flex justify-center gap-4 text-sm">
-          {page > 1 && (
-            <Link href={listHref(NEWS_PATH, pageState(page - 1))} className="text-brand font-medium">
-              {copy.news.prevPage}
-            </Link>
-          )}
-          {hasMore && (
-            <Link href={listHref(NEWS_PATH, pageState(page + 1))} className="text-brand font-medium">
-              {copy.news.nextPage}
-            </Link>
-          )}
-        </nav>
-      )}
-    </div>
+    <>
+      <PageCover title={copy.news.homeTitle} titleId="news-page-title" />
+      <div className="mx-auto max-w-content px-4 pt-4 sm:px-6 sm:pt-6">
+        <NewsBlock headingId="news-page-title" result={result} />
+        {total !== null ? (
+          <Pagination
+            page={page}
+            pageCount={pageCount}
+            link={{ path: NEWS_PATH, state: pageState(page) }}
+          />
+        ) : (
+          <nav aria-label={copy.news.pageLabel} className="mt-6 flex justify-center gap-2 text-sm">
+            {page > 1 && (
+              <Link href={listHref(NEWS_PATH, pageState(page - 1))} className={PAGE_LINK_CLASS}>
+                {copy.news.prevPage}
+              </Link>
+            )}
+            {hasMore && (
+              <Link href={listHref(NEWS_PATH, pageState(page + 1))} className={PAGE_LINK_CLASS}>
+                {copy.news.nextPage}
+              </Link>
+            )}
+          </nav>
+        )}
+      </div>
+    </>
   );
 }

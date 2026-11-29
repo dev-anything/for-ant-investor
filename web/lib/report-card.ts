@@ -43,3 +43,13 @@ export function shouldShowReportCard(
   }
   return true;
 }
+
+/**
+ * 리포트카드에 "같은 업종 회사 보기" 링크만 남는지 본다 (금융회사인데 자본잠식 안내·문장이 없고 업종만 있음).
+ * 이때는 빈 카드를 두지 않고 링크 한 줄 + PER·PBR | 배당 두 칸으로 놓는다 (DESIGN-V3 5-2).
+ */
+export function isLinkOnlyReportCard(summary: StockSummary, industry: StockIndustry | null): boolean {
+  const { isFinancial, capitalImpairment } = summary;
+  const hasCapitalNotice = capitalImpairment === 'full' || capitalImpairment === 'partial';
+  return isFinancial && !hasCapitalNotice && topInsights(summary.insights).length === 0 && industry !== null;
+}

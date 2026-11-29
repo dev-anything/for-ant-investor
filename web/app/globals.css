@@ -1,90 +1,160 @@
-@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+@import "wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.css";
 @import "tailwindcss";
-/* FS 9-8, DESIGN.md 6-11: driver.js 투어 말풍선 및 버튼 스타일 (3차 색·모서리로 덮어씀) */
+/* FS 9-8: driver.js 투어 말풍선 (DESIGN-V3 6-9 색·모서리로 덮어씀) */
 @import "driver.js/dist/driver.css";
 
 @theme {
-  /* DESIGN.md 2-1 포인트 색과 중립 색 */
-  --color-brand: #6D28D9;
-  --color-brand-hover: #5B21B6;
-  --color-brand-soft: #F3EEFF;
-  --color-page: #F7F7F8;
+  /* DESIGN-V3 2: 표지(짙은 가지색)와 그 위의 색 */
+  --color-cover: #2B1648;
+  --color-cover-2: #3C2363;
+  --color-cover-line: #573D82;
+  --color-cover-ring: #8F73C4;
+  --color-on-cover: #FFFFFF;
+  --color-on-cover-sub: #CFC0EA;
+  --color-lilac: #DCCBFF;
+  --color-lilac-hover: #EBE0FF;
+
+  /* DESIGN-V3 2: 밝은 면. page가 바탕(canvas)이다 */
+  --color-brand: #6B31C4;
+  --color-brand-hover: #57269F;
+  --color-brand-soft: #EFE7FC;
+  --color-page: #EFECF5;
   --color-surface: #FFFFFF;
-  --color-subtle: #F4F4F5;
-  --color-ink: #18181B;
-  --color-ink-sub: #52525B;
-  --color-muted: #71717A;
-  --color-line: #E4E4E7;
-  --color-bar-past: #D4D4D8;
-  --color-skeleton: #EDEDF0;
-  --color-overlay: rgb(0 0 0 / 0.45);
+  --color-subtle: #F5F2FA;
+  --color-ink: #1E1530;
+  --color-ink-sub: #51476A;
+  --color-muted: #6C6284;
+  --color-line: #E2DCEE;
+  --color-bar-past: #CBBFE3;
+  --color-skeleton: #E0DAEC;
+  --color-overlay: rgb(30 21 48 / 0.6);
 
-  /* DESIGN.md 3 글꼴과 글자 크기 */
-  --font-sans: "Pretendard Variable", Pretendard, -apple-system, system-ui, sans-serif;
+  /* DESIGN-V3 3: 글꼴과 글자 크기 */
+  /* Wanted Sans에 없는 글자(예: 공시 제목의 `ㆍ`)는 시스템 한글 글꼴로 넘긴다 */
+  --font-sans: "Wanted Sans Variable", "Wanted Sans", -apple-system, system-ui, "Apple SD Gothic Neo",
+    "Malgun Gothic", "Noto Sans KR", sans-serif;
   --text-meta: 0.8125rem;
+  --text-latest: 1.1875rem;
+  --text-section: 1.375rem;
   --text-hero: 2rem;
+  --text-metric: 3.25rem;
+  --text-cover-title: 3.5rem;
 
-  /* DESIGN.md 4-1 카드·버튼 모서리, 최대 폭 */
+  /* DESIGN-V3 4: 말풍선 12px, 타일 16px, 종이 24px. 버튼·칩은 rounded-full */
   --radius-sm: 0.5rem;
   --radius: 0.75rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
   --container-content: 1200px;
 
-  /* DESIGN.md 6-13 스켈레톤 반짝임 */
+  /* DESIGN-V3 4: 그림자는 표지에 걸친 실적 종이 하나만 */
+  --shadow-sheet: 0 18px 40px -24px rgb(43 22 72 / 0.45);
+
+  /* DESIGN-V3 6-10 스켈레톤 반짝임 */
   --animate-skeleton: skeleton-shimmer 1.5s ease-in-out infinite;
 }
 
-/* DESIGN.md 6-13: 천천히 밝아졌다 어두워진다 */
+/* DESIGN-V3 4: 흰 종이. 640px 미만은 모서리와 안쪽 여백을 줄인다 */
+@utility sheet {
+  background-color: var(--color-surface);
+  border-radius: 1.25rem;
+  padding: 1.25rem 1rem;
+  @variant sm {
+    border-radius: var(--radius-lg);
+    padding: 1.75rem 2rem;
+  }
+}
+
+/* DESIGN-V3 6-10: 천천히 밝아졌다 어두워진다 */
 @keyframes skeleton-shimmer {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.55; }
 }
 
-/* DESIGN.md 1, 4-1: 연회색 바탕 위에 흰 카드를 올린다 */
+/* DESIGN-V3 3: 연보라 바탕 위에 흰 종이. 한글은 낱말에서 줄을 바꾼다 */
 body {
   background-color: var(--color-page);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
-/* DESIGN.md 6-15: 키보드 포커스는 보라 2px 링 */
+/* DESIGN-V3 2: 포커스 링은 밝은 면 보라, 짙은 면 라일락. 짙은 면 안의 흰 상자(모달)는 되돌린다 */
 :focus-visible {
   outline: 2px solid var(--color-brand);
   outline-offset: 2px;
 }
+.on-cover :focus-visible {
+  outline-color: var(--color-lilac);
+}
+.on-cover .on-light :focus-visible {
+  outline-color: var(--color-brand);
+}
+/* 홈 큰 검색창: 알약에 딱 붙는 라일락 테 하나. 테두리·ring을 겹치면 두 겹으로 보인다 */
+.on-cover .hero-search:focus-visible {
+  outline: 4px solid var(--color-lilac);
+  outline-offset: 0;
+}
 
-/* DESIGN.md 6-11: 말풍선은 흰 팝오버, 다음 버튼만 보라 채움 */
+/* DESIGN-V3 6-9: 가지색 말풍선, 다음 버튼만 라일락 채움 */
 .driver-popover {
-  background-color: var(--color-surface);
-  color: var(--color-ink);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius);
+  background-color: var(--color-cover);
+  color: var(--color-on-cover);
+  border: 1px solid var(--color-cover-ring);
+  border-radius: var(--radius-md);
   box-shadow: none;
+  padding: 20px;
+}
+.driver-popover,
+.driver-popover * {
+  font-family: var(--font-sans);
 }
 .driver-popover-title {
-  color: var(--color-ink);
-  font-weight: 700;
+  color: var(--color-on-cover);
+  font-weight: 800;
 }
 .driver-popover-description {
-  color: var(--color-ink-sub);
+  color: var(--color-on-cover);
 }
 .driver-popover-progress-text {
-  color: var(--color-muted);
+  color: var(--color-on-cover-sub);
 }
 .driver-popover-footer-btn,
 .driver-popover-navigation-btns button {
-  background-color: var(--color-surface);
-  color: var(--color-ink);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius);
+  background-color: transparent;
+  color: var(--color-on-cover);
+  border: 1px solid var(--color-cover-ring);
+  border-radius: 9999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
   text-shadow: none;
 }
-.driver-popover-navigation-btns .driver-popover-next-btn {
-  background-color: var(--color-brand);
-  color: var(--color-surface);
-  border-color: var(--color-brand);
+/* driver.css가 올림·포커스에 밝은 바탕을 칠해 흰 글자가 안 보이므로 덮어쓴다 */
+.driver-popover-navigation-btns button:hover,
+.driver-popover-navigation-btns button:focus {
+  background-color: var(--color-cover-2);
 }
+.driver-popover-navigation-btns button:focus-visible {
+  outline: 2px solid var(--color-lilac);
+  outline-offset: 2px;
+}
+.driver-popover-navigation-btns .driver-popover-next-btn {
+  background-color: var(--color-lilac);
+  color: var(--color-cover);
+  border-color: var(--color-lilac);
+  font-weight: 800;
+}
+.driver-popover-navigation-btns .driver-popover-next-btn:hover,
+.driver-popover-navigation-btns .driver-popover-next-btn:focus {
+  background-color: var(--color-lilac-hover);
+}
+/* 말풍선 꼬리: 향하는 쪽 테두리 색만 가지색으로 바꾼다 */
+.driver-popover-arrow.driver-popover-arrow-side-left { border-left-color: var(--color-cover-ring); }
+.driver-popover-arrow.driver-popover-arrow-side-right { border-right-color: var(--color-cover-ring); }
+.driver-popover-arrow.driver-popover-arrow-side-top { border-top-color: var(--color-cover-ring); }
+.driver-popover-arrow.driver-popover-arrow-side-bottom { border-bottom-color: var(--color-cover-ring); }
 
 /* FS 9-8: 640px 미만은 말풍선을 화면 아래쪽에 고정한다. 화살표는 숨긴다 */
 @media (max-width: 639.98px) {
@@ -102,7 +172,7 @@ body {
   }
 }
 
-/* DESIGN.md 8: 움직임은 최소한만. 스켈레톤 반짝임과 전환을 끈다 */
+/* DESIGN-V3 7: 움직임은 최소한만. 스켈레톤 반짝임과 전환을 끈다 */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;

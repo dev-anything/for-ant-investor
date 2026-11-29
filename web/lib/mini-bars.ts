@@ -61,6 +61,21 @@ export function barBox(value: number, scale: BarScale): BarBox {
   };
 }
 
+/**
+ * 양수 막대 값 글자의 아래쪽 위치 (px, 막대 영역 아래가 0).
+ * 기준 점선이 글자 자리를 가로지르면 글자를 점선 바로 위로 올린다. 점선이 없으면 line에 null.
+ */
+export function valueLabelBottomPx(
+  barTopPx: number,
+  linePx: number | null,
+  { gapPx, lineGapPx, labelHeightPx }: { gapPx: number; lineGapPx: number; labelHeightPx: number },
+): number {
+  const bottom = barTopPx + gapPx;
+  if (linePx === null) return bottom;
+  const isCrossed = linePx > bottom - lineGapPx && linePx < bottom + labelHeightPx + lineGapPx;
+  return isCrossed ? linePx + lineGapPx : bottom;
+}
+
 /** 기준선 오른쪽 글자. 소수 없이 `0%`·`100%`·`1배`로 적는다. */
 export function barLineText(line: number, gauge: AnyGaugeKey): string {
   return `${line}${gaugeUnitSuffix(gauge)}`;

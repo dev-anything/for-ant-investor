@@ -1,6 +1,5 @@
-import Link from 'next/link';
-
 import { CapitalNotice } from '@/components/CapitalNotice';
+import { IndustryCompareLink } from '@/components/IndustryCompareLink';
 import { InsightList } from '@/components/InsightList';
 import { MetricRow } from '@/components/MetricRow';
 import { getDisplayYears } from '@/lib/chart-data';
@@ -11,7 +10,7 @@ import { compareToIndustry, type IndustryCompare } from '@/lib/industry';
 import { topInsights } from '@/lib/insights';
 import { latestValue, metricValues, shouldShowReportCard } from '@/lib/report-card';
 
-// FS 8-2 ReportCard / PRD 4장 F-05, DESIGN.md 4-1 흰 카드(rounded-lg, p-4 sm:p-6), 5-2.
+// FS 8-2 ReportCard / PRD 4장 F-05, DESIGN-V3 5-2·6-5: 흰 종이 안에 지표 칸.
 // 순서: 금융회사 자본잠식 안내 → 눈여겨볼 변화 → 지표 3개(매출 증가율 → 영업이익률 → 부채비율) → 같은 업종 회사 보기
 export function ReportCard({
   summary,
@@ -37,22 +36,18 @@ export function ReportCard({
   const debtValues = metricValues(displayYears, 'debt_ratio');
 
   return (
-    <section aria-labelledby="report-card-title" className="rounded-lg bg-surface p-4 sm:p-6">
-      <h2 id="report-card-title" className="text-lg font-semibold text-ink">
+    <section aria-labelledby="report-card-title" className="sheet">
+      <h2 id="report-card-title" className="text-section font-extrabold text-ink">
         {copy.reportCard.title}
       </h2>
-      <div className="mt-4">
-        {isFinancial && hasCapitalNotice && (
-          <div className="py-2">
-            <CapitalNotice impairment={capitalImpairment} />
-          </div>
-        )}
+      <div className="mt-4 space-y-3">
+        {isFinancial && hasCapitalNotice && <CapitalNotice impairment={capitalImpairment} />}
         <InsightList items={insightItems} />
         {/* 금융회사는 지표 3개 눈금을 그리지 않는다 (PRD 3-6, F-05) */}
         {!isFinancial && (
           <>
             {/* 업종 정보가 없으면 지표마다 반복하지 않고 한 번만 알린다 (PRD 4장 F-08) */}
-            {industry === null && <p className="py-4 text-sm text-ink-sub">{copy.industry.noIndustry}</p>}
+            {industry === null && <p className="text-sm text-ink-sub">{copy.industry.noIndustry}</p>}
             {/* data-tour="debt": 부채비율 행 또는 그 자리의 완전 자본잠식 상자를 짚는다 (FS 9-1) */}
             <MetricRow
               gauge="revenue_growth"
@@ -84,13 +79,8 @@ export function ReportCard({
         )}
         {/* 금융회사도 업종이 있으면 링크를 보여준다 (FS 9-2) */}
         {industry !== null && (
-          <p className="border-t border-line pt-4">
-            <Link
-              href={`/industries/${industry.divisionCode}/compare`}
-              className="text-sm text-brand font-medium"
-            >
-              {copy.industry.compareLink}
-            </Link>
+          <p className="pt-2">
+            <IndustryCompareLink divisionCode={industry.divisionCode} />
           </p>
         )}
       </div>

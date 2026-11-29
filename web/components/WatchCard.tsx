@@ -12,8 +12,9 @@ import {
   summarizeInsights,
 } from '@/lib/mypage';
 
-// DESIGN 6-15: 포커스 링은 globals.css의 :focus-visible 규칙이 맡으므로 중복 클래스를 두지 않는다
-const CARD_CLASS = 'block h-full rounded-lg border border-line bg-surface p-4 transition-colors hover:bg-subtle';
+// DESIGN-V3 6-13: 16px 타일. 누를 수 있는 카드만 올림에 보라 테두리를 준다
+const CARD_CLASS = 'block h-full rounded-md border border-transparent bg-surface p-4 sm:p-5';
+const LINK_CARD_CLASS = `${CARD_CLASS} transition-colors hover:border-brand`;
 
 export function WatchCard({ watch }: { watch: WatchEntry }) {
   const body = <WatchCardBody watch={watch} />;
@@ -22,7 +23,7 @@ export function WatchCard({ watch }: { watch: WatchEntry }) {
     return <div className={CARD_CLASS}>{body}</div>;
   }
   return (
-    <Link href={`/stocks/${watch.shortCode}`} className={CARD_CLASS}>
+    <Link href={`/stocks/${watch.shortCode}`} className={LINK_CARD_CLASS}>
       {body}
     </Link>
   );
@@ -38,7 +39,7 @@ function WatchCardBody({ watch }: { watch: WatchEntry }) {
 
   return (
     <>
-      <h3 className="text-base font-semibold text-ink">
+      <h3 className="text-lg font-extrabold text-ink">
         {watch.name}
         {watch.shortCode !== null && <span className="ml-1 text-sm font-normal text-ink-sub">({watch.shortCode})</span>}
       </h3>

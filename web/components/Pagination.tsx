@@ -9,7 +9,7 @@ import { listHref, type ListLink } from '@/lib/params';
 
 // FS 7장 Pagination: 이전·다음 + 쪽 번호 (현재 쪽 앞뒤 2쪽). 쪽 수가 1이면 그리지 않는다.
 // onChange(스크리너 버튼) 또는 link(업종 목록 링크 모드: URL 쿼리만 바꿔 서버가 다시 그린다) 가운데 하나를 쓴다.
-// DESIGN 6-7: 36px 정사각형, 현재 쪽만 보라 채움, 화살표는 lucide 아이콘.
+// DESIGN 6-7, DESIGN-V3 6-3: 36px 원형, 현재 쪽만 보라 채움, 화살표는 lucide 아이콘.
 export function Pagination({
   page,
   pageCount,
@@ -25,7 +25,7 @@ export function Pagination({
 
   // DESIGN 6-15: 포커스 링은 globals.css의 :focus-visible 규칙이 맡으므로 중복 클래스를 두지 않는다
   const baseButtonClass =
-    'inline-flex h-9 w-9 items-center justify-center rounded-sm text-sm transition-colors disabled:opacity-40';
+    'inline-flex h-9 w-9 items-center justify-center rounded-full text-sm transition-colors disabled:opacity-40';
   const normalClass = `${baseButtonClass} text-ink-sub hover:bg-subtle`;
   const currentClass = `${baseButtonClass} bg-brand font-bold text-white`;
 

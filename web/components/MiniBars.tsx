@@ -1,16 +1,18 @@
 'use client';
 
-// FS 9-12 MiniBars: 추적 카드의 작은 막대 묶음 (PRD F-12, F-02와 같은 기준·단위, DESIGN.md 6-4).
+// FS 9-12 MiniBars: 추적 카드의 작은 막대 묶음 (PRD F-12, F-02와 같은 기준·단위, DESIGN-V3 6-7).
 // 값 라벨은 없고, 같은 값을 담은 시각적으로 숨긴 표를 붙인다 (F-02 접근성 규칙과 같음).
 import { useId } from 'react';
 import { Bar, BarChart, Cell, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from 'recharts';
-import { BASELINE_STROKE, HATCH_STROKE, LATEST_FILL, PAST_FILL } from '@/components/ResultsChart';
+import { BASELINE_STROKE, HatchPattern, LATEST_FILL, PAST_FILL } from '@/components/ResultsChart';
 import { getAxisDomain } from '@/lib/chart-data';
 import { copy } from '@/lib/copy';
 import type { MiniChart } from '@/lib/mypage';
 
 // 카드 안에서 세 막대가 한 줄에 들어가는 높이 (px). 실적 그래프(200px)보다 작다
 const MINI_CHART_HEIGHT_PX = 72;
+// 좁은 막대라 모서리는 실적 그래프(12px)보다 작게 (px)
+const MINI_BAR_RADIUS_PX = 8;
 
 interface MiniBarsProps {
   charts: MiniChart[];
@@ -26,7 +28,7 @@ export function MiniBars({ charts }: MiniBarsProps) {
   );
 }
 
-// 막대 하나. DESIGN.md 6-4: 최신 연도 보라, 과거 연회색, 적자 막대는 빗금 무늬
+// 막대 하나. DESIGN-V3 6-7: 최신 연도 보라, 과거 연보라, 적자 막대는 빗금 무늬
 function MiniBar({ chart }: { chart: MiniChart }) {
   const domain = getAxisDomain(chart.bars);
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
@@ -39,31 +41,13 @@ function MiniBar({ chart }: { chart: MiniChart }) {
         <ResponsiveContainer width="100%" height={MINI_CHART_HEIGHT_PX}>
           <BarChart data={chart.bars} margin={{ top: 4, right: 2, bottom: 2, left: 2 }}>
             <defs>
-              <pattern
-                id={hatchPastId}
-                width="6"
-                height="6"
-                patternUnits="userSpaceOnUse"
-                patternTransform="rotate(45)"
-              >
-                <rect width="6" height="6" style={{ fill: PAST_FILL }} />
-                <line x1="0" y1="0" x2="0" y2="6" style={{ stroke: HATCH_STROKE }} strokeWidth="2" />
-              </pattern>
-              <pattern
-                id={hatchLatestId}
-                width="6"
-                height="6"
-                patternUnits="userSpaceOnUse"
-                patternTransform="rotate(45)"
-              >
-                <rect width="6" height="6" style={{ fill: LATEST_FILL }} />
-                <line x1="0" y1="0" x2="0" y2="6" style={{ stroke: HATCH_STROKE }} strokeWidth="2" />
-              </pattern>
+              <HatchPattern id={hatchPastId} fill={PAST_FILL} />
+              <HatchPattern id={hatchLatestId} fill={LATEST_FILL} />
             </defs>
             <YAxis hide domain={domain} />
             <XAxis dataKey="label" hide />
-            <ReferenceLine y={0} stroke={BASELINE_STROKE} strokeWidth={1} ifOverflow="extendDomain" />
-            <Bar dataKey="value" isAnimationActive={false} radius={[4, 4, 0, 0]}>
+            <ReferenceLine y={0} stroke={BASELINE_STROKE} strokeWidth={1.5} ifOverflow="extendDomain" />
+            <Bar dataKey="value" isAnimationActive={false} radius={[MINI_BAR_RADIUS_PX, MINI_BAR_RADIUS_PX, 0, 0]}>
               {chart.bars.map((bar, index) => {
                 const isLatest = index === chart.bars.length - 1;
                 let fill: string;
@@ -79,23 +63,26 @@ function MiniBar({ chart }: { chart: MiniChart }) {
         </ResponsiveContainer>
       </div>
       <p className="mt-1 text-center text-meta text-ink-sub">{chart.title}</p>
-      <table className="sr-only">
-        <caption>{chart.title}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{copy.results.yearHeader}</th>
-            <th scope="col">{chart.title}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {chart.bars.map((bar) => (
-            <tr key={bar.fiscalYear}>
-              <th scope="row">{bar.label}</th>
-              <td>{bar.exactText ?? copy.results.notProvided}</td>
+      {/* 표는 1px 폭을 따르지 않아 좁은 화면에서 가로로 넘친다. 감싼 div를 숨긴다 */}
+      <div className="sr-only">
+        <table>
+          <caption>{chart.title}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{copy.results.yearHeader}</th>
+              <th scope="col">{chart.title}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {chart.bars.map((bar) => (
+              <tr key={bar.fiscalYear}>
+                <th scope="row">{bar.label}</th>
+                <td>{bar.exactText ?? copy.results.notProvided}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

@@ -12,7 +12,10 @@ export async function HomeNews() {
       headingId="home-news-title"
       result={result}
       footer={
-        <Link href="/news" className="font-medium text-brand hover:text-brand-hover">
+        <Link
+          href="/news"
+          className="inline-flex min-h-10 items-center rounded-full bg-subtle px-4 text-ink transition-colors hover:bg-brand-soft"
+        >
           {copy.news.moreLink}
         </Link>
       }

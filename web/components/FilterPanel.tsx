@@ -36,14 +36,14 @@ export function FilterPanel({
             return (
               <li
                 key={id}
-                className="inline-flex items-center gap-1 rounded-full border border-brand bg-brand-soft px-3 py-1 text-sm font-bold text-brand"
+                className="inline-flex items-center gap-1 rounded-full bg-cover px-3 py-1 text-sm font-bold text-on-cover"
               >
                 <span>{label}</span>
                 <button
                   type="button"
                   aria-label={copy.screener.removeChip(label)}
                   onClick={() => onToggle(id)}
-                  className="px-1 text-ink-sub hover:text-ink"
+                  className="px-1 text-on-cover-sub hover:text-on-cover"
                 >
                   ✕
                 </button>
@@ -53,10 +53,10 @@ export function FilterPanel({
         </ul>
       )}
 
-      <div className="space-y-1">
+      <div className="divide-y divide-line">
         {FILTER_GROUPS.map((group: FilterGroup) => (
           <details key={group} open className="group">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 rounded py-2 text-sm font-semibold text-ink-sub [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 rounded-sm py-3 text-base font-extrabold text-ink [&::-webkit-details-marker]:hidden">
               <span>{group}</span>
               <ChevronDown
                 aria-hidden="true"
@@ -85,7 +85,7 @@ export function FilterPanel({
                       onBlur={() => onHover(null)}
                       className={`inline-flex min-h-9 min-w-0 flex-1 items-center whitespace-normal break-words rounded-full border px-4 py-1 text-left text-sm transition-colors ${
                         isSelected
-                          ? 'border-brand bg-brand-soft font-bold text-brand'
+                          ? 'border-cover bg-cover font-bold text-on-cover'
                           : 'border-line bg-white text-ink hover:bg-subtle'
                       } ${isBlocked ? 'opacity-40' : ''}`}
                     >
@@ -102,7 +102,7 @@ export function FilterPanel({
         ))}
       </div>
 
-      <p role="status" aria-live="polite" className="mt-3 min-h-5 text-sm text-ink-sub">
+      <p role="status" aria-live="polite" className={`text-sm font-medium text-ink ${notice ? 'mt-3 rounded-md bg-subtle px-3 py-2' : ''}`}>
         {notice ?? ''}
       </p>
     </>
@@ -112,7 +112,7 @@ export function FilterPanel({
     <>
       {/* 모바일(lg 미만): 패널 전체를 접고, 요약에 고른 조건 수를 그대로 보여 준다 */}
       <details className="rounded-lg bg-surface p-4 sm:p-6 lg:hidden">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-ink [&::-webkit-details-marker]:hidden">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 rounded-sm text-base font-extrabold text-ink [&::-webkit-details-marker]:hidden">
           <span className="flex items-center gap-2">
             <span>고른 조건</span>
             {selectedCount > 0 && (
@@ -127,7 +127,7 @@ export function FilterPanel({
       </details>
 
       {/* PC(lg 이상): 필터 묶음은 기본 펼침 상태로 항상 보인다 */}
-      <section aria-labelledby="filter-panel-title" className="hidden rounded-lg bg-surface p-4 sm:p-6 lg:block">
+      <section aria-labelledby="filter-panel-title" className="hidden rounded-lg bg-surface px-5 py-4 lg:block">
         <h2 id="filter-panel-title" className="sr-only">
           고를 조건
         </h2>

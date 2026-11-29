@@ -16,10 +16,10 @@ export function AuthField({ label, value, onValueChange, hint, ...inputProps }: 
 
   return (
     <div className="space-y-1">
-      <label htmlFor={inputId} className="block text-sm text-ink">
+      <label htmlFor={inputId} className="block text-sm font-bold text-ink">
         {label}
         {hint !== undefined && (
-          <span id={hintId} className="ml-2 text-meta text-ink-sub">
+          <span id={hintId} className="ml-2 text-meta font-normal text-ink-sub">
             {hint}
           </span>
         )}
@@ -30,7 +30,7 @@ export function AuthField({ label, value, onValueChange, hint, ...inputProps }: 
         value={value}
         onChange={(event) => onValueChange(event.target.value)}
         aria-describedby={hint !== undefined ? hintId : undefined}
-        className="h-12 w-full rounded-md border border-line bg-surface px-4 text-base text-ink placeholder:text-muted focus-visible:border-brand"
+        className="h-12 w-full rounded-full border border-line bg-surface px-5 text-base text-ink placeholder:text-muted"
       />
     </div>
   );
@@ -42,7 +42,7 @@ export function AuthSubmit({ label, disabled }: { label: string; disabled: boole
     <button
       type="submit"
       disabled={disabled}
-      className="h-11 w-full rounded-md bg-brand px-5 text-base font-semibold text-white transition-colors hover:bg-brand-hover active:bg-brand-hover disabled:cursor-not-allowed disabled:bg-subtle disabled:text-muted"
+      className="h-12 w-full rounded-full bg-brand px-5 text-base font-bold text-white transition-colors hover:bg-brand-hover active:bg-brand-hover disabled:cursor-not-allowed disabled:bg-subtle disabled:text-muted"
     >
       {label}
     </button>

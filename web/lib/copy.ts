@@ -6,6 +6,8 @@
 export const copy = {
   brand: '재무 레이더',
   nav: {
+    // 상단 메뉴와 ≡ 버튼의 스크린 리더 이름
+    label: '주요 메뉴',
     search: '종목 검색',
     screener: '조건으로 찾기',
     // PRD 4장 F-15 상단 메뉴 세 번째 (2차)

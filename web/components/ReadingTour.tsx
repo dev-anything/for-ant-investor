@@ -1,10 +1,19 @@
 'use client';
 
+import { X } from 'lucide-react';
 import { useState, useSyncExternalStore } from 'react';
+
 import { copy } from '@/lib/copy';
 import { TOUR_SEEN_KEY, TOUR_SEEN_VALUE, buildTourSteps, parseTourKeys } from '@/lib/tour';
 
-// PRD 4장 F-16, FS 9-8, DESIGN.md 5-1: 종목 화면 알림 띠 + "읽는 순서" 버튼 (status='ok'에서만 StockHeader가 그린다)
+// 표지 위 테두리 알약 버튼 (DESIGN-V3 6-3)
+const GHOST_BUTTON_CLASS =
+  'h-9 whitespace-nowrap rounded-full px-4 text-sm font-bold text-on-cover ring-[1.5px] ring-inset ring-cover-ring transition-colors hover:bg-cover-2';
+// 알림이 떠 있을 때의 고정 버튼은 같은 동작이 두 번 강조되지 않게 테두리를 뺀다
+const QUIET_BUTTON_CLASS =
+  'h-9 whitespace-nowrap rounded-full px-3 text-sm font-semibold text-on-cover-sub transition-colors hover:bg-cover-2 hover:text-on-cover';
+
+// PRD 4장 F-16, FS 9-8, DESIGN-V3 6-9: 종목 표지 안 알림 + "읽는 순서" 버튼 (status='ok'에서만 StockHeader가 그린다)
 // localStorage는 막혀 있을 수 있어서 읽기·쓰기 모두 try/catch로 감싼다. 실패해도 화면은 동작해야 한다 (PRD F-16)
 
 // 저장된 값이 바뀌는 일이 없어 구독은 하지 않는다 (같은 화면 안에서 본 것 표시는 dismissed로 처리)
@@ -104,38 +113,37 @@ export function ReadingTour({ isFinancial }: { isFinancial: boolean }) {
   }
 
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-3">
+    <div
+      className={`flex flex-wrap items-center gap-2 ${
+        bannerVisible ? 'mt-4 border-t border-cover-line pt-3 sm:mt-7 sm:pt-4' : 'mt-3 sm:mt-5'
+      }`}
+    >
       {bannerVisible && (
         <div
           role="region"
           aria-label={copy.tour.regionLabel}
-          className="flex min-w-0 flex-1 flex-wrap items-center gap-2 rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink"
+          className="flex min-w-0 basis-full flex-wrap items-center gap-2 text-sm text-on-cover sm:flex-1 sm:basis-0 sm:text-[15px]"
         >
           {/* 640px 미만에서는 문장이 한 줄을 쓰고 버튼은 아래 줄로 내려간다 (DESIGN-V2 2-2) */}
           <p className="min-w-0 basis-full sm:flex-1 sm:basis-auto">{copy.tour.banner}</p>
-          {/* DESIGN.md 6-1: 보조 버튼 (subtle 바탕 + ink 글자) */}
-          <button
-            type="button"
-            onClick={handleStart}
-            className="rounded-md bg-subtle px-3 py-1.5 text-sm font-medium text-ink hover:bg-line"
-          >
+          <button type="button" onClick={handleStart} className={GHOST_BUTTON_CLASS}>
             {copy.tour.bannerStart}
           </button>
           <button
             type="button"
             onClick={hideBanner}
             aria-label={copy.tour.close}
-            className="px-2 py-1 text-sm text-ink-sub hover:text-ink"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-on-cover-sub hover:text-on-cover"
           >
-            ✕
+            <X size={16} strokeWidth={2} aria-hidden="true" />
           </button>
         </div>
       )}
-      {/* DESIGN.md 6-1: 보조 버튼 (subtle 바탕 + ink 글자) */}
       <button
         type="button"
         onClick={handleStart}
-        className="ml-auto rounded-md bg-subtle px-3 py-1.5 text-sm font-medium text-ink hover:bg-line"
+        // 640px 미만에서 알림이 떠 있으면 알림 버튼 줄 오른쪽 빈자리로 끌어올려 표지를 낮춘다 (-mt = 버튼 36px + 간격 8px)
+        className={`ml-auto ${bannerVisible ? `-mt-11 sm:mt-0 ${QUIET_BUTTON_CLASS}` : GHOST_BUTTON_CLASS}`}
       >
         {copy.tour.fixedButton}
       </button>

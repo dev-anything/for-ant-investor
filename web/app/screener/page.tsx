@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
+import { PageCover } from '@/components/PageCover';
 import { ScreenerClient } from '@/components/ScreenerClient';
 import { getReferenceYear, getScreenerResult, type ScreenerResult } from '@/lib/data/screener';
 import { copy } from '@/lib/copy';
@@ -57,14 +58,16 @@ export default async function ScreenerPage({ searchParams }: ScreenerPageProps) 
   if (resolved.target) redirect(`/screener?${toQuery(resolved.target)}`);
 
   return (
-    <div className="mx-auto max-w-content px-4 py-8 sm:px-6">
-      <h1 className="text-2xl font-bold text-ink">{copy.screener.title}</h1>
-      <ScreenerClient
-        initialState={state}
-        initialResult={resolved.result}
-        initialFailed={resolved.failed}
-        refYear={refYear}
-      />
-    </div>
+    <>
+      <PageCover title={copy.screener.title} />
+      <div className="mx-auto max-w-content px-4 pt-4 sm:px-6 sm:pt-6">
+        <ScreenerClient
+          initialState={state}
+          initialResult={resolved.result}
+          initialFailed={resolved.failed}
+          refYear={refYear}
+        />
+      </div>
+    </>
   );
 }

@@ -18,7 +18,7 @@ export function NotificationList({ initial }: NotificationListProps) {
   // 이 화면에서 누른 알림은 서버 값과 상관없이 읽은 것으로 보인다
   const [readIds, setReadIds] = useState<ReadonlySet<number>>(() => new Set());
 
-  if (initial.length === 0) return <EmptyState message={copy.mypage.noNotification} />;
+  if (initial.length === 0) return <EmptyState message={copy.mypage.noNotification} className="" />;
 
   function markRead(id: number): void {
     setReadIds((prev) => new Set(prev).add(id));
@@ -29,7 +29,7 @@ export function NotificationList({ initial }: NotificationListProps) {
   }
 
   return (
-    <ul className="divide-y divide-line rounded-lg border border-line bg-surface">
+    <ul className="divide-y divide-line overflow-hidden rounded-md bg-surface">
       {initial.map((entry) => {
         const unread = entry.unread && !readIds.has(entry.id);
         const content = (
@@ -51,12 +51,12 @@ export function NotificationList({ initial }: NotificationListProps) {
         return (
           <li key={entry.id}>
             {entry.shortCode === null ? (
-              <div className="px-4 py-3">{content}</div>
+              <div className="px-4 py-3.5 sm:px-5">{content}</div>
             ) : (
               <Link
                 href={`/stocks/${entry.shortCode}`}
                 onClick={() => markRead(entry.id)}
-                className="block px-4 py-3 transition-colors hover:bg-subtle"
+                className="block px-4 py-3.5 transition-colors hover:bg-subtle focus-visible:-outline-offset-2! sm:px-5"
               >
                 {content}
               </Link>

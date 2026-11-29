@@ -8,7 +8,8 @@ import { checkNewPassword, PASSWORD_MIN_LENGTH } from '@/lib/auth';
 import { updatePassword } from '@/lib/auth-client';
 import { copy } from '@/lib/copy';
 
-const LINK_CLASS = 'text-brand font-medium';
+const LINK_CLASS =
+  'inline-flex min-h-10 items-center rounded-full bg-subtle px-4 font-bold text-ink transition-colors hover:bg-brand-soft';
 
 export function ResetPasswordForm() {
   const [password, setPassword] = useState('');
@@ -37,7 +38,7 @@ export function ResetPasswordForm() {
     return (
       <div className="space-y-4 text-sm">
         <p role="status" className="text-ink">{copy.auth.resetPage.done}</p>
-        <p className="flex gap-4 text-ink-sub">
+        <p className="flex flex-wrap gap-2">
           <Link href="/" className={LINK_CLASS}>
             {copy.auth.resetPage.home}
           </Link>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CountBadge } from '@/components/CountBadge';
+import { PageCover } from '@/components/PageCover';
 import { copy } from '@/lib/copy';
 import { getIndustryTopCompaniesForCards, getIndustryTree } from '@/lib/data/industry';
 import { cleanSectionName } from '@/lib/format';
@@ -18,31 +19,33 @@ export default async function IndustriesPage() {
   const sections = attachTopCompanies(groupIndustryTree(tree), topCompanies);
 
   return (
-    <div className="mx-auto max-w-content px-4 py-8 sm:px-6">
-      <h1 className="text-2xl font-bold text-ink">{copy.industry.listTitle}</h1>
-      <p className="mt-2 text-sm text-ink-sub">{copy.industry.listIntro}</p>
-      <div className="mt-8 space-y-8">
+    <>
+      <PageCover title={copy.industry.listTitle}>
+        <p>{copy.industry.listIntro}</p>
+      </PageCover>
+      <div className="mx-auto max-w-content space-y-10 px-4 pt-6 sm:px-6 sm:pt-8">
         {sections.map((section) => (
           <section key={section.sectionCode} aria-labelledby={`section-${section.sectionCode}`}>
+            {/* 배지는 대분류 제목 바로 오른쪽에 붙인다 (DESIGN-V2 3-2) */}
             <h2
               id={`section-${section.sectionCode}`}
-              className="flex items-start justify-between gap-3 text-lg font-semibold text-ink"
+              className="flex items-center gap-2.5 text-section font-extrabold text-ink"
             >
               <span className="min-w-0 break-keep break-words">
                 {cleanSectionName(section.sectionName) ?? section.sectionName}
               </span>
-              <CountBadge count={section.companyCount} />
+              <CountBadge count={section.companyCount} tone="page" />
             </h2>
             {/* 표준산업분류 이름은 줄이지 않고 카드 안에서 줄바꿈한다 (라이선스). */}
-            <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
               {section.divisions.map((division) => (
                 <li key={division.divisionCode}>
                   <Link
                     href={`/industries/${division.divisionCode}`}
-                    className="block h-full rounded-lg border border-line bg-surface p-4 transition-colors hover:border-brand sm:p-6"
+                    className="group block h-full rounded-md border border-transparent bg-surface p-4 transition-colors hover:border-brand sm:p-5"
                   >
                     <div className="flex items-start gap-3">
-                      <span className="min-w-0 flex-1 break-keep break-words text-base font-medium text-ink">
+                      <span className="min-w-0 flex-1 break-keep break-words text-base font-bold text-ink group-hover:text-brand">
                         {division.divisionName}
                       </span>
                       <CountBadge count={division.companyCount} />
@@ -60,6 +63,6 @@ export default async function IndustriesPage() {
           </section>
         ))}
       </div>
-    </div>
+    </>
   );
 }
