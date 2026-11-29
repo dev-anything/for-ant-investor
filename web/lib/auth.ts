@@ -132,6 +132,28 @@ export function checkNewPassword(password: string, confirm: string): PasswordPro
   return null;
 }
 
+export type PasswordChangeProblem = 'empty' | PasswordProblem;
+
+/**
+ * 비밀번호 변경 입력(현재·새·확인)을 보내기 전에 본다 (PRD F-11). 문제가 없으면 null.
+ * 현재 비밀번호는 길이를 보지 않는다 (맞는지는 Supabase가 판단).
+ */
+export function checkPasswordChange(
+  current: string,
+  password: string,
+  confirm: string,
+): PasswordChangeProblem | null {
+  if (current === '' || password === '' || confirm === '') return 'empty';
+  return checkNewPassword(password, confirm);
+}
+
+export type PasswordVerifyFailure = 'invalid' | 'failed';
+
+/** 현재 비밀번호 확인(로그인 요청)의 오류 코드를 본다. 비밀번호가 틀린 것만 `invalid`, 나머지(요청 제한 등)는 `failed`. */
+export function passwordVerifyFailureKind(code: string | undefined): PasswordVerifyFailure {
+  return code === 'invalid_credentials' ? 'invalid' : 'failed';
+}
+
 export type LoginFailure = 'invalid' | 'unconfirmed' | 'failed';
 
 /** Supabase 로그인 오류 코드를 화면 안내 종류로 바꾼다. 가입 여부는 구분해 알려주지 않는다 (PRD F-11). */

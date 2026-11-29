@@ -3,8 +3,10 @@
 import {
   loginFailureKind,
   passwordUpdateFailureKind,
+  passwordVerifyFailureKind,
   type LoginFailure,
   type PasswordUpdateFailure,
+  type PasswordVerifyFailure,
 } from '@/lib/auth';
 import { getBrowserClient } from '@/lib/supabase/browser';
 
@@ -12,6 +14,7 @@ export type LoginResult = 'ok' | LoginFailure;
 // signed_in: Supabase의 메일 확인이 꺼져 있으면 가입과 동시에 세션이 생긴다
 export type SignUpResult = 'sent' | 'signed_in' | 'weak' | 'failed';
 export type PasswordUpdateResult = 'ok' | PasswordUpdateFailure;
+export type PasswordVerifyResult = 'ok' | PasswordVerifyFailure;
 
 function errorName(error: unknown): string {
   return error instanceof Error ? error.name : '';
@@ -86,6 +89,21 @@ export async function requestPasswordMail(email: string, redirectTo: string): Pr
   } catch (error: unknown) {
     console.warn('비밀번호 설정 메일 요청 중 오류', errorName(error));
     return false;
+  }
+}
+
+/** 비밀번호를 바꾸기 전에 현재 비밀번호가 맞는지 로그인 요청으로 확인한다. 맞으면 세션이 새로 만들어져 로그인 상태가 이어진다. */
+export async function verifyCurrentPassword(email: string, password: string): Promise<PasswordVerifyResult> {
+  const client = getBrowserClient();
+  if (client === null) return 'failed';
+  try {
+    const { error } = await client.auth.signInWithPassword({ email, password });
+    if (!error) return 'ok';
+    console.warn('현재 비밀번호 확인 실패', error.code ?? error.name);
+    return passwordVerifyFailureKind(error.code);
+  } catch (error: unknown) {
+    console.warn('현재 비밀번호 확인 중 오류', errorName(error));
+    return 'failed';
   }
 }
 

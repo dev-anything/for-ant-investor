@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { AccountSection } from '@/components/AccountSection';
+import { AlertGuide } from '@/components/AlertGuide';
 import { EmailOptInToggle } from '@/components/EmailOptInToggle';
 import { EmptyState } from '@/components/EmptyState';
 import { NotificationList } from '@/components/NotificationList';
@@ -69,7 +70,7 @@ export default async function MypagePage() {
                 {copy.mypage.accountTitle}
               </h2>
               <div className="mt-4 rounded-md bg-surface p-4 sm:p-5">
-                <AccountSection />
+                <AccountSection email={data.user.email ?? null} />
               </div>
             </section>
 
@@ -78,7 +79,10 @@ export default async function MypagePage() {
                 {copy.mypage.settingsTitle}
               </h2>
               <div className="mt-4 rounded-md bg-surface p-4 sm:p-5">
-                <EmailOptInToggle initialValue={mypage.emailOptIn} />
+                <AlertGuide />
+                <div className="mt-4 border-t border-line pt-4">
+                  <EmailOptInToggle initialValue={mypage.emailOptIn} />
+                </div>
               </div>
             </section>
           </div>

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   buildLoginRedirect,
   checkNewPassword,
+  checkPasswordChange,
   isEmailFormat,
   isSameOrigin,
   isWatchCodeFormat,
@@ -10,6 +11,7 @@ import {
   parseMailLinkType,
   parseMeResponse,
   passwordUpdateFailureKind,
+  passwordVerifyFailureKind,
   readEmailOptInBody,
   readWatchCodeBody,
   safeNextPath,
@@ -271,5 +273,35 @@ describe('parseMailLinkType', () => {
   it('그 밖의 종류와 null은 null이다', () => {
     expect(parseMailLinkType('invite')).toBeNull();
     expect(parseMailLinkType(null)).toBeNull();
+  });
+});
+
+describe('checkPasswordChange', () => {
+  it('세 칸이 규칙에 맞으면 통과한다', () => {
+    expect(checkPasswordChange('oldpass1', 'newpass12', 'newpass12')).toBeNull();
+  });
+  it('어느 칸이든 비어 있으면 empty다', () => {
+    expect(checkPasswordChange('', 'newpass12', 'newpass12')).toBe('empty');
+    expect(checkPasswordChange('oldpass1', '', 'newpass12')).toBe('empty');
+    expect(checkPasswordChange('oldpass1', 'newpass12', '')).toBe('empty');
+  });
+  it('현재 비밀번호는 8자보다 짧아도 보내서 확인한다', () => {
+    expect(checkPasswordChange('1', 'newpass12', 'newpass12')).toBeNull();
+  });
+  it('새 비밀번호는 새 비밀번호 검사를 그대로 따른다', () => {
+    expect(checkPasswordChange('oldpass1', 'abcd123', 'abcd123')).toBe('too_short');
+    expect(checkPasswordChange('oldpass1', 'a'.repeat(73), 'a'.repeat(73))).toBe('too_long');
+    expect(checkPasswordChange('oldpass1', 'abcd1234', 'abcd1235')).toBe('mismatch');
+  });
+});
+
+describe('passwordVerifyFailureKind', () => {
+  it('invalid_credentials는 invalid다', () => {
+    expect(passwordVerifyFailureKind('invalid_credentials')).toBe('invalid');
+  });
+  it('요청 제한·그 밖의 코드·코드 없음은 failed다', () => {
+    expect(passwordVerifyFailureKind('over_request_rate_limit')).toBe('failed');
+    expect(passwordVerifyFailureKind('email_not_confirmed')).toBe('failed');
+    expect(passwordVerifyFailureKind(undefined)).toBe('failed');
   });
 });
