@@ -24,7 +24,7 @@ export default function HomePage() {
           <h1 className="text-[2rem] font-extrabold leading-tight tracking-[-0.02em] sm:text-cover-title sm:leading-[1.15]">
             {copy.search.label}
           </h1>
-          <p className="mt-3 text-base text-on-cover-sub sm:text-lg">{copy.meta.description}</p>
+          <p className="mt-3 text-base text-on-cover-sub sm:text-lg">{copy.search.heroLead}</p>
           <div className="mt-6 sm:mt-9">
             <SearchBox />
           </div>

@@ -4,10 +4,11 @@ import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { copy } from '@/lib/copy';
-import { pageItems } from '@/lib/pagination';
+import { pageBlock } from '@/lib/pagination';
 import { listHref, type ListLink } from '@/lib/params';
 
-// FS 7장 Pagination: 이전·다음 + 쪽 번호 (현재 쪽 앞뒤 2쪽). 쪽 수가 1이면 그리지 않는다.
+// FS 7장 Pagination: 쪽 번호를 10개씩 묶어 보여 주고(1~10, 11~20…), 양쪽 화살표로 묶음을 넘긴다 (2026-11-30 사용자 결정).
+// 쪽 수가 1이면 그리지 않는다.
 // onChange(스크리너 버튼) 또는 link(업종 목록 링크 모드: URL 쿼리만 바꿔 서버가 다시 그린다) 가운데 하나를 쓴다.
 // DESIGN 6-7, DESIGN-V3 6-3: 36px 원형, 현재 쪽만 보라 채움, 화살표는 lucide 아이콘.
 export function Pagination({
@@ -22,10 +23,13 @@ export function Pagination({
   link?: ListLink;
 }) {
   if (pageCount <= 1) return null;
+  const block = pageBlock(page, pageCount);
 
   // DESIGN 6-15: 포커스 링은 globals.css의 :focus-visible 규칙이 맡으므로 중복 클래스를 두지 않는다
   const baseButtonClass =
-    'inline-flex h-9 w-9 items-center justify-center rounded-full text-sm transition-colors disabled:opacity-40';
+    'inline-flex h-9 w-full max-w-9 items-center justify-center rounded-full text-sm tabular-nums transition-colors disabled:opacity-40';
+  // 640px 미만은 화살표 2개 + 번호 10개(12칸)가 한 줄에 들어가도록 칸이 폭을 나눠 가진다 (2026-11-30)
+  const cellClass = 'flex min-w-0 flex-1 justify-center sm:w-9 sm:flex-none';
   const normalClass = `${baseButtonClass} text-ink-sub hover:bg-subtle`;
   const currentClass = `${baseButtonClass} bg-brand font-bold text-white`;
 
@@ -72,20 +76,33 @@ export function Pagination({
   };
 
   return (
-    <nav aria-label={copy.screener.pageLabel} className="mt-6 flex flex-wrap items-center justify-center gap-1">
-      {control(page - 1, <ChevronLeft aria-hidden="true" className="h-4 w-4" />, copy.screener.prevPage, page <= 1, false)}
-      {pageItems(page, pageCount).map((item, i) =>
-        item === null ? (
-          <span key={`gap-${i}`} aria-hidden="true" className="px-1 text-ink-sub">
-            …
-          </span>
-        ) : (
-          <span key={item}>
-            {control(item, item, `${item}${copy.screener.pageLabel}`, false, item === page)}
-          </span>
-        )
-      )}
-      {control(page + 1, <ChevronRight aria-hidden="true" className="h-4 w-4" />, copy.screener.nextPage, page >= pageCount, false)}
+    <nav
+      aria-label={copy.screener.pageLabel}
+      className="mx-auto mt-6 flex max-w-md items-center justify-center gap-0.5 sm:max-w-none sm:gap-1"
+    >
+      <span className={cellClass}>
+        {control(
+          block.prev ?? page,
+          <ChevronLeft aria-hidden="true" className="h-4 w-4" />,
+          copy.screener.prevBlock,
+          block.prev === null,
+          false
+        )}
+      </span>
+      {block.pages.map((item) => (
+        <span key={item} className={cellClass}>
+          {control(item, item, `${item}${copy.screener.pageLabel}`, false, item === page)}
+        </span>
+      ))}
+      <span className={cellClass}>
+        {control(
+          block.next ?? page,
+          <ChevronRight aria-hidden="true" className="h-4 w-4" />,
+          copy.screener.nextBlock,
+          block.next === null,
+          false
+        )}
+      </span>
     </nav>
   );
 }
