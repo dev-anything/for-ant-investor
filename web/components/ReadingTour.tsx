@@ -118,6 +118,14 @@ export function ReadingTour({ isFinancial }: { isFinancial: boolean }) {
         bannerVisible ? 'mt-4 border-t border-cover-line pt-3 sm:mt-7 sm:pt-4' : 'mt-3 sm:mt-5'
       }`}
     >
+      {/* 고정 "읽는 순서" 버튼은 왼쪽 끝(정보 줄 아래 시작점)에 둔다 (2026-11-30 사용자 결정) */}
+      <button
+        type="button"
+        onClick={handleStart}
+        className={bannerVisible ? QUIET_BUTTON_CLASS : GHOST_BUTTON_CLASS}
+      >
+        {copy.tour.fixedButton}
+      </button>
       {bannerVisible && (
         <div
           role="region"
@@ -139,14 +147,6 @@ export function ReadingTour({ isFinancial }: { isFinancial: boolean }) {
           </button>
         </div>
       )}
-      <button
-        type="button"
-        onClick={handleStart}
-        // 640px 미만에서 알림이 떠 있으면 알림 버튼 줄 오른쪽 빈자리로 끌어올려 표지를 낮춘다 (-mt = 버튼 36px + 간격 8px)
-        className={`ml-auto ${bannerVisible ? `-mt-11 sm:mt-0 ${QUIET_BUTTON_CLASS}` : GHOST_BUTTON_CLASS}`}
-      >
-        {copy.tour.fixedButton}
-      </button>
     </div>
   );
 }

@@ -9,20 +9,22 @@ export interface StockPrice {
   marketCap: number | null;
 }
 
+// 1행: 종가 + 시가총액, 2행: 기준일 (2026-11-30 사용자 결정)
 export interface PriceView {
   closeText: string;
-  detailText: string;
+  // 시가총액 금액 글자 (라벨은 copy.stock.price.marketCapLabel). 없으면 null (1행에 주가만)
+  marketCapText: string | null;
+  basisText: string;
 }
 
-/** 머리에 그릴 종가 글자와 아래 한 줄(시가총액·기준일). 시가총액이 없으면 기준일만 남긴다 */
+/** 머리에 그릴 종가·시가총액(1행)과 기준일(2행) 글자. 종가가 숫자가 아니면 null */
 export function buildPriceView(price: StockPrice): PriceView | null {
   const closeText = formatWon(price.close);
   if (closeText === null) return null;
 
-  const basisText = copy.stock.price.basis(price.basDt);
-  const detailText =
-    price.marketCap === null
-      ? basisText
-      : `${copy.stock.price.marketCap(formatMarketCap(price.marketCap))} · ${basisText}`;
-  return { closeText, detailText };
+  return {
+    closeText,
+    marketCapText: price.marketCap === null ? null : formatMarketCap(price.marketCap),
+    basisText: copy.stock.price.basis(price.basDt),
+  };
 }

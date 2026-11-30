@@ -43,34 +43,36 @@ export function StockHeader({
           hasOverlap ? 'pb-12 sm:pb-22' : 'pb-6 sm:pb-10'
         }`}
       >
-        {/* 640px 미만은 추적 버튼을 이름 옆에 둬 표지를 낮춘다. 넓으면 이름·정보 줄 오른쪽 아래 */}
+        {/* 추적 버튼은 종목명 행(이름·시세 묶음)과 같은 높이 가운데에 둔다 (2026-11-30 사용자 결정) */}
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2.5 sm:gap-x-4">
-          {/* 넓으면 이름과 시세가 한 줄(길면 줄바꿈). 640px 미만은 contents로 풀어 시세가 격자 전체 폭을 쓰게 한다 */}
-          <div className="contents sm:flex sm:min-w-0 sm:flex-wrap sm:items-baseline sm:gap-x-5 sm:gap-y-1">
+          {/* 넓으면 이름과 시세 두 줄 묶음을 같은 높이로 나란히(stretch) 둔다. 640px 미만은 contents로 풀어 시세가 격자 전체 폭을 쓴다 */}
+          <div className="contents sm:flex sm:min-w-0 sm:flex-wrap sm:items-stretch sm:gap-x-6 sm:gap-y-2">
             <h1 className="min-w-0 max-w-full text-[2rem] font-extrabold leading-tight tracking-[-0.02em] [overflow-wrap:anywhere] sm:text-cover-title sm:leading-[1.15]">
               {stock.name}
             </h1>
             {priceView !== null && (
+              // 1행 주가·시가총액, 2행 기준일. 넓으면 두 줄의 위아래 끝을 종목명 줄 높이에 맞춘다 (2026-11-30 사용자 결정)
               <div
                 role="group"
                 aria-label={copy.stock.price.groupLabel}
-                className="col-span-2 flex min-w-0 max-w-full flex-wrap items-baseline gap-x-2.5 gap-y-0.5 break-keep"
+                className="col-span-2 flex min-w-0 max-w-full flex-col gap-0.5 break-keep sm:justify-between sm:gap-1 sm:py-1"
               >
-                <p className="text-2xl font-extrabold tabular-nums [overflow-wrap:anywhere] sm:text-[2rem]">
-                  {priceView.closeText}
+                <p className="flex min-w-0 flex-wrap items-baseline gap-x-4 gap-y-0.5">
+                  <PriceValue label={copy.stock.price.closeLabel} value={priceView.closeText} />
+                  {priceView.marketCapText !== null && (
+                    <PriceValue label={copy.stock.price.marketCapLabel} value={priceView.marketCapText} />
+                  )}
                 </p>
-                <p className="min-w-0 text-meta tabular-nums text-on-cover-sub sm:text-[15px]">
-                  {priceView.detailText}
-                </p>
+                <p className="text-meta tabular-nums text-on-cover-sub sm:text-[15px]">{priceView.basisText}</p>
               </div>
             )}
           </div>
           {watchable && (
-            <div className="col-start-2 row-start-1 sm:row-span-2 sm:self-end">
+            <div className="col-start-2 row-start-1">
               <WatchButton code={stock.shortCode} />
             </div>
           )}
-          <ul className="col-span-2 flex min-w-0 flex-wrap items-center gap-2 text-meta sm:col-span-1 sm:text-[15px]">
+          <ul className="col-span-2 flex min-w-0 flex-wrap items-center gap-2 text-meta sm:text-[15px]">
             <li className={`${FLAT_PILL_CLASS} tabular-nums`}>{stock.shortCode}</li>
             <li className={FLAT_PILL_CLASS}>{stock.market}</li>
             {stock.divisionCode !== null && stock.divisionName !== null && (
@@ -91,5 +93,15 @@ export function StockHeader({
         {readingTour && <ReadingTour isFinancial={readingTour.isFinancial} />}
       </div>
     </header>
+  );
+}
+
+// 머리 시세 한 칸: 작은 보조색 라벨 + 굵은 값 (등락·색 없음)
+function PriceValue({ label, value }: { label: string; value: string }) {
+  return (
+    <span className="inline-flex min-w-0 items-baseline gap-1.5">
+      <span className="text-sm font-semibold text-on-cover-sub sm:text-[15px]">{label}</span>
+      <span className="text-xl font-extrabold tabular-nums [overflow-wrap:anywhere] sm:text-2xl">{value}</span>
+    </span>
   );
 }

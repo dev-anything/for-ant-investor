@@ -32,7 +32,9 @@ export const copy = {
     price: {
       // 스크린 리더용 묶음 이름
       groupLabel: '주가',
-      marketCap: (amountText: string) => `시가총액 ${amountText}`,
+      // 1행 값 앞 라벨 (2026-11-30 사용자 결정: 주가임을 밝힌다)
+      closeLabel: '주가',
+      marketCapLabel: '시가총액',
       basis: (basDt: string) => `${basDt} 종가 기준`,
     },
   },
