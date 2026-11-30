@@ -73,8 +73,8 @@ export const copy = {
     // 회사 수 배지 `45개`, 스크린 리더 `45개 회사` (PRD 10장 35번, DESIGN-V2 3-2)
     countBadge: (count: number) => `${count.toLocaleString('ko-KR')}개`,
     countBadgeAria: (count: number) => `${count.toLocaleString('ko-KR')}개 회사`,
-    // 중분류 카드 회사 줄: 이름만 ' · '로 잇는다 (PRD 10장 36번, DESIGN-V2 3-1)
-    companyLine: (names: readonly string[]) => names.join(' · '),
+    // 중분류 카드 회사 이름 배지 묶음의 스크린 리더 이름 (PRD 10장 36번, DESIGN-V2 3-1)
+    companyBadgesAria: '시가총액 큰 순 회사',
     // 회사 목록 제목 `의약품 제조업 · 이 업종 회사 42개` (PRD 4장 F-15)
     companyTitle: (name: string, total: number) => `${name} · 이 업종 회사 ${total.toLocaleString('ko-KR')}개`,
     companyMeta: (name: string) => `${name} 회사 목록 · 재무 레이더`,

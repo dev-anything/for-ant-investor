@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CountBadge } from '@/components/CountBadge';
+import { NameBadge } from '@/components/NameBadge';
 import { PageCover } from '@/components/PageCover';
 import { copy } from '@/lib/copy';
 import { getIndustryTopCompaniesForCards, getIndustryTree } from '@/lib/data/industry';
@@ -50,11 +51,15 @@ export default async function IndustriesPage() {
                       </span>
                       <CountBadge count={division.companyCount} />
                     </div>
-                    {/* 카드 전체가 링크라 회사 이름은 링크로 만들지 않는다 (DESIGN-V2 3-1). */}
+                    {/* 카드 전체가 링크라 회사 이름 배지는 링크로 만들지 않는다 (PRD 10장 36번, DESIGN-V2 3-1). */}
                     {division.companyNames.length > 0 && (
-                      <p className="mt-3 break-keep text-sm text-ink-sub">
-                        {copy.industry.companyLine(division.companyNames)}
-                      </p>
+                      <ul aria-label={copy.industry.companyBadgesAria} className="mt-3 flex flex-wrap gap-1.5">
+                        {division.companyNames.map((name) => (
+                          <li key={name} className="flex min-w-0 max-w-full">
+                            <NameBadge name={name} />
+                          </li>
+                        ))}
+                      </ul>
                     )}
                   </Link>
                 </li>
