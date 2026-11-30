@@ -1,10 +1,11 @@
-// 종목 화면 조회 (FS 4-1, MVP 1·2·3번, 2차 F-08 업종·F-09 주가·F-14 배당 6번).
+// 종목 화면 조회 (FS 4-1, MVP 1·2·3번, 2차 F-08 업종·F-09 주가·F-14 배당 6번, PRD 3-5 머리 시세).
 // DB 컬럼 snake_case는 이 파일에서 camelCase로 한 번만 바꾼다 (TypeScript 규칙 C1).
 import 'server-only';
 import { db } from '@/lib/supabase/server';
 import type { DividendRow, DpsStatus, YieldStatus } from '@/lib/dividend';
 import type { Insight } from '@/lib/insights';
 import type { IndustryMedian } from '@/lib/industry';
+import type { StockPrice } from '@/lib/stock-price';
 import type { Database } from '@/lib/supabase/types';
 import type { StockValuation } from '@/lib/valuation';
 
@@ -65,6 +66,8 @@ export interface StockPage {
   stock: StockInfo;
   // DART 회사 고유번호. 없으면 null (최근 공시 칸이 0건으로 본다, PRD 10장 26번). 화면 공시 조회용 (F-17)
   corpCode: string | null;
+  // 머리 종가·시가총액 (PRD 3-5). status와 관계없이 조회한다. 시세 행이 없으면 null
+  price: StockPrice | null;
   status: StockStatus;
   summary: StockSummary | null;
   years: YearRow[];
@@ -84,8 +87,14 @@ export async function getStockPage(shortCode: string): Promise<StockPage | null>
   const code = shortCode.toUpperCase();
   const lookup = await findStock(code);
   if (!lookup) return null;
-  const { info: stock, corpCode } = lookup;
 
+  // 머리 시세는 상태와 관계없이 필요해서 나머지 조회와 나란히 한 번만 읽는다
+  const [price, body] = await Promise.all([findPrice(lookup.info.srtnCd), findStockBody(lookup)]);
+  return { ...body, price };
+}
+
+// 머리 시세를 뺀 나머지. status에 따라 조회 범위가 달라진다 (FS 4-1)
+async function findStockBody({ info: stock, corpCode }: StockLookup): Promise<Omit<StockPage, 'price'>> {
   if (stock.isForeign) {
     return { stock, corpCode, status: 'foreign', summary: null, years: [], industry: null, valuation: null, dividends: [] };
   }
@@ -108,6 +117,19 @@ export async function getStockPage(shortCode: string): Promise<StockPage | null>
   const displayYears = new Set(years.filter((row) => row.isDisplayYear).map((row) => row.fiscalYear));
   const dividends = dividendRows.filter((row) => displayYears.has(row.fiscalYear));
   return { stock, corpCode, status: 'ok', summary, years, industry, valuation, dividends };
+}
+
+// PRD 3-5 머리: 종가·시가총액(보통주, 원)·기준일. 행이 없거나 기준일·종가가 비면 null (머리에 그리지 않는다)
+async function findPrice(srtnCd: string): Promise<StockPrice | null> {
+  const { data, error } = await db()
+    .from('v_valuation')
+    .select('bas_dt,clpr,mrkt_tot_amt')
+    .eq('srtn_cd', srtnCd)
+    .maybeSingle();
+  if (error) throw new Error(`DB 조회 오류(v_valuation): ${error.message}`);
+  if (!data || data.bas_dt === null || data.clpr === null) return null;
+
+  return { basDt: data.bas_dt, close: data.clpr, marketCap: data.mrkt_tot_amt };
 }
 
 // FS 4-1 6번 (PRD 4장 F-14): 회사당 몇 행뿐이라 연도 조건 없이 받는다

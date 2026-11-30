@@ -1,13 +1,15 @@
 # 매일 KRX 상장종목 목록 + 주식시세 (docs/history/개발기능.md F-04·F-09, docs/history/DATABASE.md 7장)
-# 데이터는 기준일 다음 영업일 오후 1시 이후 갱신 → 화~토 14:30 KST (05:30 UTC)에 실행.
-# 이미 받은 기준일이면 시세 배치가 건너뛴다. 필요한 Secrets: DATA_GO_KR_SERVICE_KEY,
+# 데이터는 기준일 다음 영업일 오후 1시 이후 갱신 → 월~금 14:30 KST (05:30 UTC)에 실행하고,
+# 그때 아직 갱신 전인 날을 위해 17:30 KST (08:30 UTC)에 한 번 더 실행한다 (2026-11-30, 금요일 시세는 월요일에 나옴).
+# 이미 받은 기준일이면 시세 배치가 건너뛰고, 알림 메일은 안 보낸 것만 보내므로 두 번 돌아도 겹치지 않는다. 필요한 Secrets: DATA_GO_KR_SERVICE_KEY,
 # SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (키는 로그에 남기지 않는다).
 # 마지막 단계 알림 메일(F-13)은 GMAIL_ADDRESS·GMAIL_APP_PASSWORD·SITE_URL Secrets를 쓴다. 없으면 메일 없이 끝난다.
 name: daily-krx-price
 
 on:
   schedule:
-    - cron: "30 5 * * 2-6"
+    - cron: "30 5 * * 1-5"
+    - cron: "30 8 * * 1-5"
   workflow_dispatch:
 
 permissions:

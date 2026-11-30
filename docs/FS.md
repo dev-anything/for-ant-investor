@@ -3,7 +3,7 @@
 | 항목 | 내용 |
 | --- | --- |
 | 작성일 | 2026-11-17 |
-| 갱신일 | 2026-11-30 — 8-2 미니 막대 0% 기준선 라벨·툴팁 삭제, 9-3 PER·PBR 제목 문구 변경. 2026-11-30 — 9-7 업종 카드 회사 이름 배지. 2026-11-29 — 9-11 로그인 창 가운데 정렬. 2026-11-29 — 9-11 PasswordInput. 2026-11-29 — 9-11·9-12 비밀번호 변경·받을 수 있는 알림. 2026-11-29 — 디자인 V3(B 보고서 표지) 적용: 3장 스타일·7장 컴포넌트·9-1 금융회사 배치. 2026-11-28 — 7장 Tooltip 포털·fixed 배치·상속 초기화 (사용자 지시). 2026-11-28 — 6-3·7장·8-2·9-3 점 눈금 → 미니 막대 (사용자 결정). 2026-11-28 — 8-3 스크리너 근거 값 열 묶기 (사용자 결정). 2026-11-28 — 5-4·9-7 업종 회사 목록 열 추가 (사용자 결정). 2026-11-28 — 9-8 PC 투어 ③→④ 위로 이동 허용 (사용자 결정). 2026-11-28 — F-18 종목 기사 `sort=sim` 확정. 2026-11-28 — **`DESIGN-V2.md` 페이지 세부 수정 반영** (사용자 토론 확정). 5-9 업종별 시가총액 상위 회사 DB 함수 추가(적용 전 사용자 확인), 6-3 `gaugeDots`, 7장 `Tooltip` 위치 계산·`Gauge` 3개년 점, 8-2 `MetricRow` 3줄, 8-3 필터 버튼 너비, 9-1 종목 화면 순서(실적 → 리포트카드, 실적 전체 폭), 9-3 PER·PBR 행 모양, 9-6 종목 기사 검색 조건 비교, 9-7 업종 카드, 9-8 투어 흐름, 9-9 외부 전송 안내 삭제, 11장 19단계. 2026-11-27 — **`DESIGN.md` 3차로 교체** (사용자 확정: 모던 핀테크풍, 포인트 색 보라 `#6D28D9`, 흰 카드, lucide 아이콘, 종목 화면 PC 두 단). 3장 스타일·7장 공통 컴포넌트·8-2 막대 색·9-1 PC 배치·9-13 투어 스타일 반영. 2026-11-27 — 화면 디자인 기준을 `DESIGN.md`로 정함 (포인트 색 갈색 한 가지, 라이트 모드만, 빗금 음수 막대 등). 3장 스타일·7장 공통 컴포넌트·8-2 막대 색·음수·9-13 투어 스타일 반영. 2026-11-26 — F-11 로그인을 이메일 + 비밀번호로 변경 (3·6-12·7·9-10·9-11·9-12·10·11·12장). 2026-11-26 — F-05 지표 3개 화면 순서 변경 (매출 증가율 → 영업이익률 → 부채비율, 8-2). 2026-11-23 — R11 사용자 결정 (종목 화면 기사 검색어 `{종목명} {종목코드}`, 짧은 종목명 안내·기사 칸 위 안내 폐지, 재무 없음 문구 마침표). 2026-11-20 — F-17 최근 공시·F-18 경제 기사 추가 (9-1 목록 + 정해진 구현 내용 9-1-1, 1·2·3장·10장 반영); 2026-11-20 — 2차·확장 구현 결정 7개 + 기본안 반영 (1·4·7장, 9-1·9-2, 10장): 업종 목록 링크 방식, F-16 투어 범위, F-10 한도 보호, F-11 트리거, F-12 자동 등록, F-13 수신 거부·배치; 2026-11-20 — **2차·확장 상세 명세 작성** (9장을 8장 깊이로: 2·3·4·5·6·7·10·11·12장에 2차·확장 항목 추가. DB 함수 5-3~5-8, 순수 모듈 6-8~6-14, 화면 9-1~9-13) |
+| 갱신일 | 2026-11-30 — StockHeader 종가·시가총액, 4-1 시세 조회. 2026-11-30 — 8-2 미니 막대 0% 기준선 라벨·툴팁 삭제, 9-3 PER·PBR 제목 문구 변경. 2026-11-30 — 9-7 업종 카드 회사 이름 배지. 2026-11-29 — 9-11 로그인 창 가운데 정렬. 2026-11-29 — 9-11 PasswordInput. 2026-11-29 — 9-11·9-12 비밀번호 변경·받을 수 있는 알림. 2026-11-29 — 디자인 V3(B 보고서 표지) 적용: 3장 스타일·7장 컴포넌트·9-1 금융회사 배치. 2026-11-28 — 7장 Tooltip 포털·fixed 배치·상속 초기화 (사용자 지시). 2026-11-28 — 6-3·7장·8-2·9-3 점 눈금 → 미니 막대 (사용자 결정). 2026-11-28 — 8-3 스크리너 근거 값 열 묶기 (사용자 결정). 2026-11-28 — 5-4·9-7 업종 회사 목록 열 추가 (사용자 결정). 2026-11-28 — 9-8 PC 투어 ③→④ 위로 이동 허용 (사용자 결정). 2026-11-28 — F-18 종목 기사 `sort=sim` 확정. 2026-11-28 — **`DESIGN-V2.md` 페이지 세부 수정 반영** (사용자 토론 확정). 5-9 업종별 시가총액 상위 회사 DB 함수 추가(적용 전 사용자 확인), 6-3 `gaugeDots`, 7장 `Tooltip` 위치 계산·`Gauge` 3개년 점, 8-2 `MetricRow` 3줄, 8-3 필터 버튼 너비, 9-1 종목 화면 순서(실적 → 리포트카드, 실적 전체 폭), 9-3 PER·PBR 행 모양, 9-6 종목 기사 검색 조건 비교, 9-7 업종 카드, 9-8 투어 흐름, 9-9 외부 전송 안내 삭제, 11장 19단계. 2026-11-27 — **`DESIGN.md` 3차로 교체** (사용자 확정: 모던 핀테크풍, 포인트 색 보라 `#6D28D9`, 흰 카드, lucide 아이콘, 종목 화면 PC 두 단). 3장 스타일·7장 공통 컴포넌트·8-2 막대 색·9-1 PC 배치·9-13 투어 스타일 반영. 2026-11-27 — 화면 디자인 기준을 `DESIGN.md`로 정함 (포인트 색 갈색 한 가지, 라이트 모드만, 빗금 음수 막대 등). 3장 스타일·7장 공통 컴포넌트·8-2 막대 색·음수·9-13 투어 스타일 반영. 2026-11-26 — F-11 로그인을 이메일 + 비밀번호로 변경 (3·6-12·7·9-10·9-11·9-12·10·11·12장). 2026-11-26 — F-05 지표 3개 화면 순서 변경 (매출 증가율 → 영업이익률 → 부채비율, 8-2). 2026-11-23 — R11 사용자 결정 (종목 화면 기사 검색어 `{종목명} {종목코드}`, 짧은 종목명 안내·기사 칸 위 안내 폐지, 재무 없음 문구 마침표). 2026-11-20 — F-17 최근 공시·F-18 경제 기사 추가 (9-1 목록 + 정해진 구현 내용 9-1-1, 1·2·3장·10장 반영); 2026-11-20 — 2차·확장 구현 결정 7개 + 기본안 반영 (1·4·7장, 9-1·9-2, 10장): 업종 목록 링크 방식, F-16 투어 범위, F-10 한도 보호, F-11 트리거, F-12 자동 등록, F-13 수신 거부·배치; 2026-11-20 — **2차·확장 상세 명세 작성** (9장을 8장 깊이로: 2·3·4·5·6·7·10·11·12장에 2차·확장 항목 추가. DB 함수 5-3~5-8, 순수 모듈 6-8~6-14, 화면 9-1~9-13) |
 | 짝 문서 | `docs/PRD.md` — **무엇을** 만드나 (기능 규칙·문구·수용 기준). 이 문서는 **어떻게** 만드나 (구조·화면 구성·컴포넌트·API·DB 함수·상태) |
 | 읽는 법 | 개발 에이전트는 **PRD + FS 두 문서만** 읽는다. 규칙·문구는 여기에 다시 적지 않고 `PRD 4장 F-05`처럼 절 번호로 가리킨다. 두 문서가 어긋나면 **규칙·문구는 PRD, 구현 방식은 FS**가 기준이다 |
 | 범위 | **MVP(F-01·F-02·F-05·F-03·F-07)는 8장, 2차(F-08·F-09·F-14·F-17·F-18·F-15·F-16·F-10)·확장(F-11·F-12·F-13)은 9장**에 같은 깊이로 적는다. 외부 API 응답처럼 **아직 확인하지 않은 것**은 "확인 뒤 정함"으로 남기고 PRD 11장 번호를 단다 |
@@ -188,12 +188,14 @@ export function db() {
 1. `v_search_targets` `eq('short_code', code)` `.maybeSingle()` → 없으면 `notFound()`.
 2. `company_summary` `eq('corp_code', corp_code)` `.maybeSingle()` → 없으면 "재무 없음" (corp_code가 null이어도 같음).
 3. `v_company_years` `eq('corp_code', corp_code)` `order('fiscal_year')` → 저장된 연도 전부 (최대 4개, 화면은 `is_display_year`만).
+   - 머리 시세는 **상태와 관계없이** `findPrice(srtnCd)`가 `v_valuation`에서 `bas_dt,clpr,mrkt_tot_amt`를 조회하고 (1번 결과로 나머지와 병렬), `getStockPage`가 `price`로 넘긴다. 시세 행이 없거나 `bas_dt`·`clpr`이 비면 `price: null` → 머리에 그 자리를 그리지 않는다 (안내 문구 없음, PRD 3-5).
 
 반환 타입:
 
 ```ts
 type StockPage = {
   stock: { srtnCd; shortCode; name; market; isForeign; divisionCode; divisionName; accMt };
+  price: StockPrice | null;   // 머리 종가·시가총액. 상태 무관, 시세 행 없으면 null (lib/stock-price.ts)
   status: 'ok' | 'no_financials' | 'foreign';
   summary?: { fsDiv; years: number[]; latestYear; isFinancial; capitalImpairment; insights: Insight[] };
   years?: YearRow[];        // 오래된 → 최근, displayYears = is_display_year 인 것
@@ -634,6 +636,12 @@ function buildTourSteps(present: TourKey[], isFinancial: boolean): { key; title;
 | `dartCompanyListUrl(corpCode)` | "공시 더 보기" 링크 (형식은 PRD 11장 20번 확인 뒤) |
 | `formatRceptDt('20261120')` (`lib/format.ts`) | `2026-11-20` |
 
+### 6-15. `lib/stock-price.ts` — 머리 종가·시가총액 문구 (PRD 3-5, 2026-11-30)
+
+| 함수 | 규칙 |
+| --- | --- |
+| `buildPriceView(price)` | `StockPrice {basDt, close, marketCap}` → `{closeText, detailText}`. 종가는 `formatWon`, 시가총액은 `formatMarketCap` + `copy.stock.price.marketCap`, 끝에 `copy.stock.price.basis(basDt)`(`{basDt} 종가 기준`). 시가총액이 null이면 기준일만 남긴다. 종가를 못 만들면 null → 머리에 그리지 않는다 |
+
 ---
 
 ## 7. 공통 컴포넌트
@@ -749,6 +757,7 @@ function buildTourSteps(present: TourKey[], isFinancial: boolean): { key; title;
 **`StockHeader` (서버)**
 
 - 회사 이름(`h1`) + 정보 줄: `short_code · 시장 · 중분류 이름 · {M}월 결산`. 업종 이름이 없으면 그 칸을 생략 (MVP는 글자만, 2차에 F-15 링크).
+- 회사 이름 **오른쪽**에 종가·시가총액·기준일 (`price`, `buildPriceView`): `171,300원` + `시가총액 1,001조 4,675억 · 2026-11-26 종가 기준`. `price`가 null이면 자리를 그리지 않는다. **640px 미만은 종목명 아래 줄.** 전일 대비·등락률·색 없음 (2026-11-30, PRD 3-5).
 - 자리만 남겨 둘 것: F-16 알림 띠·"읽는 순서" 버튼 (2차), "추적하기" 버튼 (확장).
 
 **`ReportCard` (서버)** — 구성 순서·규칙은 PRD 4장 F-05.
@@ -855,7 +864,7 @@ function buildTourSteps(present: TourKey[], isFinancial: boolean): { key; title;
 **규칙:** PRD 3-5 종목 화면 구성 (탭 없음, 위에서 아래).
 
 ```
-삼성전자                                              [추적하기](확장)
+삼성전자  171,300원  시가총액 1,001조 4,675억 · 2026-11-26 종가 기준   [추적하기](확장)  ← StockHeader (price)
 005930 · KOSPI · [전자 부품, … 제조업]ⓘ(→ F-15)                      ← StockHeader
 ┌ 어디부터 읽을지 모르겠다면 순서대로 짚어 줄게. [읽는 순서 보기] ✕ ┐  [읽는 순서] ← ReadingTour
 ─────────────────────────────────────────────
@@ -1298,7 +1307,7 @@ function getStockNews(name: string, shortCode: string): Promise<NewsResult> // q
 | `batch/krx_list.py` 끝 | 이번 실행에서 `is_listed`가 `false`로 바뀐 종목(`gone`) 중 추적 중인 것 → `delisted` (`dedupe_key` 끝은 `delisted_bas_dt`). 5% 넘게 줄어 반영하지 않은 날은 만들지 않음 (이미 `gone` 처리 전에 끝남) |
 | 넣기 | PostgREST `Prefer: resolution=ignore-duplicates` (`(user_id, dedupe_key)` unique → 같은 변화 두 번 안 넣음) |
 | `batch/notify_mail.py` | `notification_recipients()`(5-8) → 사용자마다 `emailed_at is null` 알림을 `created_at` 순으로 모아 한 통 → Gmail SMTP(`smtp.gmail.com` SSL, 앱 비밀번호) → 성공한 사용자만 `emailed_at = now()`. 한 명 실패는 기록하고 다음 사람으로 (다음 날 다시 보냄). 하루 보낼 메일 수 상수 `MAIL_DAILY_MAX` (Gmail 한도 확인 뒤, PRD 11장 11번) |
-| `daily.yml` | KRX 목록 → 시세 → `python3 -m batch.notify_mail` (마지막 단계). Secrets `GMAIL_ADDRESS`·`GMAIL_APP_PASSWORD`·`SITE_URL` (등록은 사용자) |
+| `daily.yml` | 월~금 14:30·17:30 KST에 KRX 목록 → 시세 → `python3 -m batch.notify_mail` (마지막 단계). Secrets `GMAIL_ADDRESS`·`GMAIL_APP_PASSWORD`·`SITE_URL` (등록은 사용자) |
 
 - 메일 본문은 텍스트 메일(`text/plain; charset=utf-8`). 수신 거부 링크 `{SITE_URL}/unsubscribe?token={unsubscribe_token}`. `List-Unsubscribe` 헤더는 넣지 않는다 (PRD).
 - 메일 주소·본문을 로그에 남기지 않는다 (보낸 수·실패 수만).

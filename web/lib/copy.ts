@@ -28,6 +28,13 @@ export const copy = {
     noFinancials: '이 회사의 재무정보가 없어.',
     // FS 12장 2번 기본안: 없는 종목 주소 (404)
     notFound: '이 종목을 찾을 수 없어. 검색에서 다시 찾아 줘.',
+    // 머리 종가·시가총액 (PRD 3-5). 전일 대비·등락률은 넣지 않는다 (매매 신호처럼 읽힘)
+    price: {
+      // 스크린 리더용 묶음 이름
+      groupLabel: '주가',
+      marketCap: (amountText: string) => `시가총액 ${amountText}`,
+      basis: (basDt: string) => `${basDt} 종가 기준`,
+    },
   },
   // 업종 가운데 값 (PRD 4장 F-08). 평가 표현 없이 높아/낮아/같아만 쓴다
   industry: {
