@@ -57,7 +57,7 @@ describe('buildValuationRows', () => {
   it('PBR 기준선 툴팁은 1배 선이 있는 PBR에만 붙고, PER은 기준선 툴팁이 없다', () => {
     const [per, pbr] = buildValuationRows(SAMSUNG, MEDIANS);
     expect(per.lineTip).toBeNull();
-    expect(pbr.lineTip).toBe('시가총액과 회사 자본이 같아지는 지점이야. 좋고 나쁨을 가르는 기준은 아니야.');
+    expect(pbr.lineTip).toBe('회사 몸값과 순재산이 같아지는 지점이야. 좋고 나쁨을 가르는 기준은 아니야.');
   });
 
   it('업종 정보가 없으면 비교가 no_industry이고 가운데 값이 없다', () => {

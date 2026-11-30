@@ -65,8 +65,9 @@ export function MetricMiniBars({
   const dashedLinePx = hasDashedLine && linePct !== null ? (linePct / 100) * CHART_HEIGHT_PX : null;
 
   // 라벨은 role="img" 밖에 둬서 설명 버튼이 스크린 리더에 남는다.
+  // 0 기준선은 0선만 긋고 `0%` 라벨·툴팁은 붙이지 않는다 (2026-11-30 사용자 결정)
   let lineLabelNode: ReactNode = null;
-  if (line !== null && linePct !== null && lineTip !== null) {
+  if (hasDashedLine && line !== null && linePct !== null && lineTip !== null) {
     lineLabelNode = (
       <span
         className="absolute right-0 inline-flex -translate-y-1/2 items-center gap-1 whitespace-nowrap text-meta tabular-nums text-muted"
