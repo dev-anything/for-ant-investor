@@ -159,8 +159,8 @@ export function ScreenerClient({ initialState, initialResult, initialFailed, ref
     <>
       <ChatFilterInput onApply={handleChatApply} />
 
-      {/* DESIGN 5-3: PC는 왼쪽 필터 패널(300px) + 오른쪽 결과. 아래에서는 결과가 위로 쌓인다 */}
-      <div className="lg:grid lg:grid-cols-[300px_1fr] lg:items-start lg:gap-6">
+      {/* 2026-11-30 2행 배치 테스트: 모든 폭에서 위 필터 패널(전체 폭) → 아래 결과(전체 폭) */}
+      <div>
         <FilterPanel
           selected={state.filters}
           refYear={refYear}
@@ -171,7 +171,7 @@ export function ScreenerClient({ initialState, initialResult, initialFailed, ref
 
         {/* 표가 13열로 늘어나도 페이지가 아니라 이 칸 안에서만 가로 스크롤되게 한다 (FS 8-3) */}
         {/* scroll-mt: 쪽을 넘길 때 결과 머리가 위에 고정된 헤더 밑에 가려지지 않게 한다 */}
-        <div ref={tableTopRef} className="mt-4 min-w-0 scroll-mt-20 sm:mt-6 sm:scroll-mt-24 lg:mt-0">
+        <div ref={tableTopRef} className="mt-4 min-w-0 scroll-mt-20 sm:mt-6 sm:scroll-mt-24">
           {/* 조회 중 안내는 화면에 보이지 않고 스크린 리더에만 알린다 (PRD 3-1 접근성, FS 8-3) */}
           {hasFilters && (
             <p role="status" className="sr-only">

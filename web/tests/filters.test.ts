@@ -3,6 +3,7 @@ import {
   CONFLICTS,
   FILTERS,
   FILTER_GROUPS,
+  FILTER_SECTIONS,
   blockedBy,
   evidenceColumns,
   fillYears,
@@ -18,6 +19,19 @@ describe('FILTERS 상수', () => {
   it('묶음은 6개이고 모든 필터가 그 안에 든다', () => {
     expect(FILTER_GROUPS).toEqual(['매출', '이익', '이익률', '빚', '자산과 자본', '배당']);
     for (const f of FILTERS) expect(FILTER_GROUPS).toContain(f.group);
+  });
+
+  it('화면 칸은 5개이고 묶음 6개를 순서대로 한 번씩 담는다 (매출·이익은 한 칸)', () => {
+    expect(FILTER_SECTIONS.map((s) => s.title)).toEqual(['매출과 이익', '이익률', '빚', '자산과 자본', '배당']);
+    expect(FILTER_SECTIONS.flatMap((s) => s.groups)).toEqual(FILTER_GROUPS);
+  });
+
+  it('모든 필터는 정식 문구보다 짧은 버튼 문구를 갖고 "회사"로 끝나지 않는다', () => {
+    for (const f of FILTERS) {
+      expect(f.shortLabel.length).toBeGreaterThan(0);
+      expect(f.shortLabel.length).toBeLessThan(f.label.length);
+      expect(f.shortLabel.endsWith('회사')).toBe(false);
+    }
   });
 
   it('계산식 원문은 {Y1}~{Y3} 자리표시자를 그대로 가진다', () => {

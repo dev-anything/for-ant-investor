@@ -20,13 +20,28 @@ export type ScreenerSortKey =
 export interface FilterDef {
   id: number;
   group: FilterGroup;
-  label: string; // 필터 버튼 문구 (PRD 4장 F-03 표 그대로)
+  label: string; // 필터 정식 문구 (PRD 4장 F-03 표 그대로). 챗봇·충돌 안내·접근성 이름에 쓴다
+  shortLabel: string; // 스크리너 필터 버튼에 보이는 짧은 명사형 문구 (2026-11-30 사용자 결정)
   tooltip: string; // 뜻 한 줄 ({Y1}~{Y3} 자리표시자 포함)
   calc: string; // 계산식 ({Y1}~{Y3} 자리표시자 포함)
   evidence: EvidenceKey[]; // 근거 값 열 (PRD 4장 F-03 "근거 값 열" 표)
   sortKey: ScreenerSortKey; // 그 열을 눌렀을 때 쓰는 정렬 키
   financialBlocked: boolean; // 금융회사에서 계산 불가 (PRD 4장 F-03 "금융회사" 열)
 }
+
+// 스크리너 패널에서 묶음을 합쳐 보여 주는 단위 (2026-11-30 사용자 결정: 매출·이익을 한 칸으로). 판정·충돌 규칙은 FilterGroup 그대로
+export interface FilterSection {
+  title: string;
+  groups: FilterGroup[];
+}
+
+export const FILTER_SECTIONS: FilterSection[] = [
+  { title: '매출과 이익', groups: ['매출', '이익'] },
+  { title: '이익률', groups: ['이익률'] },
+  { title: '빚', groups: ['빚'] },
+  { title: '자산과 자본', groups: ['자산과 자본'] },
+  { title: '배당', groups: ['배당'] },
+];
 
 // 묶음 표시 순서 (PRD 4장 F-03)
 export const FILTER_GROUPS: FilterGroup[] = ['매출', '이익', '이익률', '빚', '자산과 자본', '배당'];
@@ -47,83 +62,83 @@ export const MAX_FILTERS = 3;
 
 // PRD 4장 F-03 표 그대로 (문구·툴팁·계산식은 글자 단위로 맞춘다)
 export const FILTERS: FilterDef[] = [
-  { id: 1, group: '매출', label: '매출이 2년 연속 늘어난 회사',
+  { id: 1, group: '매출', label: '매출이 2년 연속 늘어난 회사', shortLabel: '매출 2년 연속 증가',
     tooltip: '매출(팔아서 번 돈)이 해마다 전년보다 많았어.',
     calc: '매출 {Y1}년 < {Y2}년 < {Y3}년',
     evidence: ['revenue'], sortKey: 'revenue', financialBlocked: true },
-  { id: 2, group: '매출', label: '매출이 1년 사이 20% 이상 늘어난 회사',
+  { id: 2, group: '매출', label: '매출이 1년 사이 20% 이상 늘어난 회사', shortLabel: '매출 1년 새 20% 이상 증가',
     tooltip: '최근 1년 매출이 전년보다 20% 이상 늘었어 (예: 100억 → 120억 이상).',
     calc: '({Y3}년 매출 − {Y2}년 매출) ÷ {Y2}년 매출 ≥ 20%',
     evidence: ['revenue_growth_y3'], sortKey: 'revenue_growth', financialBlocked: true },
-  { id: 3, group: '매출', label: '매출이 2년 연속 줄어든 회사',
+  { id: 3, group: '매출', label: '매출이 2년 연속 줄어든 회사', shortLabel: '매출 2년 연속 감소',
     tooltip: '매출이 해마다 전년보다 적었어.',
     calc: '매출 {Y1}년 > {Y2}년 > {Y3}년',
     evidence: ['revenue'], sortKey: 'revenue', financialBlocked: true },
-  { id: 4, group: '이익', label: '영업이익이 2년 연속 늘어난 회사',
+  { id: 4, group: '이익', label: '영업이익이 2년 연속 늘어난 회사', shortLabel: '영업이익 2년 연속 증가',
     tooltip: '영업이익은 본업으로 번 돈에서 본업에 쓴 돈을 뺀 거야. 해마다 늘었고, 최근 해는 흑자야.',
     calc: '영업이익 {Y1} < {Y2} < {Y3}, {Y3}년 > 0',
     evidence: ['operating_income'], sortKey: 'operating_income', financialBlocked: false },
-  { id: 5, group: '이익', label: '순이익이 2년 연속 늘어난 회사',
+  { id: 5, group: '이익', label: '순이익이 2년 연속 늘어난 회사', shortLabel: '순이익 2년 연속 증가',
     tooltip: '순이익(정식 이름: 당기순이익)은 모든 비용과 세금까지 빼고 남은 마지막 이익이야. 해마다 늘었고, 최근 해는 흑자야.',
     calc: '순이익 {Y1} < {Y2} < {Y3}, {Y3}년 > 0',
     evidence: ['net_income'], sortKey: 'net_income', financialBlocked: false },
-  { id: 6, group: '이익', label: '3년 내내 영업이익을 낸 회사',
+  { id: 6, group: '이익', label: '3년 내내 영업이익을 낸 회사', shortLabel: '3년 연속 영업이익 흑자',
     tooltip: '3년 모두 영업이익이 0보다 컸어 (흑자).',
     calc: '영업이익 {Y1}, {Y2}, {Y3} 모두 > 0',
     evidence: ['operating_income'], sortKey: 'operating_income', financialBlocked: false },
-  { id: 7, group: '이익', label: '3년 내내 순이익을 낸 회사',
+  { id: 7, group: '이익', label: '3년 내내 순이익을 낸 회사', shortLabel: '3년 연속 순이익 흑자',
     tooltip: '3년 모두 순이익이 0보다 컸어 (흑자).',
     calc: '순이익 {Y1}, {Y2}, {Y3} 모두 > 0',
     evidence: ['net_income'], sortKey: 'net_income', financialBlocked: false },
-  { id: 8, group: '이익', label: '영업이익이 흑자로 돌아선 회사',
+  { id: 8, group: '이익', label: '영업이익이 흑자로 돌아선 회사', shortLabel: '영업이익 흑자 전환',
     tooltip: '전년에는 영업이익이 0보다 작았는데(적자), 최근 해에는 0보다 커졌어(흑자).',
     calc: '영업이익 {Y2}년 < 0, {Y3}년 > 0',
     evidence: ['operating_income'], sortKey: 'operating_income', financialBlocked: false },
-  { id: 9, group: '이익', label: '영업적자가 2년 이상 이어진 회사',
+  { id: 9, group: '이익', label: '영업적자가 2년 이상 이어진 회사', shortLabel: '영업적자 2년 이상 지속',
     tooltip: '최근 2년 연속 영업이익이 0보다 작았어 (적자).',
     calc: '영업이익 {Y2}년 < 0, {Y3}년 < 0',
     evidence: ['operating_income'], sortKey: 'operating_income', financialBlocked: false },
-  { id: 10, group: '이익률', label: '영업이익률이 10% 이상인 회사',
+  { id: 10, group: '이익률', label: '영업이익률이 10% 이상인 회사', shortLabel: '영업이익률 10% 이상',
     tooltip: '영업이익률은 매출 중 영업이익의 비율이야. 10%면 100원어치 팔아서 10원을 남긴 거야.',
     calc: '{Y3}년 영업이익 ÷ 매출 ≥ 10%',
     evidence: ['operating_margin_y3'], sortKey: 'operating_margin', financialBlocked: true },
-  { id: 11, group: '이익률', label: '영업이익률이 2년 연속 오른 회사',
+  { id: 11, group: '이익률', label: '영업이익률이 2년 연속 오른 회사', shortLabel: '영업이익률 2년 연속 상승',
     tooltip: '100원어치 팔아서 남기는 돈의 비율이 해마다 올랐어.',
     calc: '영업이익률 {Y1} < {Y2} < {Y3}',
     evidence: ['operating_margin'], sortKey: 'operating_margin', financialBlocked: true },
-  { id: 12, group: '이익률', label: '매출은 늘었지만 영업이익률은 줄어든 회사',
+  { id: 12, group: '이익률', label: '매출은 늘었지만 영업이익률은 줄어든 회사', shortLabel: '매출 증가·영업이익률 감소',
     tooltip: '최근 1년 매출은 늘었는데, 100원어치 팔아서 남기는 돈의 비율은 줄었어.',
     calc: '매출 {Y3}년 > {Y2}년, 영업이익률 {Y3}년 < {Y2}년',
     evidence: ['revenue_y2y3', 'operating_margin_y2y3'], sortKey: 'operating_margin', financialBlocked: true },
-  { id: 13, group: '빚', label: '부채비율이 100% 이하인 회사',
+  { id: 13, group: '빚', label: '부채비율이 100% 이하인 회사', shortLabel: '부채비율 100% 이하',
     tooltip: '부채비율은 빚(부채)이 자기 돈(자본)의 몇 %인지야. 100% 이하면 빚이 자기 돈보다 많지 않아.',
     calc: '{Y3}년 부채총계 ÷ 자본총계 ≤ 100%',
     evidence: ['debt_ratio_y3'], sortKey: 'debt_ratio', financialBlocked: true },
-  { id: 14, group: '빚', label: '부채비율이 50% 이하인 회사',
+  { id: 14, group: '빚', label: '부채비율이 50% 이하인 회사', shortLabel: '부채비율 50% 이하',
     tooltip: '빚이 자기 돈의 절반을 넘지 않아.',
     calc: '{Y3}년 부채총계 ÷ 자본총계 ≤ 50%',
     evidence: ['debt_ratio_y3'], sortKey: 'debt_ratio', financialBlocked: true },
-  { id: 15, group: '빚', label: '부채비율이 2년 연속 내린 회사',
+  { id: 15, group: '빚', label: '부채비율이 2년 연속 내린 회사', shortLabel: '부채비율 2년 연속 하락',
     tooltip: '자기 돈에 견준 빚의 비율이 해마다 낮아졌어.',
     calc: '부채비율 {Y1} > {Y2} > {Y3}',
     evidence: ['debt_ratio'], sortKey: 'debt_ratio', financialBlocked: true },
-  { id: 16, group: '빚', label: '부채비율이 2년 연속 오른 회사',
+  { id: 16, group: '빚', label: '부채비율이 2년 연속 오른 회사', shortLabel: '부채비율 2년 연속 상승',
     tooltip: '자기 돈에 견준 빚의 비율이 해마다 높아졌어.',
     calc: '부채비율 {Y1} < {Y2} < {Y3}',
     evidence: ['debt_ratio'], sortKey: 'debt_ratio', financialBlocked: true },
-  { id: 17, group: '자산과 자본', label: '자산이 2년 연속 늘어난 회사',
+  { id: 17, group: '자산과 자본', label: '자산이 2년 연속 늘어난 회사', shortLabel: '자산 2년 연속 증가',
     tooltip: '자산은 회사가 가진 모든 것(현금·건물·설비 등)이야. 빌린 돈으로 산 것도 들어가.',
     calc: '자산총계 {Y1} < {Y2} < {Y3}',
     evidence: ['total_assets'], sortKey: 'total_assets', financialBlocked: false },
-  { id: 18, group: '자산과 자본', label: '자본이 2년 연속 늘어난 회사',
+  { id: 18, group: '자산과 자본', label: '자본이 2년 연속 늘어난 회사', shortLabel: '자본 2년 연속 증가',
     tooltip: '자본은 자산에서 빚을 뺀 회사 자기 돈이야.',
     calc: '자본총계 {Y1} < {Y2} < {Y3}',
     evidence: ['total_equity'], sortKey: 'total_equity', financialBlocked: false },
-  { id: 19, group: '자산과 자본', label: '자본잠식 상태인 회사',
+  { id: 19, group: '자산과 자본', label: '자본잠식 상태인 회사', shortLabel: '자본잠식 상태',
     tooltip: '자본총계가 자본금(주식 수 × 액면가)보다 적은 상태야. 그동안 쌓인 손실이 자본금 아래까지 깎아 먹은 거야.',
     calc: '{Y3}년 자본총계 < 자본금 (자본금이 0으로 오면 판단하지 않아)',
     evidence: ['total_equity_y3', 'capital_stock_y3'], sortKey: 'total_equity', financialBlocked: false },
-  { id: 20, group: '배당', label: '3년 내내 현금배당한 회사',
+  { id: 20, group: '배당', label: '3년 내내 현금배당한 회사', shortLabel: '3년 연속 현금배당',
     tooltip: '3년 모두 보통주 한 주에 현금배당을 줬어. 주식으로 준 배당은 세지 않아.',
     calc: '보통주 주당 현금배당금 {Y1}, {Y2}, {Y3} 모두 > 0',
     evidence: ['dps'], sortKey: 'dps', financialBlocked: false },
