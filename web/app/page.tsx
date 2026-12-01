@@ -21,7 +21,7 @@ const HERO_FEATURE_ICONS = [ChartColumn, ArrowUpRight, MessageSquareText];
 export default function HomePage() {
   return (
     <>
-      {/* DESIGN-V3 5-3: 표지형 히어로. 큰 제목은 서비스가 답하는 질문, 검색창 라벨 "종목 검색"은 SearchBox가 작게 보인다 (2026-12-01) */}
+      {/* DESIGN-V3 5-3: 표지형 히어로. 큰 제목은 서비스가 답하는 질문, 검색창 라벨 "종목 검색"은 스크린 리더용 (2026-12-01) */}
       <div className="on-cover bg-cover text-on-cover">
         <div className="mx-auto max-w-content px-4 pb-10 pt-6 sm:px-6 sm:pb-22 sm:pt-14">
           <h1 className="text-[2rem] font-extrabold leading-tight tracking-[-0.02em] sm:text-cover-title sm:leading-[1.15]">
@@ -32,8 +32,28 @@ export default function HomePage() {
             ))}
           </h1>
           <p className="mt-3 text-base text-on-cover-sub sm:text-lg">{copy.search.heroLead}</p>
-          <div className="mt-6 sm:mt-9">
-            <SearchBox />
+          {/* 2026-12-01: 바로가기 2개를 검색창 오른쪽에 둔다 (1024px 이상 한 줄, 그 아래는 검색창 밑 두 칸). 버튼은 글이 잘리지 않게 내용 폭대로 */}
+          <div className="mt-6 flex flex-col gap-3 sm:mt-9 lg:flex-row lg:items-center lg:gap-4">
+            <div className="min-w-0 lg:max-w-[520px] lg:flex-1">
+              <SearchBox />
+            </div>
+            {/* 두 버튼 폭을 같게: 1fr 두 칸이라 긴 쪽 글 폭에 맞춰 둘 다 늘어난다 */}
+            <div className="grid grid-cols-2 gap-3 lg:shrink-0 lg:gap-4">
+              {SHORTCUTS.map(({ href, icon: Icon, title, hint }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="group flex h-14 min-w-0 items-center justify-center gap-3 rounded-full border border-cover-line bg-cover-2 px-4 transition-colors hover:border-cover-ring sm:h-16 sm:justify-start sm:px-5"
+                >
+                  {/* 640px 미만은 두 칸이 좁아 아이콘을 빼야 이름이 잘리지 않는다 */}
+                  <Icon size={20} strokeWidth={2} aria-hidden="true" className="hidden shrink-0 text-on-cover-sub sm:block" />
+                  <span className="min-w-0">
+                    <span className="block whitespace-nowrap text-sm font-bold text-on-cover sm:text-base">{title}</span>
+                    <span className="hidden whitespace-nowrap text-xs text-on-cover-sub sm:block">{hint}</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
           </div>
           <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 pl-5 text-sm text-on-cover-sub sm:mt-6">
             {copy.search.heroFeatures.map((feature, index) => {
@@ -50,30 +70,9 @@ export default function HomePage() {
       </div>
 
       <div className="mx-auto max-w-content px-4 pt-4 sm:px-6 sm:pt-6">
-        {/* 바로가기 카드 2개. 문구·링크 대상은 copy의 기존 값 그대로 */}
-        <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
-          {SHORTCUTS.map(({ href, icon: Icon, title, hint }) => (
-            <Link
-              key={href}
-              href={href}
-              className="group flex items-start gap-4 rounded-lg border border-transparent bg-surface p-4 transition-colors hover:border-brand sm:items-center sm:p-6"
-            >
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-subtle text-brand">
-                <Icon size={26} strokeWidth={1.75} aria-hidden="true" />
-              </span>
-              <span className="min-w-0">
-                <h2 className="text-lg font-extrabold text-ink group-hover:text-brand">{title}</h2>
-                <p className="mt-1 text-sm text-ink-sub">{hint}</p>
-              </span>
-            </Link>
-          ))}
-        </div>
-
-        <div className="mt-4 sm:mt-6">
-          <Suspense fallback={<Skeleton className="h-96 w-full rounded-lg" />}>
-            <HomeNews />
-          </Suspense>
-        </div>
+        <Suspense fallback={<Skeleton className="h-96 w-full rounded-lg" />}>
+          <HomeNews />
+        </Suspense>
       </div>
     </>
   );
