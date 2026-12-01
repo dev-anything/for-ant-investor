@@ -1,4 +1,4 @@
-"""기준값 재계산 배치: company_summary의 matched_filters(필터 20개)·insights(문장 8개).
+"""기준값 재계산 배치: company_summary의 matched_filters(필터 20개, 19번 삭제·21번 추가)·insights(문장 8개).
 
 실행 (프로젝트 루트, 개인 서버):
   python3 -m batch.recompute                 # 전체 다시 계산 (DART 재호출 없음)
@@ -53,7 +53,6 @@ def recompute(db: Supabase, corps: list[str] | None = None, dry_run: bool = Fals
     hit, can = Counter(), Counter()
     ins_cnt, ins_shown = Counter(), Counter()
     gauge_n, gauge_out, flat_n, flat_y = Counter(), Counter(), Counter(), Counter()
-    f19_vs_impair = Counter()
     conflicts = Counter()
 
     for s in summaries:
@@ -78,12 +77,10 @@ def recompute(db: Supabase, corps: list[str] | None = None, dry_run: bool = Fals
                 conflicts[f"{a}-{b}"] += 1
         if 14 in ms and 13 not in ms:
             conflicts["14-not-13"] += 1
+        if 21 in ms and 20 not in ms:
+            conflicts["21-not-20"] += 1
         if s["is_financial"] and ms & rules.FINANCIAL_BLOCKED:
             conflicts["financial_blocked"] += 1
-        # 필터 19(F-03 조건)와 capital_impairment 열이 갈리는 회사
-        impaired = s["capital_impairment"] in ("partial", "full")
-        if bool(fl[19]) != impaired:
-            f19_vs_impair[f"filter19={fl[19]},impairment={s['capital_impairment']}"] += 1
 
         if not s["is_financial"]:
             for g, vals in rules.gauge_values(s["years"], by_year, False).items():
@@ -111,7 +108,6 @@ def recompute(db: Supabase, corps: list[str] | None = None, dry_run: bool = Fals
         "insight_over3": sum(1 for r in out_rows if len(r["insights"]) > 3),
         "gauge_out_of_range_pct": {g: pct(gauge_out[g], gauge_n[g]) for g in rules.GAUGES},
         "gauge_flat_pct": {g: pct(flat_y[g], flat_n[g]) for g in rules.GAUGES},
-        "filter19_vs_impairment": dict(f19_vs_impair),
         "check_violations": dict(conflicts),  # 0이어야 정상
     }
     if not dry_run:
@@ -129,7 +125,6 @@ def report(stats: dict) -> None:
     log(f"  문장 있는 회사 {stats['insight_any']}, 3개 넘는 회사 {stats['insight_over3']}")
     log(f"  눈금 범위 밖 % {stats['gauge_out_of_range_pct']}")
     log(f"  비슷한 수준 % {stats['gauge_flat_pct']}")
-    log(f"  필터19 vs 자본잠식 열 {stats['filter19_vs_impairment']}")
     log(f"  규칙 위반 (0이어야 함) {stats['check_violations'] or '없음'}")
 
 

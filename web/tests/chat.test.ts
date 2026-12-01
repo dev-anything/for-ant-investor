@@ -51,9 +51,9 @@ describe('parseChatOutput', () => {
     expect(parseChatOutput('{"filters":"1","unsupported":[],"not_condition":false}')).toBeNull();
     expect(parseChatOutput('{"filters":[],"unsupported":[],"not_condition":"no"}')).toBeNull();
   });
-  it('21번·0번·모르는 코드·중복은 그 항목만 버리고 순서는 유지한다', () => {
+  it('19번(삭제)·22번·0번·모르는 코드·중복은 그 항목만 버리고 순서는 유지한다', () => {
     const out = parseChatOutput(
-      '{"filters":[21,8,0,8,13,"x"],"unsupported":["price","bogus","price"],"not_condition":false}'
+      '{"filters":[19,22,8,0,8,13,"x"],"unsupported":["price","bogus","price"],"not_condition":false}'
     );
     expect(out).toEqual({ filters: [8, 13], unsupported: ['price'], notCondition: false });
   });

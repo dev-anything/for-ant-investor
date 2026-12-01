@@ -91,7 +91,7 @@ export function parseChatOutput(raw: unknown): ChatOutput | null {
   };
 }
 
-// 필터 ID 1~20 (정수)인지
+// FILTERS에 있는 필터 ID(정수)인지 (19번은 2026-12-01 삭제)
 function isFilterId(value: unknown): value is number {
   return typeof value === 'number' && Number.isInteger(value) && findFilter(value) !== null;
 }
@@ -108,7 +108,7 @@ function uniqueKeep<T>(items: T[]): T[] {
 
 /**
  * 규칙 적용 (PRD 4장 F-10 규칙 2·4, FS 6-10).
- * ① 13·14가 같이 있으면 14만 ② 부딪히는 짝이 있으면 필터를 비우고 conflict
+ * ① 포함 짝(13·14, 20·21)이 같이 있으면 좁은 쪽만 ② 부딪히는 짝이 있으면 필터를 비우고 conflict
  * ③ 4개 이상이면 문장 순서대로 앞의 3개와 truncated ④ 조건이 아닌 말이면 필터를 비운다.
  * ④는 다른 결과보다 먼저 판정해 한 번에 한 문구만 보인다 (구현 판단, FS 6-10 순서와 같은 결과).
  */
@@ -118,7 +118,7 @@ export function applyChatRules(output: ChatOutput): ChatResult {
     return { ...base, filters: [], conflict: null, truncated: null, notCondition: true };
   }
 
-  // ① 포함 관계: 더 좁은 14만 남긴다
+  // ① 포함 관계: 더 좁은 쪽만 남긴다
   let filters = output.filters;
   for (const [wide, narrow] of INCLUDES) {
     if (filters.includes(wide) && filters.includes(narrow)) {

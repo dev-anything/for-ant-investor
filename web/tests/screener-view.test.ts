@@ -103,9 +103,9 @@ describe('evidenceGroups (근거 값 열 묶기)', () => {
 
   it('정렬은 최근 연도 칸이 들어 있고 허용된 키일 때만 붙는다', () => {
     expect(evidenceGroups([1], 2025)[0].sortKey).toBe('revenue');
-    expect(evidenceGroups([19], 2025).map((g) => [g.label, g.sortKey])).toEqual([
-      ['자본총계', 'total_equity'],
-      ['자본금', null],
+    expect(evidenceGroups([12], 2025).map((g) => [g.label, g.sortKey])).toEqual([
+      ['매출', null], // 12번의 정렬 키는 영업이익률뿐이라 매출 열은 정렬하지 않는다
+      ['영업이익률', 'operating_margin'],
     ]);
   });
 });

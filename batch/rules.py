@@ -1,4 +1,4 @@
-"""필터 20개(F-03)·"눈여겨볼 변화" 문장 8개(F-05) 판정 — 순수 함수 (DB·네트워크 없음).
+"""필터 20개(F-03, 2026-12-01: 19번 자본잠식 삭제·21번 배당 증가 추가)·"눈여겨볼 변화" 문장 8개(F-05) 판정 — 순수 함수 (DB·네트워크 없음).
 
 입력: 한 회사의 연도별 재무(company_summary.fs_div 기준 행), 금융회사 여부, 연도별 배당.
 출력: matched_filters (걸린 필터 ID 목록), insights (걸린 문장, 우선순위 순).
@@ -16,7 +16,7 @@ from __future__ import annotations
 from fractions import Fraction
 
 # ---------------------------------------------------------------- 기준값 (한곳에서 관리)
-RULE_VERSION = "2026-11-17"
+RULE_VERSION = "2026-12-01"
 
 REVENUE_GROWTH_MIN = 20      # 필터 2: 매출 증가율 ≥ 20%
 OP_MARGIN_MIN = 10           # 필터 10: 영업이익률 ≥ 10%
@@ -30,7 +30,8 @@ DEBT_JUMP_POINTS = 10             # 문장 7: 그리고 오른 폭 ≥ 10%p
 GAUGES = {"debt_ratio": (0, 300), "operating_margin": (-50, 40), "revenue_growth": (-40, 70)}
 FLAT_SHARE = Fraction(3, 100)  # 두 번의 변화가 둘 다 눈금 폭의 3% 이내면 "비슷한 수준"
 
-FILTER_IDS = tuple(range(1, 21))
+# 19번(자본잠식 상태)은 2026-12-01 삭제. 번호는 다시 매기지 않는다 (예전 URL이 다른 필터로 바뀌지 않게)
+FILTER_IDS = tuple(i for i in range(1, 22) if i != 19)
 FINANCIAL_BLOCKED = frozenset({1, 2, 3, 10, 11, 12, 13, 14, 15, 16})  # 금융회사는 계산 안 함
 INSIGHT_PRIORITY = {5: 1, 6: 1, 3: 2, 8: 2, 1: 3, 2: 3, 4: 3, 7: 3}
 FINANCIAL_INSIGHTS = frozenset({3, 4, 5, 6, 8})
@@ -126,8 +127,6 @@ class Company:
         oi2, oi3 = self.last2(oi)
         opm2, opm3 = self.last2(opm)
         dr3, gr3 = dr[-1] if dr else None, gr[-1] if gr else None
-        cap3 = (self.by_year.get(self.y[-1]) or {}).get("capital_stock") if self.y else None
-        eq3 = eq[-1] if eq else None
 
         out: dict[int, bool | None] = {
             1: rising(rev) if three else None,
@@ -148,9 +147,8 @@ class Company:
             16: rising(dr) if three else None,
             17: rising(assets) if three else None,
             18: rising(eq) if three else None,
-            # F-03: 자본총계(Y3) < 자본금, 자본금이 0(또는 없음)이면 판단 제외
-            19: None if eq3 is None or not cap3 else eq3 < cap3,
             20: self._dividend_3y() if three else None,
+            21: self._dividend_rising() if three else None,
         }
         if self.fin:
             for i in FINANCIAL_BLOCKED:
@@ -162,6 +160,13 @@ class Company:
         if any(r is None or r.get("dps_status") == "check" for r in rows):
             return None  # 한 해라도 배당 행이 없거나 숫자가 아니면 판정하지 않음 (안 걸림)
         return all(r["dps_status"] == "paid" and (r.get("dps") or 0) > 0 for r in rows)
+
+    def _dividend_rising(self) -> bool | None:
+        """F-03 21번: 3년 모두 현금배당했고 주당 배당금이 Y1 < Y2 < Y3."""
+        paid = self._dividend_3y()
+        if not paid:
+            return paid  # None(판정 불가) 또는 False(한 해라도 배당 없음)
+        return rising([self.div[y]["dps"] for y in self.y])
 
     def insights(self) -> list[dict]:
         if len(self.y) < 2:

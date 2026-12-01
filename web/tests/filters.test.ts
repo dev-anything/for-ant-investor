@@ -12,8 +12,9 @@ import {
 } from '@/lib/filters';
 
 describe('FILTERS 상수', () => {
-  it('필터는 20개이고 id가 1~20을 한 번씩 쓴다', () => {
-    expect(FILTERS.map((f) => f.id)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
+  it('필터는 20개이고 id는 1~21 중 19(2026-12-01 삭제)를 뺀 번호를 한 번씩 쓴다', () => {
+    const expected = Array.from({ length: 21 }, (_, i) => i + 1).filter((id) => id !== 19);
+    expect(FILTERS.map((f) => f.id)).toEqual(expected);
   });
 
   it('묶음은 6개이고 모든 필터가 그 안에 든다', () => {
@@ -36,7 +37,7 @@ describe('FILTERS 상수', () => {
 
   it('계산식 원문은 {Y1}~{Y3} 자리표시자를 그대로 가진다', () => {
     expect(FILTERS.find((f) => f.id === 1)?.calc).toBe('매출 {Y1}년 < {Y2}년 < {Y3}년');
-    expect(FILTERS.find((f) => f.id === 19)?.calc).toContain('자본금이 0으로 오면 판단하지 않아');
+    expect(FILTERS.find((f) => f.id === 21)?.calc).toBe('보통주 주당 현금배당금 {Y1} < {Y2} < {Y3} (3년 모두 현금배당)');
   });
 
   it('금융회사 계산 불가 표시는 PRD 표(1·2·3·10~16)와 같다', () => {
@@ -95,8 +96,13 @@ describe('toggleFilter', () => {
     expect(toggleFilter([13, 4, 17], 14)).toEqual({ selected: [4, 17, 14] });
   });
 
+  it('20을 고른 상태에서 21을 고르면 21로 바뀐다 (포함 짝, 개수 그대로)', () => {
+    expect(toggleFilter([4, 5, 20], 21)).toEqual({ selected: [4, 5, 21] });
+  });
+
   it('없는 id는 목록을 바꾸지 않는다', () => {
-    expect(toggleFilter([1], 21)).toEqual({ selected: [1] });
+    expect(toggleFilter([1], 22)).toEqual({ selected: [1] });
+    expect(toggleFilter([1], 19)).toEqual({ selected: [1] }); // 2026-12-01 삭제된 번호
   });
 });
 

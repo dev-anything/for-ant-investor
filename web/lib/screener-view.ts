@@ -47,8 +47,6 @@ const EVIDENCE_KIND: Record<EvidenceKey, EvidenceKind> = {
   debt_ratio: 'percent',
   total_assets: 'amount',
   total_equity: 'amount',
-  total_equity_y3: 'amount',
-  capital_stock_y3: 'amount',
   dps: 'won',
 };
 
@@ -207,10 +205,7 @@ function amountOf(year: ScreenerRow['years'][number], key: EvidenceKey): number 
     case 'total_assets':
       return year.totalAssets;
     case 'total_equity':
-    case 'total_equity_y3':
       return year.totalEquity;
-    case 'capital_stock_y3':
-      return year.capitalStock;
     default:
       return year.revenue;
   }

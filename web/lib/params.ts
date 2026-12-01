@@ -18,9 +18,6 @@ export type ScreenerSize = (typeof SCREENER_SIZES)[number];
 // 페이지 번호 상한: DB의 p_page가 int(4바이트)라서 그보다 크면 DB 오류가 난다
 const MAX_PAGE_NUMBER = 2147483647;
 
-// 필터 id 범위 (filters.ts FILTERS와 같아야 한다)
-const FILTER_ID_MIN = 1;
-const FILTER_ID_MAX = 20;
 
 export interface ScreenerState {
   filters: number[];
@@ -54,12 +51,12 @@ export function rawParamsFromSearch(search: URLSearchParams): RawParams {
 
 // --- 조각 파서 (한 값씩) ---
 
-// 한 토큰을 필터 id로. 숫자가 아니거나 범위 밖이면 null.
+// 한 토큰을 필터 id로. 숫자가 아니거나 없는 필터(삭제된 19번 포함)면 null.
 // 앞자리 0(`01`)은 받지 않는다: API는 문자열 그대로 같은 값만 허용해야 하고 (FS 4-2), 페이지는 버린다.
 function tokenToFilterId(token: string): number | null {
   if (!/^[1-9]\d*$/.test(token)) return null;
   const id = Number(token);
-  return id >= FILTER_ID_MIN && id <= FILTER_ID_MAX ? id : null;
+  return findFilter(id) !== null ? id : null;
 }
 
 // "1,13" → [1, 13]. 잘못된 토큰은 null로 남긴다 (lenient는 버리고, strict는 400)
@@ -79,7 +76,7 @@ export function isValidFilterSet(ids: number[]): boolean {
   return !INCLUDES.some(([wide, narrow]) => ids.includes(wide) && ids.includes(narrow));
 }
 
-// lenient 정리 (PRD 4장 F-07): 중복·범위 밖은 버리고, 13·14는 14만, 부딪히면 뒤의 것을 버리고, 3개까지
+// lenient 정리 (PRD 4장 F-07): 중복·범위 밖은 버리고, 포함 짝(13·14, 20·21)은 좁은 쪽만, 부딪히면 뒤의 것을 버리고, 3개까지
 export function normalizeFilterIds(ids: number[]): number[] {
   const unique = Array.from(new Set(ids));
   const kept: number[] = [];

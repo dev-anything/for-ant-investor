@@ -41,7 +41,7 @@ describe('parseScreenerParams (페이지, 바로잡기)', () => {
   });
 
   it('범위 밖·문자·0 필터 id는 버린다', () => {
-    expect(parseScreenerParams(raw('f=0,21,abc,4')).filters).toEqual([4]);
+    expect(parseScreenerParams(raw('f=0,19,22,abc,4')).filters).toEqual([4]);
   });
 
   it('앞자리 0이 붙은 필터 id(01)는 버리고 기본 상태로 바로잡는다', () => {
@@ -55,6 +55,12 @@ describe('parseScreenerParams (페이지, 바로잡기)', () => {
 
   it('필터가 4개 이상이면 앞의 3개만 남긴다', () => {
     expect(parseScreenerParams(raw('f=4,5,6,7')).filters).toEqual([4, 5, 6]);
+  });
+
+  it('20과 21이 같이 오면 좁은 쪽 21만 남긴다 (순서 상관없음)', () => {
+    expect(parseScreenerParams(raw('f=20,21')).filters).toEqual([21]);
+    expect(parseScreenerParams(raw('f=21,20')).filters).toEqual([21]);
+    expect(parseScreenerApiParams(raw('f=20,21'))).toBeNull();
   });
 
   it('13과 14가 같이 오면 14만 남긴다 (순서 상관없음)', () => {
@@ -111,9 +117,10 @@ describe('parseScreenerApiParams (API, 바로잡지 않고 null = 400)', () => {
     expect(parseScreenerApiParams(raw('f='))).toBeNull();
   });
 
-  it('필터 id가 0·21·문자면 null', () => {
+  it('필터 id가 0·19(삭제)·22·문자면 null', () => {
     expect(parseScreenerApiParams(raw('f=0'))).toBeNull();
-    expect(parseScreenerApiParams(raw('f=21'))).toBeNull();
+    expect(parseScreenerApiParams(raw('f=22'))).toBeNull();
+    expect(parseScreenerApiParams(raw('f=19'))).toBeNull();
     expect(parseScreenerApiParams(raw('f=a'))).toBeNull();
     expect(parseScreenerApiParams(raw('f=1,'))).toBeNull();
   });
@@ -208,7 +215,7 @@ describe('toQuery', () => {
     const states: ScreenerState[] = [
       DEFAULT_SCREENER_STATE,
       { filters: [4, 5], sort: 'net_income', dir: 'desc', page: 4, size: 20 },
-      { filters: [19], sort: 'total_equity', dir: 'asc', page: 1, size: 10 },
+      { filters: [21], sort: 'dps', dir: 'asc', page: 1, size: 10 },
     ];
     for (const state of states) {
       expect(parseScreenerParams(raw(toQuery(state)))).toEqual(state);

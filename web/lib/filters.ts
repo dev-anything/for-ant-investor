@@ -1,4 +1,4 @@
-// 필터 20개 상수·충돌 규칙·근거 값 열 (PRD 4장 F-03, FS 6-4). 판정은 배치가 하고 여기서는 문구·규칙만 가진다.
+// 필터 20개 상수(2026-12-01: 19번 자본잠식 삭제·21번 배당 증가 추가, 번호는 다시 매기지 않음)·충돌 규칙·근거 값 열 (PRD 4장 F-03, FS 6-4). 판정은 배치가 하고 여기서는 문구·규칙만 가진다.
 // CONFLICTS·FINANCIAL_BLOCKED는 batch/rules.py와 같아야 한다 (tests/rules-sync.test.ts가 확인).
 
 // 묶음 6개 (주제별 이름, 판정하지 않는 이름) — PRD 4장 F-03
@@ -9,7 +9,7 @@ export type EvidenceKey =
   | 'revenue' | 'revenue_growth_y3' | 'operating_income' | 'net_income'
   | 'operating_margin' | 'operating_margin_y3' | 'revenue_y2y3' | 'operating_margin_y2y3'
   | 'debt_ratio_y3' | 'debt_ratio' | 'total_assets' | 'total_equity'
-  | 'total_equity_y3' | 'capital_stock_y3' | 'dps';
+  | 'dps';
 
 // 스크리너 정렬 키 (FS 5-2). 3개년 열은 최근 연도(Y3) 값으로 정렬한다
 export type ScreenerSortKey =
@@ -51,8 +51,8 @@ export const CONFLICTS: [number, number][] = [
   [3, 1], [3, 2], [3, 12], [9, 4], [9, 6], [9, 8], [9, 10], [6, 8], [11, 12], [15, 16],
 ];
 
-// 포함 관계: 13 ⊃ 14. 둘이 같이 들어오면 더 좁은 14번만 남긴다 (PRD 4장 F-03)
-export const INCLUDES: [number, number][] = [[13, 14]];
+// 포함 관계 [넓은 쪽, 좁은 쪽]: 13 ⊃ 14, 20 ⊃ 21. 둘이 같이 들어오면 더 좁은 쪽만 남긴다 (PRD 4장 F-03)
+export const INCLUDES: [number, number][] = [[13, 14], [20, 21]];
 
 // 금융회사에서 계산하지 않는 필터 (PRD 4장 F-03 "금융회사" 열, batch/rules.py FINANCIAL_BLOCKED)
 export const FINANCIAL_BLOCKED: number[] = [1, 2, 3, 10, 11, 12, 13, 14, 15, 16];
@@ -134,13 +134,13 @@ export const FILTERS: FilterDef[] = [
     tooltip: '자본은 자산에서 빚을 뺀 회사 자기 돈이야.',
     calc: '자본총계 {Y1} < {Y2} < {Y3}',
     evidence: ['total_equity'], sortKey: 'total_equity', financialBlocked: false },
-  { id: 19, group: '자산과 자본', label: '자본잠식 상태인 회사', shortLabel: '자본잠식 상태',
-    tooltip: '자본총계가 자본금(주식 수 × 액면가)보다 적은 상태야. 그동안 쌓인 손실이 자본금 아래까지 깎아 먹은 거야.',
-    calc: '{Y3}년 자본총계 < 자본금 (자본금이 0으로 오면 판단하지 않아)',
-    evidence: ['total_equity_y3', 'capital_stock_y3'], sortKey: 'total_equity', financialBlocked: false },
   { id: 20, group: '배당', label: '3년 내내 현금배당한 회사', shortLabel: '3년 연속 현금배당',
     tooltip: '3년 모두 보통주 한 주에 현금배당을 줬어. 주식으로 준 배당은 세지 않아.',
     calc: '보통주 주당 현금배당금 {Y1}, {Y2}, {Y3} 모두 > 0',
+    evidence: ['dps'], sortKey: 'dps', financialBlocked: false },
+  { id: 21, group: '배당', label: '주당 배당금이 2년 연속 늘어난 회사', shortLabel: '주당 배당금 2년 연속 증가',
+    tooltip: '3년 모두 보통주 한 주에 현금배당을 줬고, 그 금액이 해마다 전년보다 많았어.',
+    calc: '보통주 주당 현금배당금 {Y1} < {Y2} < {Y3} (3년 모두 현금배당)',
     evidence: ['dps'], sortKey: 'dps', financialBlocked: false },
 ];
 
@@ -156,7 +156,7 @@ export function isConflictPair(a: number, b: number): boolean {
   return CONFLICTS.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
 }
 
-/** 13·14 포함 짝인지 (순서 상관없이). */
+/** 포함 짝(13·14, 20·21)인지 (순서 상관없이). */
 function isIncludePair(a: number, b: number): boolean {
   return INCLUDES.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
 }
@@ -175,7 +175,7 @@ export function toggleFilter(selected: number[], id: number): ToggleResult {
   const partner = selected.find((s) => isConflictPair(s, id));
   if (partner !== undefined) return { selected, error: 'conflict', with: partner };
 
-  // 13↔14는 개수가 그대로이므로 한도 검사 전에 짝을 바꾼다 (포함 관계: 더 좁은 쪽 14만 남김)
+  // 포함 짝은 개수가 그대로이므로 한도 검사 전에 짝을 바꾼다 (더 좁은 쪽만 남김)
   const includePartner = selected.find((s) => isIncludePair(s, id));
   if (includePartner !== undefined) {
     return { selected: [...selected.filter((s) => s !== includePartner), id] };
@@ -219,8 +219,6 @@ export const EVIDENCE_COLUMNS: Record<EvidenceKey, EvidenceColumnDef> = {
   debt_ratio: { label: '부채비율', indexes: [0, 1, 2], sortKey: 'debt_ratio' },
   total_assets: { label: '자산총계', indexes: [0, 1, 2], sortKey: 'total_assets' },
   total_equity: { label: '자본총계', indexes: [0, 1, 2], sortKey: 'total_equity' },
-  total_equity_y3: { label: '자본총계', indexes: [2], sortKey: 'total_equity' },
-  capital_stock_y3: { label: '자본금', indexes: [2], sortKey: 'capital_stock' },
   dps: { label: '주당 배당금', indexes: [0, 1, 2], sortKey: 'dps' },
 };
 
