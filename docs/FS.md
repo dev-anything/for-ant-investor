@@ -706,7 +706,7 @@ function buildTourSteps(present: TourKey[], isFinancial: boolean): { key; title;
 │ 재무 레이더     [종목 검색]  조건으로 찾기          │
 └───────────────────────────────────────────────────┘
         ┌──────────────────────────────────┐
-        이 회사, 3년 동안 / 어떻게 변했을까?   ← h1 (표지)
+        이 회사, / 3년 동안 어떻게 변했을까?   ← h1 (표지)
         │ 🔍 회사 이름이나 종목코드를 넣어 봐 │  ← SearchBox
         ├──────────────────────────────────┤
         │ **삼성**전자 (005930)             │  ← 연관검색어 (최대 10)
@@ -718,7 +718,7 @@ function buildTourSteps(present: TourKey[], isFinancial: boolean): { key; title;
 ─ SiteFooter ─
 ```
 
-- **표지 큰 제목 (2026-12-01):** h1은 `copy.search.heroTitle` 두 줄(`이 회사, 3년 동안` / `어떻게 변했을까?`)을 줄마다 `block` span으로 그린다. `copy.search.label`(`종목 검색`)은 `SearchBox`의 `sr-only` 라벨로만 쓴다.
+- **표지 큰 제목 (2026-12-01):** h1은 `copy.search.heroTitle` 두 줄(`이 회사,` / `3년 동안 어떻게 변했을까?`, 2026-12-01 줄 나눔 변경)을 줄마다 `block` span으로 그린다. `copy.search.label`(`종목 검색`)은 `SearchBox`의 `sr-only` 라벨로만 쓴다.
 - **큰 검색창 안내 글 (2026-12-01):** `SearchBox`는 `compact`가 아니면 `copy.search.heroPlaceholder`(`회사 이름이나 종목코드를 넣어 봐`), 헤더 작은 검색창은 `copy.search.placeholder`.
 - **보여 주는 것 한 줄 (2026-12-01):** 검색창 아래 `<ul>`에 `copy.search.heroFeatures` 3개를 lucide 아이콘(`ChartColumn`·`ArrowUpRight`·`MessageSquareText`, 16px)과 함께 `flex-wrap`으로 둔다 (가지색 표지 위 `text-on-cover-sub`, 왼쪽 들여쓰기는 돋보기 위치에 맞춤).
 - **표지 설명 문장 (2026-11-30):** 큰 제목 아래, 검색창 위에 `copy.search.heroLead` = `숫자가 어려운 주식 초보를 위해, 회사의 3년 실적과 변화를 그림과 쉬운 말로 보여 줄게.`를 한 줄로 둔다. `copy.meta.description`은 `<meta>`·공유 설명용으로만 쓰고 화면에 그대로 보여 주지 않는다.
