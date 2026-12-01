@@ -252,7 +252,7 @@ export type ToggleOutcome =
   | { state: ScreenerState; error: { kind: 'max' } }
   | { state: ScreenerState; error: { kind: 'conflict'; with: number } };
 
-// 필터가 바뀌면 page=1, 정렬 열이 사라졌으면 종목명 오름차순 (FS 8-3)
+// 필터가 바뀌면 page=1, 정렬 열이 사라졌으면 기본 정렬(시가총액 큰 순) (FS 8-3)
 function withFilters(state: ScreenerState, filters: number[]): ScreenerState {
   const sortStillAllowed = allowedSortKeys(filters).includes(state.sort);
   if (sortStillAllowed) return { ...state, filters, page: 1 };

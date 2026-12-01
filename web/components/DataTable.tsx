@@ -12,7 +12,7 @@ export interface DataColumn<T> {
   id: string;
   header: string;
   sortKey?: string | null; // 정렬할 수 있는 열이면 키, 아니면 없음
-  align?: 'left' | 'right';
+  align?: 'left' | 'center' | 'right'; // 없으면 왼쪽
   cell: (row: T) => ReactNode;
 }
 
@@ -37,6 +37,9 @@ function ariaSortOf(isSorted: boolean, dir: SortDir): 'ascending' | 'descending'
   if (!isSorted) return 'none';
   return dir === 'asc' ? 'ascending' : 'descending';
 }
+
+// 열 정렬 → Tailwind 글자 정렬 클래스 (머리칸·값 칸이 같이 쓴다)
+const ALIGN_CLASS = { left: 'text-left', center: 'text-center', right: 'text-right' } as const;
 
 // 정렬 방향은 글자(▲▼)가 아니라 lucide 화살표로 보여 준다
 function SortIcon({ dir }: { dir: SortDir }) {
@@ -104,7 +107,7 @@ export function DataTable<T>({
                   }
                   className={`whitespace-nowrap px-2.5 py-3.5 text-meta font-semibold first:pl-5 last:pr-5 xl:px-3 ${
                     column.sortKey != null && isSorted(column.sortKey) ? 'text-on-cover' : 'text-on-cover-sub'
-                  } ${column.align === 'right' ? 'text-right' : 'text-left'}`}
+                  } ${ALIGN_CLASS[column.align ?? 'left']}`}
                 >
                   {headerNode(column)}
                 </th>
@@ -118,8 +121,8 @@ export function DataTable<T>({
                   <td
                     key={column.id}
                     className={`whitespace-nowrap px-2.5 py-3.5 first:pl-5 last:pr-5 xl:px-3 ${
-                      column.align === 'right' ? 'text-right tabular-nums' : 'text-left'
-                    }`}
+                      ALIGN_CLASS[column.align ?? 'left']
+                    } ${column.align === 'right' ? 'tabular-nums' : ''}`}
                   >
                     {column.cell(row)}
                   </td>

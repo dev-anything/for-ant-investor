@@ -30,11 +30,11 @@ export interface ScreenerState {
   size: ScreenerSize;
 }
 
-// 기본값 (FS 6-6 표): sort=name, dir=asc, page=1, size=10
+// 기본값 (FS 6-6 표): sort=market_cap, dir=desc, page=1, size=10 (2026-12-01 시가총액 큰 순으로 변경)
 export const DEFAULT_SCREENER_STATE: ScreenerState = {
   filters: [],
-  sort: 'name',
-  dir: 'asc',
+  sort: 'market_cap',
+  dir: 'desc',
   page: 1,
   size: 10,
 };
@@ -135,7 +135,7 @@ function stringOf(raw: RawParams, key: string): string | undefined {
 
 /**
  * 페이지용 파싱 (lenient). 잘못된 값은 기본값으로 바로잡고 오류를 내지 않는다.
- * 필터는 normalizeFilterIds로 정리한 뒤 정렬 키를 고른다 (정렬 열이 없어졌으면 name).
+ * 필터는 normalizeFilterIds로 정리한 뒤 정렬 키를 고른다 (정렬 열이 없어졌으면 기본 정렬).
  */
 export function parseScreenerParams(raw: RawParams): ScreenerState {
   const text = stringOf(raw, 'f');

@@ -8,6 +8,7 @@ import type { ScreenerRow } from '@/lib/data/screener';
 import { evidenceGroups, readEvidenceGroup, type EvidenceGroup } from '@/lib/screener-view';
 
 // FS 8-3 ResultTable, DESIGN.md 6-6: 고정 열(종목명·코드·시장·시가총액) + 고른 필터의 근거 값 열.
+// PC 표는 머리칸·값 모두 가운데 정렬 (2026-12-01 사용자 지시).
 export function ResultTable({
   rows,
   filters,
@@ -29,6 +30,7 @@ export function ResultTable({
       id: 'name',
       header: copy.screener.name,
       sortKey: 'name',
+      align: 'center',
       cell: (row) => (
         <Link
           href={`/stocks/${row.shortCode}`}
@@ -41,13 +43,13 @@ export function ResultTable({
         </Link>
       ),
     },
-    { id: 'code', header: copy.screener.code, cell: (row) => <span className="tabular-nums">{row.shortCode}</span> },
-    { id: 'market', header: copy.screener.market, cell: (row) => row.market ?? '-' },
+    { id: 'code', header: copy.screener.code, align: 'center', cell: (row) => <span className="tabular-nums">{row.shortCode}</span> },
+    { id: 'market', header: copy.screener.market, align: 'center', cell: (row) => row.market ?? '-' },
     {
       id: 'marketCap',
       header: copy.screener.marketCap,
       sortKey: 'market_cap',
-      align: 'right',
+      align: 'center',
       cell: (row) => <span className="tabular-nums">{formatMarketCap(row.marketCap)}</span>,
     },
     ...groups.map((group) => evidenceColumn(group, refYear)),
@@ -72,7 +74,7 @@ function evidenceColumn(group: EvidenceGroup, refYear: number | null): DataColum
     id: group.id,
     header: group.header,
     sortKey: group.sortKey,
-    align: 'right',
+    align: 'center',
     cell: (row) => {
       const value = readEvidenceGroup(row, group, refYear);
       return (

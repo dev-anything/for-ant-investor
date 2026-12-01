@@ -70,15 +70,15 @@ describe('parseScreenerParams (페이지, 바로잡기)', () => {
     expect(parseScreenerParams(raw('f=4,4,5')).filters).toEqual([4, 5]);
   });
 
-  it('정렬 열이 고른 필터의 열이 아니면 name으로 바로잡는다', () => {
-    expect(parseScreenerParams(raw('f=1&sort=revenue_growth')).sort).toBe('name');
+  it('정렬 열이 고른 필터의 열이 아니면 기본 정렬(market_cap)로 바로잡는다', () => {
+    expect(parseScreenerParams(raw('f=1&sort=revenue_growth')).sort).toBe('market_cap');
     expect(parseScreenerParams(raw('f=1&sort=revenue')).sort).toBe('revenue');
   });
 
   it('없는 정렬 키·방향은 기본값으로 바로잡는다', () => {
     const state = parseScreenerParams(raw('sort=bogus&dir=up'));
-    expect(state.sort).toBe('name');
-    expect(state.dir).toBe('asc');
+    expect(state.sort).toBe('market_cap');
+    expect(state.dir).toBe('desc');
   });
 
   it('페이지는 1 미만·소수·문자면 1로 바로잡는다', () => {
@@ -194,9 +194,14 @@ describe('toQuery', () => {
     expect(toQuery(DEFAULT_SCREENER_STATE)).toBe('');
   });
 
+  it('기본 정렬은 시가총액 내림차순이고, 종목명 오름차순은 쿼리에 쓴다', () => {
+    expect(DEFAULT_SCREENER_STATE).toMatchObject({ sort: 'market_cap', dir: 'desc' });
+    expect(toQuery({ ...DEFAULT_SCREENER_STATE, sort: 'name', dir: 'asc' })).toBe('sort=name&dir=asc');
+  });
+
   it('f·sort·dir·page·size 순서로 쓰고, 쉼표는 그대로 둔다', () => {
-    const state: ScreenerState = { filters: [1, 13], sort: 'market_cap', dir: 'desc', page: 2, size: 50 };
-    expect(toQuery(state)).toBe('f=1,13&sort=market_cap&dir=desc&page=2&size=50');
+    const state: ScreenerState = { filters: [1, 13], sort: 'revenue', dir: 'asc', page: 2, size: 50 };
+    expect(toQuery(state)).toBe('f=1,13&sort=revenue&dir=asc&page=2&size=50');
   });
 
   it('쓴 쿼리를 다시 읽으면 같은 상태가 된다 (왕복)', () => {

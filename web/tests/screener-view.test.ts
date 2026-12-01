@@ -301,10 +301,10 @@ describe('applyToggle / applySort / applySize (상태 전이)', () => {
     expect(outcome.state).toMatchObject({ filters: [1, 4], sort: 'revenue', dir: 'desc', page: 1 });
   });
 
-  it('필터를 빼서 정렬 열이 사라지면 종목명 오름차순으로 바꾼다', () => {
-    const state: ScreenerState = { ...base, filters: [1, 4], sort: 'operating_income' };
+  it('필터를 빼서 정렬 열이 사라지면 시가총액 내림차순(기본)으로 바꾼다', () => {
+    const state: ScreenerState = { ...base, filters: [1, 4], sort: 'operating_income', dir: 'asc' };
     const outcome = applyToggle(state, 4);
-    expect(outcome.state).toMatchObject({ filters: [1], sort: 'name', dir: 'asc', page: 1 });
+    expect(outcome.state).toMatchObject({ filters: [1], sort: 'market_cap', dir: 'desc', page: 1 });
   });
 
   it('네 번째 필터는 max 오류이고 상태는 그대로다', () => {
