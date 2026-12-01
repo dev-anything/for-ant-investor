@@ -1,10 +1,16 @@
 import { copy } from '@/lib/copy';
 import { getRecentDisclosures } from '@/lib/data/disclosures';
-import { dartViewerUrl } from '@/lib/disclosure';
+import { dartCompanyListUrl, dartViewerUrl } from '@/lib/disclosure';
 import { formatRceptDt } from '@/lib/format';
 
 // FS 9-5 DisclosureList (PRD 4장 F-17), DESIGN-V3 6-11: 최근 공시 5개를 흰 카드에 담는다
-export async function DisclosureList({ corpCode }: { corpCode: string | null }) {
+export async function DisclosureList({
+  corpCode,
+  shortCode,
+}: {
+  corpCode: string | null;
+  shortCode: string;
+}) {
   const result = await getRecentDisclosures(corpCode);
 
   return (
@@ -39,6 +45,19 @@ export async function DisclosureList({ corpCode }: { corpCode: string | null }) 
             </li>
           ))}
         </ul>
+      )}
+
+      {corpCode !== null && (
+        <div className="mt-4">
+          <a
+            href={dartCompanyListUrl(corpCode, shortCode)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm font-bold text-brand underline-offset-4 hover:underline"
+          >
+            {copy.disclosure.more}
+          </a>
+        </div>
       )}
     </section>
   );

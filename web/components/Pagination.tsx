@@ -52,7 +52,7 @@ export function Pagination({
       }
       return (
         <Link
-          href={listHref(link.path, { ...link.state, page: target })}
+          href={listHref(link.path, { ...link.state, page: target }, link.defaults)}
           aria-label={label}
           aria-current={isCurrent ? 'page' : undefined}
           className={className}

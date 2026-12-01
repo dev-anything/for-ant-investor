@@ -130,9 +130,25 @@ function stringOf(raw: RawParams, key: string): string | undefined {
   return typeof value === 'string' ? value : undefined;
 }
 
+// 주소에 sort가 있었는데 허용되지 않아 기본 정렬로 돌아갈 때 dir도 기본으로 맞춘다 (FS 6-6)
+function parseSortAndDir<S extends string>(
+  raw: RawParams,
+  parseSortKey: (text: string) => S | null,
+  defaultSort: S,
+  defaultDir: SortDir,
+): { sort: S; dir: SortDir } {
+  const rawSort = stringOf(raw, 'sort');
+  const parsedSort = rawSort === undefined ? null : parseSortKey(rawSort);
+  const sortInvalid = rawSort !== undefined && parsedSort === null;
+  return {
+    sort: parsedSort ?? defaultSort,
+    dir: sortInvalid ? defaultDir : (optional(stringOf(raw, 'dir'), parseDir, defaultDir) ?? defaultDir),
+  };
+}
+
 /**
  * 페이지용 파싱 (lenient). 잘못된 값은 기본값으로 바로잡고 오류를 내지 않는다.
- * 필터는 normalizeFilterIds로 정리한 뒤 정렬 키를 고른다 (정렬 열이 없어졌으면 기본 정렬).
+ * 필터는 normalizeFilterIds로 정리한 뒤 정렬 키를 고른다 (정렬 열이 없어졌으면 기본 정렬·기본 방향).
  */
 export function parseScreenerParams(raw: RawParams): ScreenerState {
   const text = stringOf(raw, 'f');
@@ -140,10 +156,11 @@ export function parseScreenerParams(raw: RawParams): ScreenerState {
     (text === undefined ? [] : splitFilterIds(text)).filter((id): id is number => id !== null)
   );
   const d = DEFAULT_SCREENER_STATE;
+  const { sort, dir } = parseSortAndDir(raw, (t) => parseSort(t, filters), d.sort, d.dir);
   return {
     filters,
-    sort: optional(stringOf(raw, 'sort'), (t) => parseSort(t, filters), d.sort) ?? d.sort,
-    dir: optional(stringOf(raw, 'dir'), parseDir, d.dir) ?? d.dir,
+    sort,
+    dir,
     page: optional(stringOf(raw, 'page'), parsePage, d.page) ?? d.page,
     size: optional(stringOf(raw, 'size'), parseSize, d.size) ?? d.size,
   };
@@ -233,11 +250,19 @@ export interface ListState {
 }
 
 export const DEFAULT_LIST_STATE: ListState = { sort: 'name', dir: 'asc', page: 1, size: 10 };
+// 업종 회사 목록 기본 정렬 = 시가총액 큰 순 (PRD 1-5 5번, 2026-12-01)
+export const DEFAULT_INDUSTRY_COMPANY_STATE: ListState = {
+  sort: 'market_cap',
+  dir: 'desc',
+  page: 1,
+  size: 10,
+};
 
 // 링크 모드 컴포넌트(Pagination·PageSizeSelect)에 넘기는 값. 함수는 서버→클라이언트 경계를 못 넘으니 데이터만 넘긴다
 export interface ListLink {
   path: string;
   state: ListState;
+  defaults?: ListState;
 }
 
 // 중분류 코드는 두 자리 숫자 (FS 5-3~5-5)
@@ -245,31 +270,34 @@ export function isDivisionCode(text: string): boolean {
   return /^[0-9]{2}$/.test(text);
 }
 
-/** 업종 목록용 파싱 (lenient, FS 6-6). sort는 sorts 안의 값만 받고, 나머지는 스크리너와 같은 규칙. */
-export function parseListParams(raw: RawParams, sorts: readonly string[]): ListState {
-  const d = DEFAULT_LIST_STATE;
+/** 업종 목록용 파싱 (lenient, FS 6-6). sort는 sorts 안의 값만 받고, 허용 밖 sort면 dir도 기본으로 맞춘다. */
+export function parseListParams(
+  raw: RawParams,
+  sorts: readonly string[],
+  defaults: ListState = DEFAULT_LIST_STATE,
+): ListState {
+  const { sort, dir } = parseSortAndDir(raw, (t) => sorts.find((s) => s === t) ?? null, defaults.sort, defaults.dir);
   return {
-    sort: optional(stringOf(raw, 'sort'), (t) => sorts.find((s) => s === t) ?? null, d.sort) ?? d.sort,
-    dir: optional(stringOf(raw, 'dir'), parseDir, d.dir) ?? d.dir,
-    page: optional(stringOf(raw, 'page'), parsePage, d.page) ?? d.page,
-    size: optional(stringOf(raw, 'size'), parseSize, d.size) ?? d.size,
+    sort,
+    dir,
+    page: optional(stringOf(raw, 'page'), parsePage, defaults.page) ?? defaults.page,
+    size: optional(stringOf(raw, 'size'), parseSize, defaults.size) ?? defaults.size,
   };
 }
 
 /** 목록 상태를 URL 쿼리로 만든다 (앞의 ?는 없음). 기본값인 키는 생략한다 (FS 6-6). */
-export function toListQuery(state: ListState): string {
-  const d = DEFAULT_LIST_STATE;
+export function toListQuery(state: ListState, defaults: ListState = DEFAULT_LIST_STATE): string {
   const parts: string[] = [];
-  if (state.sort !== d.sort) parts.push(`sort=${state.sort}`);
-  if (state.dir !== d.dir) parts.push(`dir=${state.dir}`);
-  if (state.page !== d.page) parts.push(`page=${state.page}`);
-  if (state.size !== d.size) parts.push(`size=${state.size}`);
+  if (state.sort !== defaults.sort) parts.push(`sort=${state.sort}`);
+  if (state.dir !== defaults.dir) parts.push(`dir=${state.dir}`);
+  if (state.page !== defaults.page) parts.push(`page=${state.page}`);
+  if (state.size !== defaults.size) parts.push(`size=${state.size}`);
   return parts.join('&');
 }
 
 /** 목록 주소. 쿼리가 없으면 경로만 준다 (기본 상태). */
-export function listHref(path: string, state: ListState): string {
-  const query = toListQuery(state);
+export function listHref(path: string, state: ListState, defaults: ListState = DEFAULT_LIST_STATE): string {
+  const query = toListQuery(state, defaults);
   return query ? `${path}?${query}` : path;
 }
 

@@ -12,6 +12,7 @@ import { formatAccMt, formatAmount, formatMarketCap, formatMultiple, formatWon }
 import { pageCountOf } from '@/lib/pagination';
 import { modeYear } from '@/lib/reference-year';
 import {
+  DEFAULT_INDUSTRY_COMPANY_STATE,
   INDUSTRY_COMPANY_SORTS,
   isDivisionCode,
   listHref,
@@ -125,7 +126,11 @@ export default async function IndustryCompaniesPage({ params, searchParams }: Co
   const { division } = await params;
   if (!isDivisionCode(division)) notFound();
   const path = `/industries/${division}`;
-  const state: ListState = parseListParams(await searchParams, INDUSTRY_COMPANY_SORTS);
+  const state: ListState = parseListParams(
+    await searchParams,
+    INDUSTRY_COMPANY_SORTS,
+    DEFAULT_INDUSTRY_COMPANY_STATE,
+  );
 
   const [name, page] = await Promise.all([loadDivisionName(division), getIndustryCompanies(division, state)]);
   if (name === null) notFound();
@@ -135,7 +140,13 @@ export default async function IndustryCompaniesPage({ params, searchParams }: Co
     // 쪽을 넘었다: 1쪽으로 전체 수를 얻어 마지막 쪽으로 보낸다 (FS 9-7)
     const first = await getIndustryCompanies(division, { ...state, page: 1 });
     if (first.total === 0) notFound();
-    redirect(listHref(path, { ...state, page: pageCountOf(first.total, state.size) }));
+    redirect(
+      listHref(
+        path,
+        { ...state, page: pageCountOf(first.total, state.size) },
+        DEFAULT_INDUSTRY_COMPANY_STATE,
+      ),
+    );
   }
 
   // 기준일은 행의 bas_dt 중 처음 있는 값 (모두 null이면 줄을 생략한다)
@@ -144,7 +155,7 @@ export default async function IndustryCompaniesPage({ params, searchParams }: Co
   const refYear = modeYear(
     page.rows.flatMap((row) => (row.fiscalYear === null ? [] : [row.fiscalYear]))
   );
-  const linkState = { path, state };
+  const linkState = { path, state, defaults: DEFAULT_INDUSTRY_COMPANY_STATE };
 
   return (
     <>
@@ -173,7 +184,7 @@ export default async function IndustryCompaniesPage({ params, searchParams }: Co
             rowKey={(row) => row.shortCode}
             sort={{ key: state.sort, dir: state.dir }}
             mode="link"
-            sortHref={(key) => listHref(path, nextListSort(state, key))}
+            sortHref={(key) => listHref(path, nextListSort(state, key), DEFAULT_INDUSTRY_COMPANY_STATE)}
           />
         </div>
         <Pagination page={state.page} pageCount={pageCountOf(page.total, state.size)} link={linkState} />

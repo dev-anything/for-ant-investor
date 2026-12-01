@@ -1,7 +1,16 @@
 'use client';
 
 import { Info } from 'lucide-react';
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+} from 'react';
 import { createPortal } from 'react-dom';
 import {
   getTooltipPlacement,
@@ -17,6 +26,9 @@ import {
 // SSR에서는 document가 없으므로 마운트 뒤에만 포털을 그린다.
 // 정식 이름을 따로 가진 copy 키가 없으므로 문구는 한 문단 그대로 14px로 둔다.
 const useClientLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+const subscribeEmpty = () => () => {};
+const getClientMounted = () => true;
+const getServerMounted = () => false;
 
 // 마우스가 트리거와 팝오버 사이를 오갈 때 깜빡이지 않게 닫기를 조금 늦춘다.
 const CLOSE_DELAY_MS = 120;
@@ -36,7 +48,7 @@ export function Tooltip({
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [placement, setPlacement] = useState<TooltipPlacement | null>(null);
-  const [isMounted, setIsMounted] = useState(false);
+  const isMounted = useSyncExternalStore(subscribeEmpty, getClientMounted, getServerMounted);
   const wrapperRef = useRef<HTMLSpanElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const tipRef = useRef<HTMLSpanElement>(null);
@@ -45,10 +57,6 @@ export function Tooltip({
   // 마우스 누름으로 생긴 focus 직후의 click이 바로 닫지 않게 한 번만 건너뛴다.
   const openedByFocusRef = useRef(false);
   const tipId = useId();
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
 
   const clearCloseTimer = useCallback(() => {
     if (closeTimerRef.current !== null) {

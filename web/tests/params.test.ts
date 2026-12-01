@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  DEFAULT_INDUSTRY_COMPANY_STATE,
   DEFAULT_LIST_STATE,
   DEFAULT_SCREENER_STATE,
   INDUSTRY_COMPANY_SORTS,
@@ -76,9 +77,20 @@ describe('parseScreenerParams (페이지, 바로잡기)', () => {
     expect(parseScreenerParams(raw('f=4,4,5')).filters).toEqual([4, 5]);
   });
 
-  it('정렬 열이 고른 필터의 열이 아니면 기본 정렬(market_cap)로 바로잡는다', () => {
+  it('정렬 열이 고른 필터의 열이 아니면 기본 정렬(market_cap)·기본 방향(desc)으로 바로잡는다', () => {
     expect(parseScreenerParams(raw('f=1&sort=revenue_growth')).sort).toBe('market_cap');
-    expect(parseScreenerParams(raw('f=1&sort=revenue')).sort).toBe('revenue');
+    expect(parseScreenerParams(raw('f=13&sort=revenue&dir=asc'))).toMatchObject({
+      sort: 'market_cap',
+      dir: 'desc',
+    });
+    expect(parseScreenerParams(raw('f=1&sort=revenue&dir=asc'))).toMatchObject({
+      sort: 'revenue',
+      dir: 'asc',
+    });
+    expect(parseScreenerParams(raw('f=13&dir=asc'))).toMatchObject({
+      sort: 'market_cap',
+      dir: 'asc',
+    });
   });
 
   it('없는 정렬 키·방향은 기본값으로 바로잡는다', () => {
@@ -310,5 +322,33 @@ describe('업종 회사 목록 정렬 키 (2026-11-28 표 열 추가)', () => {
   it('새 정렬 키로 쿼리를 만들고 다시 읽으면 같은 상태다 (왕복)', () => {
     const state: ListState = { sort: 'operating_income', dir: 'desc', page: 2, size: 20 };
     expect(parseListParams(raw(toListQuery(state)), INDUSTRY_COMPANY_SORTS)).toEqual(state);
+  });
+
+  it('업종 회사 목록 기본값은 시가총액 내림차순(market_cap desc)이다', () => {
+    expect(parseListParams({}, INDUSTRY_COMPANY_SORTS, DEFAULT_INDUSTRY_COMPANY_STATE)).toEqual(
+      DEFAULT_INDUSTRY_COMPANY_STATE,
+    );
+    expect(
+      parseListParams(raw('sort=bogus&dir=asc'), INDUSTRY_COMPANY_SORTS, DEFAULT_INDUSTRY_COMPANY_STATE),
+    ).toMatchObject({ sort: 'market_cap', dir: 'desc' });
+    expect(toListQuery(DEFAULT_INDUSTRY_COMPANY_STATE, DEFAULT_INDUSTRY_COMPANY_STATE)).toBe('');
+    expect(
+      toListQuery({ ...DEFAULT_INDUSTRY_COMPANY_STATE, sort: 'name', dir: 'asc' }, DEFAULT_INDUSTRY_COMPANY_STATE),
+    ).toBe('sort=name&dir=asc');
+
+    const states: ListState[] = [
+      DEFAULT_INDUSTRY_COMPANY_STATE,
+      { sort: 'name', dir: 'asc', page: 2, size: 20 },
+      { sort: 'operating_income', dir: 'asc', page: 3, size: 50 },
+    ];
+    for (const state of states) {
+      expect(
+        parseListParams(
+          raw(toListQuery(state, DEFAULT_INDUSTRY_COMPANY_STATE)),
+          INDUSTRY_COMPANY_SORTS,
+          DEFAULT_INDUSTRY_COMPANY_STATE,
+        ),
+      ).toEqual(state);
+    }
   });
 });

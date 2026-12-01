@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   DISCLOSURE_COUNT,
+  dartCompanyListUrl,
   dartDateRange,
   dartViewerUrl,
   excludeOwnershipDisclosures,
@@ -139,6 +140,14 @@ describe('dartViewerUrl', () => {
   it('DART 원문 뷰어 주소를 만든다', () => {
     expect(dartViewerUrl('20261114000001')).toBe(
       'https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261114000001',
+    );
+  });
+});
+
+describe('dartCompanyListUrl', () => {
+  it('DART 회사별 공시통합검색 주소를 만든다', () => {
+    expect(dartCompanyListUrl('00126380', '005930')).toBe(
+      'https://dart.fss.or.kr/dsab007/main.do?autoSearch=Y&option=corp&textCrpCik=00126380&textCrpNm=005930',
     );
   });
 });

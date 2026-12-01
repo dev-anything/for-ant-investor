@@ -20,7 +20,7 @@ export function StockFeedSection({
         <StockNews name={name} shortCode={shortCode} />
       </Suspense>
       <Suspense fallback={<Skeleton className="h-40 w-full" />}>
-        <DisclosureList corpCode={corpCode} />
+        <DisclosureList corpCode={corpCode} shortCode={shortCode} />
       </Suspense>
     </div>
   );

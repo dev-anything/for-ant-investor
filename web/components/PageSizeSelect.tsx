@@ -23,7 +23,7 @@ export function PageSizeSelect({
       return;
     }
     // 개수를 바꾸면 1쪽으로 간다 (쪽 번호는 새 개수에서 의미가 없다)
-    if (link) router.push(listHref(link.path, { ...link.state, size: next, page: 1 }));
+    if (link) router.push(listHref(link.path, { ...link.state, size: next, page: 1 }, link.defaults));
   };
 
   return (

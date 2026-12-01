@@ -114,6 +114,13 @@ export function dartViewerUrl(rceptNo: string): string {
   return `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${rceptNo}`;
 }
 
+// PRD F-17, 10장 32번: DART 회사별 공시통합검색 (2026-12-01 확인: textCrpCik와 textCrpNm 둘 다 있어야 자동 검색됨)
+export function dartCompanyListUrl(corpCode: string, shortCode: string): string {
+  const cik = encodeURIComponent(corpCode);
+  const code = encodeURIComponent(shortCode);
+  return `https://dart.fss.or.kr/dsab007/main.do?autoSearch=Y&option=corp&textCrpCik=${cik}&textCrpNm=${code}`;
+}
+
 /**
  * list.json 조회 기간 (`bgn_de`·`end_de`, YYYYMMDD). 한국 시간 기준 오늘 ~ 365일 전.
  * `now`를 받아 테스트에서 날짜를 고정한다.
