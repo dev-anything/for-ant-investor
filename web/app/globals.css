@@ -91,6 +91,10 @@ body {
 .on-cover .on-light :focus-visible {
   outline-color: var(--color-brand);
 }
+/* 펼친 선택 목록(PageSizeSelect): 포커스는 목록이 받지만 현재 항목을 연보라 배경으로 보여 주므로 테두리 링은 겹쳐 그리지 않는다 */
+[role='listbox']:focus-visible {
+  outline: none;
+}
 /* 홈 큰 검색창: 알약에 딱 붙는 라일락 테 하나. 테두리·ring을 겹치면 두 겹으로 보인다 */
 .on-cover .hero-search:focus-visible {
   outline: 4px solid var(--color-lilac);
