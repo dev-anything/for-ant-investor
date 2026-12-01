@@ -1,4 +1,4 @@
-import { LayoutGrid, ListFilter } from 'lucide-react';
+import { ArrowUpRight, ChartColumn, LayoutGrid, ListFilter, MessageSquareText } from 'lucide-react';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { HomeNews } from '@/components/HomeNews';
@@ -14,20 +14,38 @@ const SHORTCUTS = [
   { href: '/industries', icon: LayoutGrid, title: copy.industry.listTitle, hint: copy.search.industryHint },
 ];
 
+// 첫 화면 검색창 아래 "보여 주는 것" 3개의 아이콘. 문구 순서(copy.search.heroFeatures)와 맞춘다
+const HERO_FEATURE_ICONS = [ChartColumn, ArrowUpRight, MessageSquareText];
+
 // FS 8-1 `/` 검색 (F-01). 검색은 SearchBox가 API Route를 부른다. 경제 기사 칸(F-18)은 Suspense 안에서 따로 기다린다
 export default function HomePage() {
   return (
     <>
-      {/* DESIGN-V3 5-3: 표지형 히어로. 가지색 표지에 큰 검색창. 기존 스크린 리더 제목을 그대로 보여 준다 */}
+      {/* DESIGN-V3 5-3: 표지형 히어로. 큰 제목은 서비스가 답하는 질문, 검색창 라벨 "종목 검색"은 SearchBox가 작게 보인다 (2026-12-01) */}
       <div className="on-cover bg-cover text-on-cover">
         <div className="mx-auto max-w-content px-4 pb-10 pt-6 sm:px-6 sm:pb-22 sm:pt-14">
           <h1 className="text-[2rem] font-extrabold leading-tight tracking-[-0.02em] sm:text-cover-title sm:leading-[1.15]">
-            {copy.search.label}
+            {copy.search.heroTitle.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
           </h1>
           <p className="mt-3 text-base text-on-cover-sub sm:text-lg">{copy.search.heroLead}</p>
           <div className="mt-6 sm:mt-9">
             <SearchBox />
           </div>
+          <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 pl-5 text-sm text-on-cover-sub sm:mt-6">
+            {copy.search.heroFeatures.map((feature, index) => {
+              const Icon = HERO_FEATURE_ICONS[index];
+              return (
+                <li key={feature} className="flex items-center gap-2">
+                  <Icon size={16} strokeWidth={2} aria-hidden="true" />
+                  {feature}
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
 
