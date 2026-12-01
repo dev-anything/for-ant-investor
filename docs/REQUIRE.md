@@ -15,7 +15,7 @@
 | R7 | **완료** | Supabase: Site URL·Redirect URLs·커스텀 SMTP(Gmail)·Magic Link·Confirm signup 템플릿(token_hash) 설정, 매직링크 로그인·가입 트리거 확인 (2026-11-22). 템플릿은 커스텀 SMTP를 켠 뒤에만 고칠 수 있음 | 16a |
 | R8 | **완료** | `.env`에 `NEXT_PUBLIC_SUPABASE_URL`·`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` 추가 | 16a·16b |
 | R9 | **완료** | GitHub Secrets `GMAIL_ADDRESS`·`GMAIL_APP_PASSWORD`·`SITE_URL` 등록 (2026-11-22). Gmail SMTP 하루 약 500통 | 18c |
-| R10 | **완료** | `SITE_URL` = `http://myserver.tail04eb49.ts.net:16000` (2026-11-22 사용자 결정, Tailscale MagicDNS 이름). Vercel로 옮기면 Supabase Site URL·Redirect URLs·Secret `SITE_URL` 세 곳만 바꾼다 | 16a·18c |
+| R10 | **완료** | Supabase Site URL·Redirect URLs·Secret `SITE_URL` 세 곳 모두 Vercel 운영 주소로 설정됨 (2026-12-01 사용자 확인. 2026-11-22 처음에는 로컬 Tailscale 주소) | 16a·18c |
 | R11 | 대기 | PRD 10장·FS 12장 기본 문구 확인 + 아래 "먼저 처리한 결정" 중 "사용자 확인 필요" 항목 결정, 아래 "브라우저 수동 확인" 목록 | 6·15·19 |
 | R12 | **완료** | 비밀번호 로그인(2026-11-26) Supabase 설정: ① Authentication의 Email 로그인에서 **Confirm email 켜짐** 확인 ② 최소 비밀번호 길이 **8** ③ **Reset Password** 템플릿 링크 `{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=recovery` ④ **Confirm signup** 템플릿 링크가 `…&type=email`인지 확인, 제목·본문은 PRD F-11 문구. 설정 뒤 실제 가입·로그인·재설정 확인. 2026-11-26 완료: 사용자가 설정·확인, Supabase 로그에서 가입 → 메일 확인 → 로그아웃 → 비밀번호 로그인, 재설정 메일 → 새 비밀번호 저장 → 로그인 성공 확인 | F-11 |
 
