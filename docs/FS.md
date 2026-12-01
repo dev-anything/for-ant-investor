@@ -3,7 +3,7 @@
 | 항목 | 내용 |
 | --- | --- |
 | 작성일 | 2026-11-17 |
-| 갱신일 | 2026-12-01 — F-03 필터 19번 삭제·21번 추가: 5-2 `p_filters` 검사 1~21(19 제외, 마이그레이션 `20261201000000_screener_filter_21` 적용), 6-4 `INCLUDES`에 20·21, 6-6 필터 ID 파싱은 `findFilter` 기준, 6-10 챗봇 ID 검사. 2026-12-01 — 6-6 스크리너 기본 정렬 `market_cap desc`, 7장 `DataColumn.align`에 `center`, 8-3 `ResultTable` 모든 열 가운데 정렬 (사용자 지시). 2026-11-30 — 8-3 스크리너 2행 배치·`FilterPanel` 4열·`shortLabel`·`FILTER_SECTIONS`. 2026-11-30 — 8-1 첫 화면 설명 문장(`copy.search.heroLead`), 7장 Pagination 10개 묶음(`pageBlock`). 2026-11-30 — 8-2 StockHeader 시세 두 줄·추적 버튼 위치, 9-8 읽는 순서 버튼 왼쪽, 미니 막대 기준선 라벨 높이. 2026-11-30 — StockHeader 종가·시가총액, 4-1 시세 조회. 2026-11-30 — 8-2 미니 막대 0% 기준선 라벨·툴팁 삭제, 9-3 PER·PBR 제목 문구 변경. 2026-11-30 — 9-7 업종 카드 회사 이름 배지. 2026-11-29 — 9-11 로그인 창 가운데 정렬. 2026-11-29 — 9-11 PasswordInput. 2026-11-29 — 9-11·9-12 비밀번호 변경·받을 수 있는 알림. 2026-11-29 — 디자인 V3(B 보고서 표지) 적용: 3장 스타일·7장 컴포넌트·9-1 금융회사 배치. 2026-11-28 — 7장 Tooltip 포털·fixed 배치·상속 초기화 (사용자 지시). 2026-11-28 — 6-3·7장·8-2·9-3 점 눈금 → 미니 막대 (사용자 결정). 2026-11-28 — 8-3 스크리너 근거 값 열 묶기 (사용자 결정). 2026-11-28 — 5-4·9-7 업종 회사 목록 열 추가 (사용자 결정). 2026-11-28 — 9-8 PC 투어 ③→④ 위로 이동 허용 (사용자 결정). 2026-11-28 — F-18 종목 기사 `sort=sim` 확정. 2026-11-28 — **`DESIGN-V2.md` 페이지 세부 수정 반영** (사용자 토론 확정). 5-9 업종별 시가총액 상위 회사 DB 함수 추가(적용 전 사용자 확인), 6-3 `gaugeDots`, 7장 `Tooltip` 위치 계산·`Gauge` 3개년 점, 8-2 `MetricRow` 3줄, 8-3 필터 버튼 너비, 9-1 종목 화면 순서(실적 → 리포트카드, 실적 전체 폭), 9-3 PER·PBR 행 모양, 9-6 종목 기사 검색 조건 비교, 9-7 업종 카드, 9-8 투어 흐름, 9-9 외부 전송 안내 삭제, 11장 19단계. 2026-11-27 — **`DESIGN.md` 3차로 교체** (사용자 확정: 모던 핀테크풍, 포인트 색 보라 `#6D28D9`, 흰 카드, lucide 아이콘, 종목 화면 PC 두 단). 3장 스타일·7장 공통 컴포넌트·8-2 막대 색·9-1 PC 배치·9-13 투어 스타일 반영. 2026-11-27 — 화면 디자인 기준을 `DESIGN.md`로 정함 (포인트 색 갈색 한 가지, 라이트 모드만, 빗금 음수 막대 등). 3장 스타일·7장 공통 컴포넌트·8-2 막대 색·음수·9-13 투어 스타일 반영. 2026-11-26 — F-11 로그인을 이메일 + 비밀번호로 변경 (3·6-12·7·9-10·9-11·9-12·10·11·12장). 2026-11-26 — F-05 지표 3개 화면 순서 변경 (매출 증가율 → 영업이익률 → 부채비율, 8-2). 2026-11-23 — R11 사용자 결정 (종목 화면 기사 검색어 `{종목명} {종목코드}`, 짧은 종목명 안내·기사 칸 위 안내 폐지, 재무 없음 문구 마침표). 2026-11-20 — F-17 최근 공시·F-18 경제 기사 추가 (9-1 목록 + 정해진 구현 내용 9-1-1, 1·2·3장·10장 반영); 2026-11-20 — 2차·확장 구현 결정 7개 + 기본안 반영 (1·4·7장, 9-1·9-2, 10장): 업종 목록 링크 방식, F-16 투어 범위, F-10 한도 보호, F-11 트리거, F-12 자동 등록, F-13 수신 거부·배치; 2026-11-20 — **2차·확장 상세 명세 작성** (9장을 8장 깊이로: 2·3·4·5·6·7·10·11·12장에 2차·확장 항목 추가. DB 함수 5-3~5-8, 순수 모듈 6-8~6-14, 화면 9-1~9-13) |
+| 갱신일 | 2026-12-01 — **문서 점검 반영** (사용자 결정): 5-2 기본 정렬 키 `market_cap desc`·`dps` 정렬은 화면 Y3 행 기준(마이그레이션 예정, 적용 전 사용자 확인), 5-4·6-6·9-7 업종 회사 목록 기본 정렬 `market_cap desc`(F-08 지표 목록은 `name asc` 유지), 6-6 정렬 키가 기본으로 돌아가면 `dir`도 기본, 6-6 `INDUSTRY_COMPANY_SORTS` 6개로 정정, 6-3·7장 점 눈금·`Gauge` 설명 정리, 6-14·9-5 지분공시 거르기(`pblntf_ty=D`)·조회 기간 365일 기록·"공시 더 보기"는 주소 확인 뒤 결정 (코드 작업 전). 2026-12-01 — F-03 필터 19번 삭제·21번 추가: 5-2 `p_filters` 검사 1~21(19 제외, 마이그레이션 `20261201000000_screener_filter_21` 적용), 6-4 `INCLUDES`에 20·21, 6-6 필터 ID 파싱은 `findFilter` 기준, 6-10 챗봇 ID 검사. 2026-12-01 — 6-6 스크리너 기본 정렬 `market_cap desc`, 7장 `DataColumn.align`에 `center`, 8-3 `ResultTable` 모든 열 가운데 정렬 (사용자 지시). 2026-11-30 — 8-3 스크리너 2행 배치·`FilterPanel` 4열·`shortLabel`·`FILTER_SECTIONS`. 2026-11-30 — 8-1 첫 화면 설명 문장(`copy.search.heroLead`), 7장 Pagination 10개 묶음(`pageBlock`). 2026-11-30 — 8-2 StockHeader 시세 두 줄·추적 버튼 위치, 9-8 읽는 순서 버튼 왼쪽, 미니 막대 기준선 라벨 높이. 2026-11-30 — StockHeader 종가·시가총액, 4-1 시세 조회. 2026-11-30 — 8-2 미니 막대 0% 기준선 라벨·툴팁 삭제, 9-3 PER·PBR 제목 문구 변경. 2026-11-30 — 9-7 업종 카드 회사 이름 배지. 2026-11-29 — 9-11 로그인 창 가운데 정렬. 2026-11-29 — 9-11 PasswordInput. 2026-11-29 — 9-11·9-12 비밀번호 변경·받을 수 있는 알림. 2026-11-29 — 디자인 V3(B 보고서 표지) 적용: 3장 스타일·7장 컴포넌트·9-1 금융회사 배치. 2026-11-28 — 7장 Tooltip 포털·fixed 배치·상속 초기화 (사용자 지시). 2026-11-28 — 6-3·7장·8-2·9-3 점 눈금 → 미니 막대 (사용자 결정). 2026-11-28 — 8-3 스크리너 근거 값 열 묶기 (사용자 결정). 2026-11-28 — 5-4·9-7 업종 회사 목록 열 추가 (사용자 결정). 2026-11-28 — 9-8 PC 투어 ③→④ 위로 이동 허용 (사용자 결정). 2026-11-28 — F-18 종목 기사 `sort=sim` 확정. 2026-11-28 — **`DESIGN-V2.md` 페이지 세부 수정 반영** (사용자 토론 확정). 5-9 업종별 시가총액 상위 회사 DB 함수 추가(적용 전 사용자 확인), 6-3 `gaugeDots`, 7장 `Tooltip` 위치 계산·`Gauge` 3개년 점, 8-2 `MetricRow` 3줄, 8-3 필터 버튼 너비, 9-1 종목 화면 순서(실적 → 리포트카드, 실적 전체 폭), 9-3 PER·PBR 행 모양, 9-6 종목 기사 검색 조건 비교, 9-7 업종 카드, 9-8 투어 흐름, 9-9 외부 전송 안내 삭제, 11장 19단계. 2026-11-27 — **`DESIGN.md` 3차로 교체** (사용자 확정: 모던 핀테크풍, 포인트 색 보라 `#6D28D9`, 흰 카드, lucide 아이콘, 종목 화면 PC 두 단). 3장 스타일·7장 공통 컴포넌트·8-2 막대 색·9-1 PC 배치·9-13 투어 스타일 반영. 2026-11-27 — 화면 디자인 기준을 `DESIGN.md`로 정함 (포인트 색 갈색 한 가지, 라이트 모드만, 빗금 음수 막대 등). 3장 스타일·7장 공통 컴포넌트·8-2 막대 색·음수·9-13 투어 스타일 반영. 2026-11-26 — F-11 로그인을 이메일 + 비밀번호로 변경 (3·6-12·7·9-10·9-11·9-12·10·11·12장). 2026-11-26 — F-05 지표 3개 화면 순서 변경 (매출 증가율 → 영업이익률 → 부채비율, 8-2). 2026-11-23 — R11 사용자 결정 (종목 화면 기사 검색어 `{종목명} {종목코드}`, 짧은 종목명 안내·기사 칸 위 안내 폐지, 재무 없음 문구 마침표). 2026-11-20 — F-17 최근 공시·F-18 경제 기사 추가 (9-1 목록 + 정해진 구현 내용 9-1-1, 1·2·3장·10장 반영); 2026-11-20 — 2차·확장 구현 결정 7개 + 기본안 반영 (1·4·7장, 9-1·9-2, 10장): 업종 목록 링크 방식, F-16 투어 범위, F-10 한도 보호, F-11 트리거, F-12 자동 등록, F-13 수신 거부·배치; 2026-11-20 — **2차·확장 상세 명세 작성** (9장을 8장 깊이로: 2·3·4·5·6·7·10·11·12장에 2차·확장 항목 추가. DB 함수 5-3~5-8, 순수 모듈 6-8~6-14, 화면 9-1~9-13) |
 | 짝 문서 | `docs/PRD.md` — **무엇을** 만드나 (기능 규칙·문구·수용 기준). 이 문서는 **어떻게** 만드나 (구조·화면 구성·컴포넌트·API·DB 함수·상태) |
 | 읽는 법 | 개발 에이전트는 **PRD + FS 두 문서만** 읽는다. 규칙·문구는 여기에 다시 적지 않고 `PRD 4장 F-05`처럼 절 번호로 가리킨다. 두 문서가 어긋나면 **규칙·문구는 PRD, 구현 방식은 FS**가 기준이다 |
 | 범위 | **MVP(F-01·F-02·F-05·F-03·F-07)는 8장, 2차(F-08·F-09·F-14·F-17·F-18·F-15·F-16·F-10)·확장(F-11·F-12·F-13)은 9장**에 같은 깊이로 적는다. 외부 API 응답처럼 **아직 확인하지 않은 것**은 "확인 뒤 정함"으로 남기고 PRD 11장 번호를 단다 |
@@ -92,7 +92,8 @@ for-ant-investor/
 │  │  ├─ filters.ts                 # 필터 20개 상수(19 삭제·21 추가)·충돌 규칙 (F-03)
 │  │  ├─ insights.ts                # insights → 문장
 │  │  ├─ trend.ts                   # 방향 화살표 판정
-│  │  ├─ gauge.ts                   # 눈금 범위·위치 계산
+│  │  ├─ gauge.ts                   # 눈금 범위(방향 화살표 판정용)·단위·값 서식
+│  │  ├─ mini-bars.ts               # 미니 막대 높이·위치·스크린 리더 문장 (2026-11-28)
 │  │  ├─ format.ts                  # 금액·%·배·날짜 포맷
 │  │  └─ params.ts                  # URL 쿼리 파싱·검증 (스크리너, 2차 업종 목록)
 │  ├─ tests/                        # Vitest (10장)
@@ -285,10 +286,10 @@ PRD 4장 F-07 결과 목록을 DB에서 만든다.
 
 | 키 | 정렬 값 |
 | --- | --- |
-| `name` (기본) | `itms_nm` |
-| `market_cap` | `mrkt_tot_amt` |
+| `name` | `itms_nm` |
+| `market_cap` (기본, `desc`. 2026-12-01, 전에는 `name asc`) | `mrkt_tot_amt` |
 | `revenue`, `operating_income`, `net_income`, `total_assets`, `total_equity`, `capital_stock`, `debt_ratio`, `operating_margin`, `revenue_growth` | `v_company_years` `is_latest` 행의 그 열 |
-| `dps` | `dividends`의 최신 연도 `dps` |
+| `dps` | `dividends`에서 **화면 최신 연도(Y3 = `company_summary.latest_year`)** 행의 `dps` (2026-12-01 사용자 결정. 지금 함수는 배당 테이블의 가장 최근 연도 값이라 배당 연도가 Y3보다 앞선 27개 회사가 화면 값과 다르게 정렬됨 → 마이그레이션으로 고침, **적용 전 사용자 확인**) |
 
 - **null은 방향과 상관없이 맨 뒤** (`nulls last`). 같은 값끼리는 `itms_nm asc`.
 - 페이지: `offset (p_page-1)*p_size limit p_size`. 결과가 0행이면 `total_count`도 없으므로 앱은 0건으로 본다. 페이지가 범위를 넘으면 앱이 마지막 페이지로 다시 요청한다.
@@ -322,6 +323,7 @@ PRD 4장 F-07 결과 목록을 DB에서 만든다.
 | `fiscal_year`, `revenue`, `operating_income` | `v_company_years` `is_latest` 행 left join (`fiscal_year smallint`, `revenue`·`operating_income bigint`, 없으면 null) |
 | `is_financial` | `company_summary` left join (없으면 null) |
 
+- 기본 정렬은 앱이 `market_cap desc`로 넘긴다 (2026-12-01 사용자 결정, PRD 1-5 5번·F-15. 함수 변경 없음, 6-6 `parseListParams` 기본값).
 - 정렬: `name` → `itms_nm`, `market_cap` → `mrkt_tot_amt`, `per` → `v_valuation.per`, `pbr` → `v_valuation.pbr`, `revenue` → `v_company_years.revenue`, `operating_income` → `v_company_years.operating_income`. **null은 방향과 상관없이 맨 뒤**, 같은 값은 `itms_nm asc, srtn_cd asc`. 페이지는 5-2와 같다.
 
 ### 5-5. (2차) `industry_metrics(p_division text, p_sort text, p_dir text, p_page int, p_size int)` — F-08 지표 비교 목록
@@ -425,9 +427,10 @@ function getTrend(values: (number | null)[], gauge: GaugeKey): Trend
 
 - 3개 판정은 `batch/rules.py`의 `is_flat`과 같아야 한다 (경계 `<=`).
 
-### 6-3. `lib/gauge.ts`
+### 6-3. `lib/gauge.ts` · `lib/mini-bars.ts`
 
 ```ts
+// lib/gauge.ts
 const GAUGES = {
   debt_ratio:       { min: 0,   max: 300, line: 100 },
   operating_margin: { min: -50, max: 40,  line: 0 },
@@ -435,22 +438,16 @@ const GAUGES = {
   per:              { min: 0,   max: 50,  line: null },  // 2차 F-09
   pbr:              { min: 0,   max: 5,   line: 1 },     // 2차 F-09
 };
-function gaugePosition(value: number, key): { pct: number; clamped: 'low' | 'high' | null }
+const GAUGE_UNIT;                                         // percent | multiple
+function gaugeUnitSuffix(key): '%' | '배'
+function formatGaugeValue(value, key): string | null      // formatPercent / formatMultiple
 ```
 
-- `pct = (value − min) / (max − min) × 100`, 0~100으로 자르고 잘렸으면 `clamped`.
+- 고정 범위는 **방향 화살표 '비슷한 수준' 판정 폭**(6-2)과 기준선 값에만 쓴다. 막대 높이는 이 범위를 쓰지 않는다 (2026-11-28).
 - 범위 숫자는 `batch/rules.py`의 `GAUGES`와 같아야 한다 (10장 상수 대조 테스트). `per`·`pbr`은 배치에 없으므로 대조 대상이 아니다 (웹앱만 씀).
-- (2차) 업종 가운데 값 표시도 같은 `gaugePosition`으로 위치를 구한다 (범위 밖이면 끝에 붙이고 값은 글자로).
-- (2026-11-28, `DESIGN-V2.md` 2-2) 3개년 점 눈금용 순수 함수를 더한다.
-
-```ts
-type GaugeDot = { year: number; value: number; pct: number; clamped: 'low' | 'high' | null; latest: boolean };
-function gaugeDots(points: { year: number; value: number | null }[], key): GaugeDot[]  // null 연도는 뺀다, 마지막 점이 latest
-function dotsOverlap(a: GaugeDot, b: GaugeDot, widthPx: number): boolean             // 4px 이내면 잇는 선 생략
-```
-- **(2026-11-28 재결정) 점 눈금 함수는 지우고 `lib/mini-bars.ts`(`barScale`·`barValuePct`·`barZeroPct`·`barBox`·`barLineText`·`barAriaLabel`)로 대체했다.**
-
-- 테스트: 3개년 위치, `null` 연도 빼기(남은 점만), 점 1개, 범위 밖 `clamped`, 겹침 판정.
+- **`lib/mini-bars.ts` (2026-11-28, 점 눈금 대체):** `barScale(values, line)`(그 줄의 값·기준선으로 범위), `barValuePct`, `barZeroPct`, `barBox`(막대 위치·높이, 음수는 0선 아래), `valueLabelBottomPx`, `barLineText`(기준선 라벨), `barAriaLabel`(PRD 10장 38번 문장). 업종 가운데 값도 같은 막대(빈 막대)로 그린다.
+- 예전 `gaugePosition`·`gaugeDots`·`dotsOverlap`(점 눈금)은 삭제됐다.
+- 테스트: `tests/gauge.test.ts`, `tests/mini-bars.test.ts`.
 
 ### 6-4. `lib/filters.ts` — F-03 상수
 
@@ -518,15 +515,16 @@ URL: `/screener?f=1,13&sort=revenue&dir=asc&page=1&size=10`
 | `size` | 10 / 20 / 50 | 10 |
 
 - `parseScreenerParams(searchParams)`는 잘못된 값을 **기본값으로 바로잡는다** (오류를 내지 않음). 포함 짝(13·14, 20·21)이 같이 오면 좁은 쪽만, 부딪히는 짝이 오면 뒤의 것을 버린다.
+- `sort`가 허용 목록에 없어 기본(`market_cap`)으로 돌아가면 **`dir`도 기본(`desc`)으로** 돌린다 (2026-12-01 사용자 결정. 예: `?f=13&sort=revenue&dir=asc` → 시가총액 큰 순). 지금 코드는 `dir`을 남겨 작은 순이 됨 → 코드 작업 예정. 화면 버튼 경로(`withFilters`)는 이미 둘 다 기본으로 돌린다. 12-01 전에 만든 `?sort=market_cap`(방향 생략 = 그때 `asc`) 링크는 따로 처리하지 않는다.
 - `toQuery(state)`는 기본값인 키는 생략한다.
 
 **(2차) 업종 목록 URL** — `/industries/26?sort=market_cap&dir=desc&page=2&size=20`, `/industries/26/compare?sort=debt_ratio…`
 
 | 함수 | 동작 |
 | --- | --- |
-| `parseListParams(searchParams, sorts)` | `sort`는 `sorts` 안의 값(기본 `name`), `dir`·`page`·`size`는 스크리너와 같은 규칙. 잘못된 값은 기본값으로 바로잡는다 |
-| `toListQuery(state)` | 기본값 키 생략 |
-| `INDUSTRY_COMPANY_SORTS` | `['name', 'market_cap']` (5-4) |
+| `parseListParams(searchParams, sorts)` | `sort`는 `sorts` 안의 값, `dir`·`page`·`size`는 스크리너와 같은 규칙. 잘못된 값은 기본값으로 바로잡는다. **기본값은 목록마다 다르다 (2026-12-01 사용자 결정, 코드 작업 예정):** 업종 회사 목록 `market_cap desc`, 지표 비교 목록 `name asc` (PRD 1-5 5번 예외). 지금 코드는 둘 다 `DEFAULT_LIST_STATE = name asc` |
+| `toListQuery(state)` | 기본값 키 생략 (그 목록의 기본값 기준) |
+| `INDUSTRY_COMPANY_SORTS` | `['name', 'market_cap', 'per', 'pbr', 'revenue', 'operating_income']` (5-4, 2026-11-28 열 추가) |
 | `INDUSTRY_METRIC_SORTS` | `['name', 'debt_ratio', 'operating_margin', 'revenue_growth']` (5-5) |
 | `isDivisionCode(s)` | `^[0-9]{2}$` |
 
@@ -652,10 +650,12 @@ function buildTourSteps(present: TourKey[], isFinancial: boolean): { key; title;
 
 | 함수 | 규칙 |
 | --- | --- |
-| `excludeOwnershipDisclosures(items)` | 지분공시 빼기 (기준은 PRD 11장 19번 확인 뒤 상수로). 순서 유지 |
-| `takeRecent(items, 5)` | 앞 5개 |
+| `parseDartList(body)` | DART 응답 모양 검사 → `{ totalCount, rows }`. `000`·`013`이 아니거나 모양이 틀리면 throw |
+| `excludeOwnershipDisclosures(rows, ownershipSet, coverage)` | 전체 목록에서 `pblntf_ty=D`(지분공시) 목록의 `rcept_no`를 뺀다 (2026-11-21 확인, PRD 11장 19번). 순서 유지. `ownershipCoverageFrom`으로 D 목록이 기간을 다 덮는지 함께 본다 |
+| `takeRecent(items, 5)` | 앞 5개 (`DISCLOSURE_COUNT`) |
+| `dartDateRange(now)` | 조회 기간 `bgn_de`~`end_de` = 최근 `DISCLOSURE_LOOKBACK_DAYS`(365)일 (2026-11-23 사용자 확인) |
 | `dartViewerUrl(rceptNo)` | `https://dart.fss.or.kr/dsaf001/main.do?rcpNo={rceptNo}` |
-| `dartCompanyListUrl(corpCode)` | "공시 더 보기" 링크 (형식은 PRD 11장 20번 확인 뒤) |
+| `dartCompanyListUrl(corpCode)` | "공시 더 보기" 링크. **아직 없음.** 2026-12-01 사용자 결정: DART 회사별 목록 주소를 실제로 확인해서 되면 추가, 안 되면 PRD F-17·10장 32번에서 뺀다 (PRD 11장 20번) |
 | `formatRceptDt('20261120')` (`lib/format.ts`) | `2026-11-20` |
 
 ### 6-15. `lib/stock-price.ts` — 머리 종가·시가총액 문구 (PRD 3-5, 2026-11-30)
@@ -677,7 +677,7 @@ function buildTourSteps(present: TourKey[], isFinancial: boolean): { key; title;
 | `SiteFooter` | 서버 | 투자 책임 고지 한 줄 + 출처 두 줄 (PRD 3-2, 10장 1번) |
 | `Tooltip` | 클라이언트 | 트리거(`button`, `aria-describedby`) + 말풍선. 마우스 올림·포커스·탭으로 열림, Esc·바깥 클릭으로 닫힘. 작은 화면에서도 화면 밖으로 안 나가게. **(2026-11-28, `DESIGN-V2.md` 2-4) 열 때 트리거 `getBoundingClientRect()`와 `window.innerWidth`·`innerHeight`로 자리를 정한다:** 오른쪽에 280px(+16px 여백)가 남으면 왼쪽 기준, 아니면 오른쪽 기준, 둘 다 모자라면 화면 기준 `fixed` 가운데(양옆 16px). 아래 공간이 모자라면 위로. 폭 `min(280px, 100vw − 32px)`. 페이지 가로 스크롤이 생기면 안 된다 **(2026-11-28) 팝오버는 `document.body` 포털 + `position: fixed`로 띄우고(스크롤 상자·조상 요소에 잘리지 않음), 부모 글자 스타일 상속을 초기화(`whitespace-normal` 등)한다. 가로는 트리거 왼쪽에 맞추되 화면 양끝 16px 안으로 자르고, 아래 공간이 없으면 위로. 스크롤·리사이즈 때는 닫지 않고 자리를 다시 잰다. 트리거에서 팝오버로 마우스를 옮기는 동안 닫히지 않게 120ms 뒤 닫는다.** |
 | `MetricMiniBars` | 서버 | (2026-11-28) 미니 세로 막대: 막대 목록(past·latest·industry), 값 글자, 0선·기준선(점선, 툴팁), x축 라벨(업종 ⓘ). `Gauge` 삭제 |
-| `Gauge` 2차 추가 | 서버 | prop `median?: { value: number; n: number } \| null`. 막대 **아래쪽** 짧은 세로 눈금(▲ 모양) + 라벨 "같은 업종 가운데 값 {값}" + `Tooltip`(PRD F-08 가운데 값 툴팁, `{N}` = n). 점(이 회사)과 모양이 달라 색 없이 구분된다. `aria-label` 끝에 ", 같은 업종 가운데 값 {값}". 값 포맷은 지표에 맞게 (`%` / `배`) |
+| ~~`Gauge` 2차 추가~~ (2026-11-28 삭제, `MetricMiniBars`의 업종 빈 막대로 대체. 아래는 기록용) | — | prop `median?: { value: number; n: number } \| null`. 막대 **아래쪽** 짧은 세로 눈금(▲ 모양) + 라벨 "같은 업종 가운데 값 {값}" + `Tooltip`(PRD F-08 가운데 값 툴팁, `{N}` = n). 점(이 회사)과 모양이 달라 색 없이 구분된다. `aria-label` 끝에 ", 같은 업종 가운데 값 {값}". 값 포맷은 지표에 맞게 (`%` / `배`) |
 | `TrendArrow` | 서버 | 화살표 + 말 ("↘ 3년째 감소"). 한 가지 색. "비슷한 수준"이면 툴팁 |
 | `DataTable` | 서버/클라이언트 | 열 정의 + 행. 열 `align`은 `left`(기본)·`center`·`right` (`right`만 `tabular-nums`). 열 제목 정렬 버튼(`aria-sort`). 넓으면 표 안에서만 가로 스크롤 |
 | `PageSizeSelect` | 클라이언트 | 10/20/50 |
@@ -1020,10 +1020,10 @@ function getRecentDisclosures(corpCode: string | null): Promise<DisclosureResult
 
 1. `corpCode`가 null → `{ status: 'ok', items: [] }` (0건 문구, PRD 10장 26번).
 2. `DART_OPENAPI_KEY` 없으면 → `error` (로그에 변수 이름만).
-3. 캐시 안쪽 함수(3-3, 키 `corp_code`, 3600초): `GET https://opendart.fss.or.kr/api/list.json?crtfc_key&corp_code&sort=date&sort_mth=desc&page_count={N}`, `AbortSignal.timeout(5000)`. `status` `000` → `list` 반환, `013` → 빈 배열 반환, 그 밖 → throw.
-4. `excludeOwnershipDisclosures` → `takeRecent(5)` → `{ title: report_nm, filer: flr_nm, date: formatRceptDt(rcept_dt), href: dartViewerUrl(rcept_no) }`.
+3. 캐시 안쪽 함수(3-3, 키 `corp_code`, 3600초): `GET https://opendart.fss.or.kr/api/list.json?crtfc_key&corp_code&bgn_de&end_de&sort=date&sort_mth=desc&page_count=100`을 **두 번 병렬로** 부른다 — 전체 목록, 그리고 같은 조건 + `pblntf_ty=D`(지분공시만). `bgn_de`~`end_de`는 `dartDateRange`(최근 365일). `AbortSignal.timeout`. `status` `000` → `list` 반환, `013` → 빈 배열 반환, 그 밖 → throw.
+4. `excludeOwnershipDisclosures`(D 목록의 `rcept_no`를 뺌) → `takeRecent(5)` → `{ title: report_nm, filer: flr_nm, date: formatRceptDt(rcept_dt), href: dartViewerUrl(rcept_no) }`.
 
-- `page_count`와 지분공시 거르는 방법(요청 파라미터로 거를지, 응답에서 거를지)은 PRD 11장 19번 확인 뒤 정한다. 응답에서 거르는 경우 5개가 남을 만큼 받는다 (최대 100).
+- 지분공시 거르기 확인 완료 (2026-11-21, PRD 11장 19번): 응답 행에 공시유형 필드가 없어 `pblntf_ty=D` 목록을 따로 받는다. `bgn_de`가 없으면 DART가 `013`을 준다. 한 번 불러올 때 DART 2건 (PRD 5-8 한도).
 - 응답 JSON은 `unknown`으로 받아 필드가 문자열인지 검사한다. 모양이 틀린 줄은 버리지 않고 **전체를 error**로 본다 (일부만 보이면 "최신 5개"가 틀려짐).
 - 요청 URL은 로그에 남기지 않는다 (`crtfc_key`).
 
@@ -1038,7 +1038,7 @@ function getRecentDisclosures(corpCode: string | null): Promise<DisclosureResult
 
 - 줄: `{title} · {filer} · {date}` 전체가 `<a href target="_blank" rel="noopener noreferrer">`. 공시 제목은 받은 그대로 (금지 표현 검사 안 함).
 - `error` → "지금은 공시를 불러올 수 없어." / 0건 → "최근 공시가 없어." (PRD 10장 22·27번).
-- "공시 더 보기 →" → `dartCompanyListUrl(corpCode)` 새 탭 (PRD 11장 20번 확인 전에는 링크를 숨김).
+- "공시 더 보기 →" → `dartCompanyListUrl(corpCode)` 새 탭 (PRD 11장 20번 확인 전에는 링크를 숨김). **2026-12-01 사용자 결정:** 주소를 실제로 확인해서 되면 넣고, 안 되면 PRD에서 뺀다. 지금 코드는 링크 없음.
 
 ### 9-6. F-18 경제 기사
 
@@ -1120,10 +1120,10 @@ function getStockNews(name: string, shortCode: string): Promise<NewsResult> // q
 ```
 의약품 제조업 · 이 업종 회사 42개                      지표로 견줘 보기 →
 시가총액은 보통주 기준, 주가 2026-11-16 기준
-종목명▲ | 종목코드 | 시장 | 시가총액 | 주가 | PER | PBR | 매출액 | 영업이익
+종목명 | 종목코드 | 시장 | 시가총액▼ | 주가 | PER | PBR | 매출액 | 영업이익
 ```
 
-1. `isDivisionCode` 아니면 `notFound()`. 2. `parseListParams(…, INDUSTRY_COMPANY_SORTS)`. 3. 이름 + RPC 5-4 병렬. 4. 없는 업종·0개 → `notFound()`, 페이지 넘침 → 마지막 페이지로 `redirect` (9-2와 같음).
+1. `isDivisionCode` 아니면 `notFound()`. 2. `parseListParams(…, INDUSTRY_COMPANY_SORTS)` (기본 `market_cap desc`, 2026-12-01). 3. 이름 + RPC 5-4 병렬. 4. 없는 업종·0개 → `notFound()`, 페이지 넘침 → 마지막 페이지로 `redirect` (9-2와 같음).
 
 | 열 | 내용 | 정렬 키 |
 | --- | --- | --- |
@@ -1406,7 +1406,7 @@ function getStockNews(name: string, shortCode: string): Promise<NewsResult> // q
 | 17. F-12 | `/api/watchlist`·`/api/settings`, `WatchButton`, 로그인 뒤 자동 등록, `/mypage`, `WatchCard`·`MiniBars` | PRD F-12 (20개 상한 문구, 목록에서 빠짐 표시) |
 | 18. F-13 | 마이그레이션 5-8(**사용자 확인 후 적용**), 알림 읽음·`NotificationList`, `/unsubscribe`·`/api/unsubscribe`, 배치 `notify.py`·`notify_mail.py`·`dart_collect`·`krx_list` 연결, `daily.yml` 단계, GitHub Secrets (사용자) | PRD F-13 (같은 변화 두 번 안 알림, 메일 한 통, GET으로는 수신 거부 안 됨) |
 | **디자인 V2** | | |
-| 19. 페이지 세부 수정 (2026-11-28) | `DESIGN-V2.md` 5장 순서: 스크리너 문구·버튼 너비 → `Tooltip` 위치 → 종목 화면 배치·투어 → `gaugeDots`·`Gauge`·`MetricRow`·`ValuationSection` → 업종 카드(마이그레이션 5-9 **사용자 확인 후 적용**) → 기사 검색 조건 비교·반영 | `DESIGN-V2.md` 5장 완료 조건 + PRD F-05·F-09·F-15·F-16·F-18 수용 기준 |
+| 19. 페이지 세부 수정 (2026-11-28) | `DESIGN-V2.md` 5장 순서: 스크리너 문구·버튼 너비 → `Tooltip` 위치 → 종목 화면 배치·투어 → `gaugeDots`·`Gauge`(같은 날 미니 막대 `MetricMiniBars`로 대체)·`MetricRow`·`ValuationSection` → 업종 카드(마이그레이션 5-9 **사용자 확인 후 적용**) → 기사 검색 조건 비교·반영 | `DESIGN-V2.md` 5장 완료 조건 + PRD F-05·F-09·F-15·F-16·F-18 수용 기준 |
 
 ---
 
